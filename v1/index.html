@@ -721,7 +721,28 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
 .progress-amount-card.is-failed .redemption-order-mark{background:#fbe8e7;color:#ad4444;box-shadow:none}
 .redemption-failure-reason{margin:8px 0 0;color:#63778d;font-size:12px;line-height:1.6}
 .redemption-manual-listing-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-</style></head><body data-listing-version="auto"><main class="phone" id="phone"><div class="status"><span>10:20</span><span>▴▴▴  ◉  ▰</span></div><div class="nav"><button class="link back" id="back" aria-label="返回">‹</button><strong id="title"></strong><button class="link" id="helpBtn">充值记录</button></div><section id="homepage"><div class="banner"><div class="business-heading"><h1>省钱充Steam余额</h1></div></div><div class="card" style="margin-top:14px"><div class="account compact-account"><span class="account-avatar" aria-hidden="true">?</span><div class="account-identity"><strong class="account-name" id="steam-account-name">Chase</strong><div class="account-id"><span>Steam ID</span> <span id="steam-account-id" data-demo-steam-id="76560000000000821">7656****0821</span></div><button type="button" disabled class="account-trade-status" id="steam-trade-status"><span class="account-trade-dot" aria-hidden="true"></span><span id="steam-trade-label">账号可交易</span></button></div></div><div class="balance-quote"><div id="balance-switch"><div id="presets"><div class="row"><b>您要充多少Steam余额（元）</b><button type="button" class="smalllink" id="preset-toggle" aria-controls="preset-drawer" aria-expanded="true">切回固定面额 ⌄</button></div><div id="preset-drawer" class="fold-drawer"><div class="fold-inner"><div class="grid" id="tiles"></div></div></div></div><div id="custom-drawer" class="fold-drawer"><div class="fold-inner"><div id="customPanel"><div class="row"><b>自定义余额</b><button class="smalllink" id="returnPreset">展开快捷档位 ⌄</button></div><div class="inputbox"><b>¥</b><input id="amount" type="text" inputmode="decimal" placeholder="输入目标金额" aria-label="输入目标金额"><button class="link" id="clear" style="color:#a0a9b6">×</button></div><p id="custom-match-notice" hidden role="status"></p><div id="reel-choices" hidden></div><div id="matches"></div></div></div></div></div><section class="reel-panel" id="balance-quote-result" aria-label="本次兑换报价" hidden><button type="button" id="roll-again" hidden aria-hidden="true"></button><div class="reel-row arrival-reel"><span class="reel-label">预计到账</span><div class="reel-money"><span class="reel-yen">￥</span><div id="reel-arrival" class="reel-number"></div><span id="reel-arrival-surplus" class="reel-arrival-surplus" hidden></span></div></div><div class="reel-row quote-cost"><span class="reel-label">花费</span><div class="quote-cost-values"><span class="quote-saving">省 <span aria-hidden="true">¥</span><span id="reel-saving" class="reel-number"></span></span><div class="reel-money"><span class="reel-yen">¥</span><div id="reel-price" class="reel-number"></div></div></div></div></section><span id="roll-status" class="sr-only" role="status" aria-live="polite"></span></div><div class="notes caption" id="quote-notes" hidden>*预计1-2小时到账，受市场影响，实际到账余额可能有细微偏差</div><button type="button" class="pay" id="pay" disabled><span id="pay-label">立即支付</span><span class="pay-quote" id="pay-quote" hidden aria-hidden="true"><span class="pay-quote-divider">·</span><span class="pay-amount"><span>¥</span><span id="pay-price" class="reel-number"></span></span></span></button></div><section class="purchase-guide" aria-labelledby="purchase-guide-title">
+#demo .grid>h3,#demo-automatic,#demo-records{grid-column:1/-1}
+#demo .grid>h3{font-size:13px;color:#3c5a7e;margin:6px 0 0;text-align:left}
+#demo-records{margin-top:6px}
+#pushBox{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 28px));z-index:9999;background:#f8fbfffa;border:1px solid #fff;border-radius:18px;box-shadow:0 6px 25px #18335333;backdrop-filter:blur(16px);text-align:left;overflow:hidden}
+#pushBox button{border:0;background:none;font:inherit;cursor:pointer;color:#203d57}
+#pushBox #pushOpen{display:block;text-align:left;width:100%;padding:12px 16px 14px;line-height:1.5;font-size:13px}
+#pushBox #pushDismiss{position:absolute;right:0;top:0;width:40px;height:40px;font-size:19px;color:#58718b}
+#pushOpen small{display:flex;align-items:center;gap:6px;color:#617a93;font-size:11px}
+#pushOpen svg{background:#307cba;border-radius:5px;padding:3px}
+#pushOpen strong{display:block;font-size:15px;margin:5px 22px 1px 0}
+#pushBox:not([hidden]){animation:pushEnter .22s ease-out}
+@keyframes pushEnter{from{opacity:0;transform:translate(-50%,-24px)}}
+.push-examples{border-top:1px solid #dce5f1;margin-top:16px;padding-top:14px}
+.push-examples h3{font-size:13px;color:#3c5a7e;margin:0;text-align:left}
+#push-list button:hover,#push-list button:focus-visible{background:#eaf5ff;border-color:#75b3e6;color:#236da8}
+#demo-listing-failed,.case-tree{grid-column:1/-1}
+.case-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;border-radius:10px;background:#eaf1fa}
+.case-tree button:first-child{grid-column:1/-1;font-size:13px;color:#305a80;font-weight:600}
+.case-tree button:not(:first-child){font-size:11px;padding:7px 2px;color:#47739a}
+.case-tree button:disabled{opacity:.5}
+#demo .case-tree button.current{background:#d9edff;border-color:#77afe0;color:#1462a2}
+</style></head><body data-listing-version="auto"><aside id="pushBox" hidden aria-label="模拟推送"><button id="pushOpen" type="button"><small><svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="14" height="11" rx="2"/><path d="M15 7h-5v4h5"/></svg>省钱买余额 · 模拟推送 · 现在</small><span role="status" aria-live="polite"><strong id="pushTitle"></strong><span id="pushMessage"></span></span></button><button id="pushDismiss" aria-label="关闭推送">×</button></aside><main class="phone" id="phone"><div class="status"><span>10:20</span><span>▴▴▴  ◉  ▰</span></div><div class="nav"><button class="link back" id="back" aria-label="返回">‹</button><strong id="title"></strong><button class="link" id="helpBtn">充值记录</button></div><section id="homepage"><div class="banner"><div class="business-heading"><h1>省钱充Steam余额</h1></div></div><div class="card" style="margin-top:14px"><div class="account compact-account"><span class="account-avatar" aria-hidden="true">?</span><div class="account-identity"><strong class="account-name" id="steam-account-name">Chase</strong><div class="account-id"><span>Steam ID</span> <span id="steam-account-id" data-demo-steam-id="76560000000000821">7656****0821</span></div><button type="button" disabled class="account-trade-status" id="steam-trade-status"><span class="account-trade-dot" aria-hidden="true"></span><span id="steam-trade-label">账号可交易</span></button></div></div><div class="balance-quote"><div id="balance-switch"><div id="presets"><div class="row"><b>您要充多少Steam余额（元）</b><button type="button" class="smalllink" id="preset-toggle" aria-controls="preset-drawer" aria-expanded="true">切回固定面额 ⌄</button></div><div id="preset-drawer" class="fold-drawer"><div class="fold-inner"><div class="grid" id="tiles"></div></div></div></div><div id="custom-drawer" class="fold-drawer"><div class="fold-inner"><div id="customPanel"><div class="row"><b>自定义余额</b><button class="smalllink" id="returnPreset">展开快捷档位 ⌄</button></div><div class="inputbox"><b>¥</b><input id="amount" type="text" inputmode="decimal" placeholder="输入目标金额" aria-label="输入目标金额"><button class="link" id="clear" style="color:#a0a9b6">×</button></div><p id="custom-match-notice" hidden role="status"></p><div id="reel-choices" hidden></div><div id="matches"></div></div></div></div></div><section class="reel-panel" id="balance-quote-result" aria-label="本次兑换报价" hidden><button type="button" id="roll-again" hidden aria-hidden="true"></button><div class="reel-row arrival-reel"><span class="reel-label">预计到账</span><div class="reel-money"><span class="reel-yen">￥</span><div id="reel-arrival" class="reel-number"></div><span id="reel-arrival-surplus" class="reel-arrival-surplus" hidden></span></div></div><div class="reel-row quote-cost"><span class="reel-label">花费</span><div class="quote-cost-values"><span class="quote-saving">省 <span aria-hidden="true">¥</span><span id="reel-saving" class="reel-number"></span></span><div class="reel-money"><span class="reel-yen">¥</span><div id="reel-price" class="reel-number"></div></div></div></div></section><span id="roll-status" class="sr-only" role="status" aria-live="polite"></span></div><div class="notes caption" id="quote-notes" hidden>*预计1-2小时到账，受市场影响，实际到账余额可能有细微偏差</div><button type="button" class="pay" id="pay" disabled><span id="pay-label">立即支付</span><span class="pay-quote" id="pay-quote" hidden aria-hidden="true"><span class="pay-quote-divider">·</span><span class="pay-amount"><span>¥</span><span id="pay-price" class="reel-number"></span></span></span></button></div><section class="purchase-guide" aria-labelledby="purchase-guide-title">
   <h2 id="purchase-guide-title"><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">充值流程 <span aria-hidden="true">&gt;</span></button></h2>
   <button type="button" class="card steps purchase-guide-card" data-guide="flow" aria-haspopup="dialog">
     <span class="purchase-guide-steps" data-manual-listing>
@@ -857,7 +878,16 @@ function demoTicks(start,now=Date.now()){
  return Math.max(0,Math.floor((now-start)/1000));
 }
 const tokenTimeoutMs=30*60*1000;
+function remainingTokens(record){
+ const {sold,listed}=record.demoMarket;
+ return Math.max(0,record.qty-sold-listed);
+}
 function expireTokenRequest(record,now){
+ if(record.listingState==='listing-cancelled'&&record.relistDeadline<=now){
+  record.listingState='manual-listing-required';
+  delete record.relistDeadline;
+  return true;
+ }
  if(record.tokenDeadline && now>=record.tokenDeadline && record.pendingTokens>0){
   record.listingState='token-timeout';
   delete record.tokenDeadline;
@@ -865,7 +895,54 @@ function expireTokenRequest(record,now){
  }
  return false;
 }
+const retryPauseSeconds=4;
+function retryProgress(start,total,now=Date.now()){
+ const elapsed=demoTicks(start,now);
+ const steps=Math.min(6,total);
+ const pauseAt=Math.floor(steps/2);
+ const completed=Math.min(steps,elapsed<=pauseAt?elapsed:Math.max(pauseAt,elapsed-retryPauseSeconds));
+ return Math.floor(total*completed/steps);
+}
+let pushTimer;
+function hidePush(){
+ clearTimeout(pushTimer);
+ $('pushBox').hidden=true;
+}
+$('pushDismiss').onclick=hidePush;
+function updatePush(notice){
+ const key=notice?.[0]||'';
+ if(order.pushKey===key)return;
+ order.pushKey=key;
+ showPush(notice);
+}
+function showPush(notice,preview=false){
+ hidePush();
+ if(!notice)return;
+ const [,title,message,target]=notice;
+ $('pushTitle').textContent=title;
+ $('pushMessage').textContent=message;
+ $('pushBox').hidden=false;
+ $('pushOpen').onclick=()=>{
+  hidePush();
+  if(preview)return;
+  const el=document.querySelector(target);
+  if(!el)return;
+  if(!el.hasAttribute('tabindex')&&el.tagName!=='BUTTON')el.tabIndex=-1;
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+ };
+ pushTimer=setTimeout(hidePush,6000);
+}
 function resetAutomaticDemo(){
+ hidePush();
+ delete order.manualDemoConfirmed;
+ delete order.pushKey;
+ delete order.retryStartedAt;
+ delete order.demoMarket;
+ delete order.relistDeadline;
+ delete order.relistCount;
+ delete order.unlisted;
+ delete order.marketPriceFailed;
  delete order.tokenDeadline;
  delete order.pendingTokens;
  clearTimeout(automaticProgressTimer);
@@ -877,8 +954,30 @@ function renderProgress(){
  clearTimeout(automaticProgressTimer);
  const failed=order.marketPriceFailed;
  const total=order.qty||quote().n,now=Date.now();
- const auto=listingVersion==='auto';
+ const autoMode=listingVersion==='auto';
+ if(autoMode&&listingState==='listing-cancelled'){
+  order.relistDeadline??=now+tokenTimeoutMs;
+  if(now>=order.relistDeadline||(order.relistCount||0)>=3){
+   listingState='manual-listing-required';
+   delete order.relistDeadline;
+  }
+ }
+ if(listingState==='token-partially-confirmed'){
+  order.demoMarket??={sold:0,listed:total-Math.min(2,total-1)};
+  if(!remainingTokens(order)&&now<=(order.tokenDeadline??Infinity)){
+   listingState='awaiting-balance';
+   order.demoBalanceStartedAt=now;
+  }
+ }
+ const auto=(autoMode&&listingState!=='manual-listing-required')||['awaiting-balance','balance-credited'].includes(listingState);
  const purchaseStart=auto?order.demoPurchaseStartedAt:undefined;
+ if(Number.isFinite(order.retryStartedAt)){
+  procuredQuantity=shippingReceived=retryProgress(order.retryStartedAt,total,now);
+  if(procuredQuantity===total){
+   stage=2;
+   delete order.retryStartedAt;
+  }
+ }
  if(Number.isFinite(purchaseStart)){
   const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(purchaseStart,now));
   procuredQuantity=Math.floor(total*ticks/AUTO_PURCHASE_TICKS);
@@ -903,26 +1002,39 @@ function renderProgress(){
  const waitingForToken=auto&&!failed&&!receiving&&['idle','token-partially-confirmed','relisting-awaiting-token'].includes(listingState);
  if(waitingForToken){
   order.tokenDeadline??=(purchaseStart===undefined?now:purchaseStart+AUTO_PURCHASE_TICKS*1000)+tokenTimeoutMs;
-  order.pendingTokens=tokenPartiallyConfirmed?Math.min(2,total-1):listingState==='relisting-awaiting-token'?total-listedBeforeRetry:total;
+  order.pendingTokens=tokenPartiallyConfirmed?remainingTokens(order):listingState==='relisting-awaiting-token'?total-listedBeforeRetry:total;
   if(expireTokenRequest(order,now))listingState=order.listingState;
  }else{
   delete order.tokenDeadline;
  }
- saveCurrentRecord();
  const purchased=Math.min(procuredQuantity,total);
  const receiptFailed=receiving&&automationFailure==='receipt';
  const awaitingReceipt=purchased-arrived;
  const waitingForBalance=auto&&!receiving&&listingState==='awaiting-balance';
  const handoffComplete=waitingForBalance||balanceComplete;
+ if(handoffComplete)order.pendingTokens=0;
  const timedOut=auto&&listingState==='token-timeout';
  const showAutoSteps=auto&&!timedOut;
  const orderComplete=showAutoSteps?balanceComplete:!receiving;
- const manualListingRequired=showAutoSteps&&listingState==='manual-listing-required';
  const listingCancelled=auto&&listingState==='listing-cancelled';
  const relistingAwaitingToken=auto&&listingState==='relisting-awaiting-token';
  const pendingTokenCount=order.pendingTokens;
- const awaitingToken=showAutoSteps&&!failed&&!receiving&&!handoffComplete&&!manualListingRequired&&!listingCancelled;
- const orderStatus=failed?'充值失败':manualListingRequired?'待手动上架':showAutoSteps?(orderComplete?'已完成':'充值中'):(receiving?'采购中':'采购完成');
+ const awaitingToken=showAutoSteps&&!failed&&!receiving&&!handoffComplete&&!listingCancelled;
+ updatePush(
+  failed?['market','市场价格波动，充值失败','请返回首页查看最新价格后重试','.redemption-failure-reason']:
+  receiptFailed&&awaitingReceipt>0?['receipt','需要手动收货',`${awaitingReceipt} 件饰品自动收货失败，请手动确认收货`,'#manual-receipt']:
+  receiving?null:
+  balanceComplete?['credited','Steam 余额已到账',`本次充值已到账 ¥${(creditedCents/100).toFixed(2)}，可前往 Steam 钱包查看`,'.redemption-credited']:
+  timedOut?['timeout','Steam 令牌确认超时','请打开 Steam 手机 App，在「菜单 → 确认」中查看待确认的上架申请','.redemption-step.is-current']:
+  listingState==='manual-listing-required'&&order.unlisted?['manual-relist','请手动上架剩余饰品',`还有 ${order.unlisted} 件饰品未上架，请前往 Steam 库存手动上架`,'.manual-tutorial']:
+  listingState==='manual-listing-required'?['fallback','请手动上架饰品',`${total} 件饰品已到货，自动上架未成功，请前往 Steam 市场手动上架`,'.manual-tutorial']:
+  !auto?['manual','饰品已到货',`${total} 件饰品已送达 Steam 库存，请手动上架至 Steam 市场`,'.manual-tutorial']:
+  listingCancelled?['cancelled','部分饰品未上架',`还有 ${total-listedBeforeRetry} 件饰品未上架，请在充值详情中重新提交`,'#relist-cancelled-items']:
+  awaitingToken?[listingState,tokenPartiallyConfirmed?'还有饰品待确认':relistingAwaitingToken?'已重新提交上架申请':'请确认饰品上架',`请打开 Steam 手机令牌，确认 ${pendingTokenCount} 件饰品的上架申请`,'#automatic-listing-token']:
+  null
+ );
+ saveCurrentRecord();
+ const orderStatus=timedOut?'待令牌确认':failed?'充值失败':showAutoSteps?(orderComplete?'已完成':'充值中'):(receiving?'采购中':'采购完成');
  const purchaseState=failed?'is-pending':receiving?'is-current':'is-complete';
  const listingStepState=failed||receiving?'is-pending':handoffComplete?'is-complete':'is-current';
  $('progress').innerHTML=`<div class="card progress-amount-card ${failed?'is-failed':''} ${orderComplete?'is-procured':''}">
@@ -941,30 +1053,30 @@ function renderProgress(){
   ${handoffComplete?'<p class="redemption-credited"><span>已到账</span><strong>¥'+(creditedCents/100).toFixed(2)+' / ¥'+(expectedCents/100).toFixed(2)+'</strong></p>':''}
  </div>
  <div class="redemption-flow-heading"><h2 id="redemption-flow-title">充值进度</h2><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">流程介绍 <span aria-hidden="true">&gt;</span></button></div>
+ <div style="container-type:inline-size"><p class="flow-summary" style="margin:3px 0 0;color:#61758a;font-size:10px;font-size:min(12px,2.94cqi);line-height:18px;white-space:nowrap">${timedOut?'饰品已提交上架申请，请在 Steam 手机令牌中手动确认':auto&&!order.manualDemoConfirmed?'系统帮您代购饰品并自动上架Steam市场，售出后您可获得 Steam 余额':'系统帮您代购饰品，您手动上架Steam市场，售出后可获得 Steam 余额'}</p></div>
  <ol class="redemption-timeline" aria-labelledby="redemption-flow-title">
   <li class="redemption-step ${purchaseState}"${purchaseState==='is-current'?' aria-current="step"':''}>
    <span class="redemption-marker" aria-hidden="true">${purchaseState==='is-complete'?'✓':''}</span>
    <div class="redemption-step-content">
     <div class="redemption-step-head"><h2>采购饰品 ${failed?'':`<span class="redemption-procurement-count">${purchased}/${total}</span>`}</h2></div>
-    ${failed?'':`<p class="redemption-step-note">${!receiving?'已全部到货':receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
+    ${failed?'':`<p class="redemption-step-note">${!receiving?`${total} 件饰品已采购完成，送达您的 Steam 库存`:receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
     ${!failed&&receiptFailed&&awaitingReceipt>0?'<div class="manual-fallback"><button class="action" id="manual-receipt">手动收货</button></div>':''}
    </div>
   </li>
   <li class="redemption-step ${listingStepState}"${listingStepState==='is-current'?' aria-current="step"':''}>
    <span class="redemption-marker" aria-hidden="true">${handoffComplete?'✓':''}</span>
    <div class="redemption-step-content">
-    <div class="redemption-step-head"><h2>${showAutoSteps?(handoffComplete?'已上架 Steam 市场':'Steam手机令牌确认'):timedOut?'Steam令牌确认':'手动上架'}</h2></div>
+    <div class="redemption-step-head"><h2>${showAutoSteps?(handoffComplete?'已上架 Steam 市场':'Steam手机令牌确认'):timedOut?'Steam手机令牌确认':'手动上架'}</h2></div>
     ${failed?'':showAutoSteps?`
-    ${listingCancelled?`<p class="redemption-step-note">已完成自动上架 ${listedBeforeRetry}/${total} 件。若您误操作取消上架，点击可再次自动上架。</p><button type="button" id="relist-cancelled-items" class="action redemption-token-action">自动上架</button>`:`
-    <p class="redemption-step-note">${manualListingRequired?`${total} 件饰品自动上架失败。请前往 Steam 库存手动上架，再打开 Steam 手机 App，在「菜单 → 确认」中确认上架。`:handoffComplete?'饰品将在 Steam 市场等待售出':receiving?'收货完成后，系统会自动提交上架申请':tokenPartiallyConfirmed?`检测到 Steam 中还有 ${pendingTokenCount} 把饰品待确认，请前往手机令牌逐一确认。`:relistingAwaitingToken?`已完成自动上架 ${listedBeforeRetry}/${total} 件。已重新提交其余 ${total-listedBeforeRetry} 件的上架申请，请在 Steam 手机 App 中确认。`:'系统已提交上架申请，请在 Steam 手机 App 中确认。'}</p>`}
-    ${manualListingRequired?'<a class="action redemption-token-action redemption-manual-listing-link" href="https://steamcommunity.com/my/inventory/" target="_blank" rel="noopener noreferrer">手动上架</a>':''}
+    ${listingCancelled?`<p class="redemption-step-note">已完成自动上架 ${listedBeforeRetry}/${total} 件。检测到您库存中有 ${total-listedBeforeRetry} 件饰品未上架，点击可再次自动上架</p><button type="button" id="relist-cancelled-items" class="action redemption-token-action">自动上架</button>`:`
+    <p class="redemption-step-note">${handoffComplete?'饰品将在 Steam 市场等待售出':receiving?'收货完成后，系统会自动提交上架申请':tokenPartiallyConfirmed?`检测到您的Steam 中待确认饰品：${pendingTokenCount} 件，请前往手机令牌确认`:relistingAwaitingToken?`系统已提交上架申请·请在Steam手机App中确认`:'系统已提交上架申请，请在 Steam 手机 App 中确认'}</p>`}
     ${awaitingToken?'<button type="button" class="action redemption-token-action" id="automatic-listing-token">去 Steam 手机令牌</button>':''}
     `:`
-    <p class="redemption-step-note">${timedOut?'请前往Steam手机令牌「菜单-确认」点击确认上架饰品，售出后余额将到账':'到货后请在 Steam 市场上架饰品，售出后余额将到账。'}</p>
+    ${timedOut?`<p class="redemption-step-note">请在Steam手机令牌中确认上架饰品，售出后余额将到账</p><button type="button" class="action redemption-token-action" id="automatic-listing-token">去 Steam 手机令牌</button>`:`
+    <p class="redemption-step-note">${order.unlisted?`还有 ${order.unlisted} 件饰品未上架，请前往 Steam 库存手动上架`:'到货后请在 Steam 市场上架饰品，售出后余额将到账'}</p>
     <div class="redemption-steam-actions">
      <span class="redemption-steam-price">推荐售价 <strong>¥13.97</strong> / 件</span>
-     <button type="button" class="redemption-steam-tutorial" data-guide="steamOperation" aria-haspopup="dialog">操作教程<span aria-hidden="true">&gt;</span></button>
-    </div>`}
+    </div>`}`}
    </div>
   </li>
   ${showAutoSteps?`
@@ -976,13 +1088,16 @@ function renderProgress(){
    </div>
   </li>`:''}
   </ol>
-  ${(!showAutoSteps||manualListingRequired)&&!failed?`<section class="manual-tutorial" aria-label="售卖操作教程">
-  <h2>售卖操作教程<button type="button" class="manual-tutorial-more" data-guide="steamOperation" aria-haspopup="dialog">详细教程<span aria-hidden="true">&gt;</span></button></h2>
-  <button type="button" class="card manual-tutorial-card" data-guide="steamOperation" aria-haspopup="dialog">
+  ${!showAutoSteps&&!failed?`<section class="manual-tutorial" aria-label="${timedOut?'令牌确认教程':'售卖操作教程'}">
+  <h2>${timedOut?'令牌确认教程':'售卖操作教程'}<button type="button" class="manual-tutorial-more" data-guide="${timedOut?'tokenHelp':'steamOperation'}" aria-haspopup="dialog">详细教程<span aria-hidden="true">&gt;</span></button></h2>
+  <button type="button" class="card manual-tutorial-card" data-guide="${timedOut?'tokenHelp':'steamOperation'}" aria-haspopup="dialog">
     <span class="manual-tutorial-flow">
-      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 13h6"/></svg></span>查找饰品<small>打开 TF2 库存</small></span>
+${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span>打开 Steam<small>进入菜单 → 确认</small></span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-6"/></svg></span>逐一确认<small>核对饰品和售价</small></span>`:`      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 13h6"/></svg></span>查找饰品<small>打开 TF2 库存</small></span>
       <span class="arrow" aria-hidden="true">›</span>
       <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>上架出售<small>用手机令牌确认</small></span>
+`}
       <span class="arrow" aria-hidden="true">›</span>
       <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>等待售出<small>余额自动到账</small></span>
     </span>
@@ -1022,15 +1137,49 @@ function renderProgress(){
    orderTime.textContent='—';
   }
  }
- if(failed){
-  $('demo').classList.add('hidden');
-  return;
- }
+ $('demo').classList.remove('hidden');
  if($('manual-receipt'))$('manual-receipt').onclick=()=>{automationFailure='';shippingReceived=purchased;stage=shippingReceived>=total?2:0;renderProgress();};
- $('demo').innerHTML='<div class="caption">情境演示（仅用于原型，不代表真实交易）</div><div class="grid">'+(auto?'<button id="demo-automatic">全自动</button><button id="demo-listing-failed">自动上架失败</button><button id="demo-listing-cancelled">误取消上架</button><button id="demo-token-partial"'+(total<2?' disabled':'')+'>令牌未全部确认</button><button id="demo-token-timeout">令牌确认超时</button>':'')+'<button id="demo-procurement-in-progress"'+(total<2?' disabled':'')+'>采购未完成、收货未完成</button><button id="demo-partial">采购完成，收货未完成</button><button id="demo-arrived">采购完成，收货完成</button><button id="demo-receipt-failed">收货失败示例</button><button id="demo-market-price-failed">市场价格波动（充值失败）</button><button id="demo-records">查看充值记录</button></div>';
+ $('demo').innerHTML=`<div class="caption">情境演示（仅用于原型，不代表真实交易）</div><div class="grid">
+ ${autoMode?`<button id="demo-automatic">全自动</button>`:''}
+ <h3>采购收货阶段</h3>
+ <button id="demo-procurement-in-progress"${total<2?' disabled':''}>采购未完成，收货未完成</button>
+ <button id="demo-partial">采购完成，收货未完成</button>
+ <button id="demo-arrived">采购完成，收货完成</button>
+ <button id="demo-purchase-retry">采购失败/超时，自动重新购买</button>
+ <button id="demo-receipt-failed">收货失败示例</button>
+ <button id="demo-market-price-failed">市场价格波动（充值失败）</button>
+ ${autoMode?`<h3>上架阶段</h3>
+ <button id="demo-listing-failed">自动上架失败</button>
+ <div class="case-tree">
+ <button id="demo-listing-cancelled">误取消上架</button>
+ <button id="demo-relist-ok">再上架成功</button><button id="demo-relist-timeout">再上架超时</button></div>
+ <div class="case-tree"><button id="demo-token-partial"${total<2?' disabled':''}>令牌未全部确认</button>
+ <button id="demo-token-ok">令牌全部确认成功</button><button id="demo-token-timeout">令牌确认超时</button></div>`:''}
+ <button id="demo-records">查看充值记录</button></div>
+ <section class="push-examples"><h3>push举例</h3><div class="grid" id="push-list"></div></section>`;
+ const examples=[
+ ['收货完成（手动版）',['manual','饰品已到货',`${total} 件饰品已送达 Steam 库存，请手动上架至 Steam 市场`,'.manual-tutorial']],
+ ['收货完成（自动版）',['token','请确认饰品上架',`请打开 Steam 手机令牌，确认 ${total} 件饰品的上架申请`]],
+ ['收货失败',['receipt','需要手动收货',`${total} 件饰品自动收货失败，请手动确认收货`,'#manual-receipt']],
+ ['市场价格波动（充值失败）',['market','市场价格波动，充值失败','请返回首页查看最新价格后重试','.redemption-failure-reason']],
+ ['自动上架失败',['fallback','请手动上架饰品',`${total} 件饰品已到货，自动上架未成功，请前往 Steam 市场手动上架`,'.manual-tutorial']],
+ ['误取消上架',['cancelled','部分饰品未上架',`还有 ${total-listedBeforeRetry} 件饰品未上架，请在充值详情中重新提交`,'#relist-cancelled-items']],
+ ['重新提交上架申请',['relist','已重新提交上架申请',`请打开 Steam 手机令牌，确认 ${total-listedBeforeRetry} 件饰品的上架申请`]],
+ ['令牌未全部确认',['partial','还有饰品待确认',`请打开 Steam 手机令牌，确认 ${Math.min(2,total-1)} 件饰品的上架申请`]],
+ ['令牌确认超时',['timeout','Steam 令牌确认超时','请打开 Steam 手机 App，在「菜单 → 确认」中查看待确认的上架申请','.redemption-step.is-current']],
+ ['余额全部到账',['credited','Steam 余额已到账',`本次充值已到账 ¥${(expectedCents/100).toFixed(2)}，可前往 Steam 钱包查看`,'.redemption-credited']]
+ ];
+ for(const [label,notice] of examples){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent=label;
+  btn.disabled=notice[0]==='partial'&&total<2;
+  btn.onclick=()=>showPush(notice,true);
+  $('push-list').append(btn);
+ }
  $('demo-market-price-failed').onclick=()=>{
-  order.marketPriceFailed=true;
   resetAutomaticDemo();
+  order.marketPriceFailed=true;
   stage=0;
   procuredQuantity=0;
   shippingReceived=0;
@@ -1038,6 +1187,14 @@ function renderProgress(){
   records=records.filter(record=>record.id!==order.id);
   persistRecords();
   updateRecordEntry();
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ $('demo-purchase-retry').onclick=()=>{
+  resetAutomaticDemo();
+  stage=0;
+  automationFailure='';
+  order.retryStartedAt=Date.now();
   renderProgress();
   window.scrollTo(0,0);
  };
@@ -1072,53 +1229,64 @@ function renderProgress(){
   order.demoPurchaseStartedAt=Date.now();
   renderProgress();
  };
- const listingCancelledButton=$('demo-listing-cancelled');
- if(listingCancelledButton)listingCancelledButton.onclick=()=>{
+ function branch(state){
+  const repeat=state==='listing-cancelled'&&relistingAwaitingToken;
+  const attempts=repeat?order.relistCount:0;
+  const deadline=repeat?order.tokenDeadline:null;
+  const pending=(tokenPartiallyConfirmed||timedOut||relistingAwaitingToken)?pendingTokenCount:Math.max(1,Math.min(2,total-1));
   resetAutomaticDemo();
   stage=2;
-  procuredQuantity=total;
-  shippingReceived=total;
+  procuredQuantity=shippingReceived=total;
   automationFailure='';
-  listingState='listing-cancelled';
+  listingState=state;
+  if(state==='listing-cancelled'){
+   order.relistCount=attempts||0;
+   order.unlisted=total-listedBeforeRetry;
+   order.relistDeadline=deadline||Date.now()+tokenTimeoutMs;
+  }
+  if(state==='manual-listing-required')order.unlisted=total-listedBeforeRetry;
+  if(state==='token-timeout')order.pendingTokens=pending;
+  if(state==='relisting-awaiting-token')order.relistCount=1;
+  if(state==='awaiting-balance')order.demoBalanceStartedAt=Date.now();
   renderProgress();
   window.scrollTo(0,0);
- };
+ }
+ if(autoMode){
+  $('demo-listing-cancelled').onclick=()=>branch('listing-cancelled');
+  $('demo-relist-ok').onclick=()=>branch('relisting-awaiting-token');
+  $('demo-relist-timeout').onclick=()=>branch('manual-listing-required');
+  $('demo-token-partial').onclick=()=>branch('token-partially-confirmed');
+  $('demo-token-ok').onclick=()=>branch('awaiting-balance');
+  $('demo-token-timeout').onclick=()=>branch('token-timeout');
+  const active=listingCancelled?'listing-cancelled':relistingAwaitingToken?'relist-ok':timedOut?'token-timeout':tokenPartiallyConfirmed?'token-partial':handoffComplete?'token-ok':order.unlisted&&!auto?'relist-timeout':null;
+  if(active)$('demo-'+active).classList.add('current');
+ }
  const relistButton=$('relist-cancelled-items');
  if(relistButton)relistButton.onclick=()=>{
+  if(Date.now()>=order.relistDeadline){renderProgress();return;}
+  order.relistCount=(order.relistCount||0)+1;
+  delete order.relistDeadline;
+  order.tokenDeadline=Date.now()+tokenTimeoutMs;
   listingState='relisting-awaiting-token';
   renderProgress();
   $('automatic-listing-token')?.focus();
  };
- const partialTokenButton=$('demo-token-partial');
- if(partialTokenButton)partialTokenButton.onclick=()=>{
-  resetAutomaticDemo();
-  stage=2;
-  procuredQuantity=total;
-  shippingReceived=total;
-  automationFailure='';
-  listingState='token-partially-confirmed';
-  renderProgress();
-  window.scrollTo(0,0);
- };
- const timeoutButton=$('demo-token-timeout');
- if(timeoutButton)timeoutButton.onclick=()=>{
-  const pending=order.pendingTokens??Math.min(2,total);
-  const preserveCount=tokenPartiallyConfirmed||relistingAwaitingToken||timedOut;
-  resetAutomaticDemo();
-  stage=2;
-  procuredQuantity=total;
-  shippingReceived=total;
-  automationFailure='';
-  order.pendingTokens=preserveCount?pending:Math.min(2,total);
-  listingState='token-timeout';
-  renderProgress();
-  window.scrollTo(0,0);
- };
- if(awaitingToken)automaticProgressTimer=setTimeout(renderProgress,Math.max(1,order.tokenDeadline-now));
+ if(listingCancelled)automaticProgressTimer=setTimeout(renderProgress,Math.max(1,order.relistDeadline-now));
+ if(awaitingToken){
+  function poll(){
+   const left=order.tokenDeadline-Date.now();
+   if(left<=0||(tokenPartiallyConfirmed&&remainingTokens(order)!==pendingTokenCount)){
+    renderProgress();
+    return;
+   }
+   automaticProgressTimer=setTimeout(poll,Math.min(15000,left));
+  }
+  poll();
+ }
  const tokenButton=$('automatic-listing-token');
  if(tokenButton)tokenButton.onclick=openAutomaticListingToken;
- const nextStart=order.demoPurchaseStartedAt??(waitingForBalance?balanceStart:undefined);
- if(auto&&Number.isFinite(nextStart)){
+ const nextStart=order.retryStartedAt??order.demoPurchaseStartedAt??(waitingForBalance?balanceStart:undefined);
+ if(Number.isFinite(nextStart)){
   const delay=Math.max(1,nextStart+(demoTicks(nextStart,now)+1)*1000-Date.now());
   automaticProgressTimer=setTimeout(renderProgress,delay);
  }
@@ -1303,6 +1471,7 @@ function isRechargeComplete(record){
  return record.listingState==='balance-credited'||(record.listingState==='awaiting-balance'&&Number.isFinite(record.demoBalanceStartedAt)&&demoTicks(record.demoBalanceStartedAt)>=AUTO_BALANCE_TICKS);
 }
 function getRecordProcured(record){
+ if(Number.isFinite(record.retryStartedAt))return retryProgress(record.retryStartedAt,record.qty);
  if(Number.isFinite(record.demoPurchaseStartedAt)){
   const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(record.demoPurchaseStartedAt));
   return Math.floor(record.qty*ticks/AUTO_PURCHASE_TICKS);
@@ -1312,6 +1481,7 @@ function getRecordProcured(record){
  return Number.isFinite(quantity)?Math.min(record.qty,Math.max(0,quantity)):0;
 }
 function showRecords(){
+ hidePush();
  const now=Date.now();
  let changed=false;
  for(const record of records){
@@ -1359,6 +1529,7 @@ goHome=function(){
  $('phone').classList.remove('steam-binding-mode');
  clearTimeout(automaticProgressTimer);
  detailFromRecords=false;
+ hidePush();
  originalGoHome();
  recordPage.classList.add('hidden');
  $('helpBtn').hidden=false;
@@ -1472,10 +1643,11 @@ $('automatic-token-understood').onclick=()=>{
  beginAutomaticListingConfirmation();
 };
 function beginAutomaticListingConfirmation(){
- if(listingVersion!=='auto'||page!==1||stage<2||!['idle','relisting-awaiting-token','token-partially-confirmed'].includes(listingState)||paymentLoading.open)return;
+ hidePush();
+ if(page!==1||stage<2||!['idle','relisting-awaiting-token','token-partially-confirmed','token-timeout','manual-listing-required'].includes(listingState)||paymentLoading.open)return;
  if(purchaseGuideSheet.open)purchaseGuideSheet.close();
  clearTimeout(automaticProgressTimer);
- if(order.tokenDeadline<=Date.now()){
+ if(listingState!=='token-timeout'&&order.tokenDeadline<=Date.now()){
   renderProgress();
   return;
  }
@@ -1483,6 +1655,7 @@ function beginAutomaticListingConfirmation(){
  paymentLoading.showModal();
  automaticProgressTimer=setTimeout(()=>{
   paymentLoading.close();
+  order.manualDemoConfirmed=listingVersion==='manual'||listingState==='manual-listing-required';
   listingState='awaiting-balance';
   order.demoBalanceStartedAt=Date.now();
   renderProgress();
@@ -1490,6 +1663,7 @@ function beginAutomaticListingConfirmation(){
  },1000);
 }
 function checkSteamTokenDevice(){
+ if(page!==1||stage<2){$('purchase-sheet-content').textContent='请在饰品全部到货并提交上架申请后，再打开手机令牌确认';return;}
  if(!steamTokenVPN.checked){
   showSteamTokenPrompt('vpn');
  }else if(!steamTokenInstalled.checked){
@@ -1499,7 +1673,12 @@ function checkSteamTokenDevice(){
   beginAutomaticListingConfirmation();
  }
 }
-$('purchase-sheet-open-token').onclick=checkSteamTokenDevice;
+$('purchase-sheet-open-token').onclick=()=>{
+ if(listingState==='token-timeout'){
+  purchaseGuideSheet.close();
+  openAutomaticListingToken();
+ }else checkSteamTokenDevice();
+};
 steamTokenAction.onclick=()=>{
  const kind=steamTokenAction.dataset.prompt;
  if(kind==='vpn'){
@@ -1513,11 +1692,14 @@ document.addEventListener('click',event=>{
  const trigger=event.target.closest('button[data-guide]');
  if(!trigger)return;
  const guideName=trigger.dataset.guide;
- const manualDetail=page===1&&listingState==='token-timeout';
- const guide=(listingVersion==='auto'&&!manualDetail?autoListingGuides[guideName]:null)||purchaseGuides[guideName];
+ const manualDetail=page===1&&['token-timeout','manual-listing-required'].includes(listingState);
+ const guide=(guideName==='tokenHelp'||(page===1&&listingState==='token-timeout'&&guideName==='flow'))?{
+ title:'手动确认 Steam 令牌',
+ content:'<ol><li><h3>打开 Steam 手机 App</h3><p>登录接收饰品的账号，打开「菜单 → 确认」。</p></li><li><h3>逐一确认</h3><p>核对饰品与售价，仅确认本单的上架申请。已确认的饰品无需重复上架。</p></li><li><h3>查看到账情况</h3><p>请在 Steam 市场查看在售记录，售出后到 Steam 钱包查看余额。</p></li></ol>'
+ }:(listingVersion==='auto'&&!manualDetail?autoListingGuides[guideName]:null)||purchaseGuides[guideName];
  $('purchase-sheet-title').textContent=guide.title;
  $('purchase-sheet-content').innerHTML=guide.content;
- $('purchase-sheet-footer').hidden=trigger.dataset.guide!=='steamOperation';
+ $('purchase-sheet-footer').hidden=!['steamOperation','tokenHelp'].includes(guideName);
  purchaseGuideSheet.showModal();
  $('purchase-sheet-content').scrollTop=0;
 });
