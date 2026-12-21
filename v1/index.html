@@ -1,0 +1,1527 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>省钱买余额 · 分卡手动指引版</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9ebf1;color:#262a30;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}.phone{max-width:420px;margin:16px auto;background:#f3f4f9;border:1px solid #e0e3ea;border-radius:27px;min-height:790px;padding:16px;display:flex;flex-direction:column;gap:14px}.status,.nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.status{font-size:13px;font-weight:600;padding:3px 9px}.nav{height:40px}.nav strong{font-size:20px}.link{border:0;background:none;padding:6px;color:#30343b}.back{font-size:27px;line-height:1}.banner{background:linear-gradient(120deg,#e7f1fc,#e3edfb);border-radius:14px;padding:17px;color:#20394f}.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:750}.brand small{margin-left:auto;color:#548ac8;font-size:12px;font-weight:400}.banner h1{font-size:27px;letter-spacing:-.5px;margin:15px 0 8px}.sub,.caption{font-size:12px;color:#87909c;line-height:1.55}.banner .sub{color:#74889f}.card{background:white;border-radius:13px;padding:14px}.account{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#f3f5f7;color:#919ba7}.account .bound{margin-left:auto;color:#439a80;font-size:12px}.rule{height:1px;background:#eceef1;margin:17px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tile{height:80px;border:1px solid #e5e7eb;background:white;border-radius:9px;color:#292d33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:5px}.tile.selected{border-color:#4287e2;background:#edf4fe;color:#2878d5}.amt{font-size:26px;font-weight:700;white-space:nowrap;line-height:1.1;letter-spacing:-.6px}.bonus{font-size:11px;font-weight:600;color:#2878d5;letter-spacing:0}.unit{font-size:11px;font-weight:500;letter-spacing:0}.price{font-size:12px;color:#969ba3}.selected .price{color:#397dd0}.notes{display:grid;gap:7px;margin-top:12px}.steps{display:flex;align-items:center;justify-content:space-around;gap:3px;text-align:center}.step{display:grid;justify-items:center;gap:8px;color:#68727f;font-size:12px;white-space:nowrap}.bubble{width:37px;height:37px;background:#edf4ff;border-radius:50%;display:grid;place-items:center;color:#3689e9}.bubble svg,.avatar svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.arrow{color:#c2ccd9}h2{font-size:18px;margin:0}.footer{margin-top:auto;padding-top:24px}.consent{display:flex;align-items:center;gap:6px;color:#858d99;font-size:12px;margin-bottom:12px}.consent input{accent-color:#25282d;width:17px;height:17px;margin:0}.blue{color:#2878d5}.pay,.action{width:100%;background:#2878e5;color:white;border:0;border-radius:9px;padding:13px;font-size:18px;font-weight:650}.pay:disabled,.action:disabled{background:#c1ccdc;color:#fff}.homebar{margin:14px auto 0;width:110px;height:4px;background:#25282d;border-radius:3px}.inputbox{margin:13px 0;background:#f3f5f9;border:1px solid #e1e5ed;border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:center}.inputbox b{font-size:25px}.inputbox input{min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:22px}.options{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}.opt{height:112px;position:relative}.opt .row{width:100%;padding:0 5px;font-size:12px;color:#89929e}.opt .amt{font-size:27px}.opt .price{font-size:13px}.dot{font-size:15px;color:#c8ced6}.selected .dot{color:#3689e9}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary .num{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-top:8px}.timeline{list-style:none;margin:0;padding:0 0 0 3px}.timeline li{position:relative;border-left:1px solid #dce1e8;margin-left:8px;padding:0 0 24px 22px}.timeline li:last-child{border:0;padding-bottom:5px}.marker{position:absolute;left:-10px;top:0;border:2px solid white;background:#bfc6ce;color:white;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;font-size:12px}.active .marker,.done .marker{background:#3689e9}.active strong{color:#2186d5}.pending strong{color:#969fa9}.timeline .caption{margin:8px 0}.action{font-size:14px;padding:11px;margin-top:4px}.demo{max-width:420px;margin:12px auto;padding:12px;background:white;border-radius:12px}.demo .grid{grid-template-columns:1fr 1fr}.demo button{border:1px solid #dbe1ea;background:#f5f7fb;border-radius:6px;padding:8px;color:#536173}.demo button.current{color:#2878d5;border-color:#2878d5}.help{font-size:13px;line-height:1.6;color:#646f7d}.smalllink{border:0;background:none;color:#2878d5;padding:0;font-size:12px}.hidden{display:none!important}@media(max-width:450px){.phone{margin:0;min-height:100dvh;border:0;border-radius:0}.demo{margin:8px 12px}}
+
+/* Visual refinement only. Original quote and progress interactions are preserved. */
+:root{--blue:#278ce5;--ink:#292d35;--muted:#929aa7;--line:#e5eaf2}
+body{background:#e9eef5;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #91caff;outline-offset:3px}
+.phone{max-width:430px;margin:28px auto 18px;padding:18px 15px 12px;gap:17px;border-radius:30px;border:1px solid #dfe5ee;background:linear-gradient(150deg,#f1f1fa,#f7f9fd 66%,#f2f5fb);min-height:900px;box-shadow:0 16px 60px #33486612}
+.status{padding:3px 9px 7px;font-size:12px;min-height:33px;position:relative}
+.status:after{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:100px;height:26px;background:#151619;border-radius:25px}
+.nav{height:43px;margin:0 1px 3px;position:relative}
+.nav strong{font-size:15px;font-weight:600;letter-spacing:.2px}
+.link{font-size:12px;color:#657284;padding:5px 0}
+.back{font-size:29px;color:#363e48;width:25px;text-align:left}
+.banner{padding:6px 1px 0;border-radius:0;background:transparent;color:var(--ink)}
+.brand{font-size:10px;letter-spacing:1.3px;color:#8e9bad;font-weight:600;gap:6px}
+.brand>svg{width:20px;height:20px;opacity:.8}
+.brand small{font-size:10px;letter-spacing:0;color:#4a95cb;padding:3px 7px;background:#e5effb;border:1px solid #d6e5f7;border-radius:20px}
+.banner h1{font-size:28px;letter-spacing:-.8px;font-weight:700;margin:13px 0 7px;line-height:1.35}
+.banner .sub{font-size:12px;line-height:1.7;color:#8a98aa;letter-spacing:.1px}
+.card{border:1px solid #e6ebf3;border-radius:11px;padding:15px;background:#fff;box-shadow:0 2px 6px #506a8a02}
+#homepage>.card:has(.account){padding:0;border:0;background:transparent;box-shadow:none;margin-top:20px!important}
+.account{gap:8px;padding:0 3px;color:#909aa8;margin-bottom:18px}
+.avatar{width:27px;height:27px;background:#e9eef6;color:#9aa8ba}
+.avatar svg{width:17px;height:17px;stroke-width:1.4}
+.account b{font-size:11px;color:#768497;font-weight:500}
+.account .caption{font-size:10px;margin-top:1px!important;letter-spacing:.2px}
+.account .bound{font-size:10px;color:#729c91;border-radius:20px;padding:3px 7px;background:#edf4f2}
+.rule{display:none}
+#presets,#customPanel{background:linear-gradient(135deg,#ecf0fc,#edf3fc);border:1px solid #d5e0ef;border-radius:10px;padding:14px 12px 12px}
+#presets>.row b,#customPanel>.row b{font-size:13px;font-weight:600;color:#59697b}
+.caption,.sub{font-size:11px;color:var(--muted);line-height:1.8}
+#presets>.row>.caption{font-size:10px;color:#93a1b3}
+.grid{gap:9px;margin:12px 0 0}
+.tile{position:relative;min-height:85px;height:85px;border:1px solid #dfe7f1;background:#ffffffed;border-radius:8px;padding:10px 4px;gap:9px;transition:background .15s,border-color .15s}
+.tile:hover{border-color:#9bc5ef;background:#f7fbff}
+.tile.selected{border:1px solid #3798ec;background:#deedff;color:#2288d7;box-shadow:inset 0 0 0 1px #ffffff70}
+.tile.selected:after{content:'✓';position:absolute;right:0;bottom:0;width:16px;height:15px;line-height:15px;border-radius:7px 0 6px 0;background:#3296eb;color:white;font-size:10px}
+.amt{font-size:23px;font-weight:650;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.bonus{font-size:12px;font-weight:600;color:#338fd5;margin-left:2px}
+.unit{font-size:10px;margin-left:2px;font-weight:400}
+.price{font-size:10px;color:#929eaf;font-weight:400}
+.selected .price{color:#418ecb}
+#customButton .amt{font-size:16px!important;letter-spacing:0;font-weight:500;color:#6c829c}
+#customButton{background:#f8fbff;border-style:dashed;border-color:#cedbeb}
+#customButton .price{color:#9aa9ba}
+.notes{gap:5px;margin-top:11px;padding:0 1px;font-size:10px;line-height:1.8;color:#9aa4b2}
+#homepage>h2{font-size:17px;font-weight:650;margin:22px 1px 11px!important}
+.steps{padding:16px 10px!important;gap:2px;border-radius:10px;background:#fff}
+.step{font-size:10px;color:#909aa8;gap:10px}
+.bubble{width:40px;height:40px;background:linear-gradient(145deg,#409eea,#2c88de);color:white;box-shadow:inset 0 0 0 1px #ffffff30}
+.bubble svg{width:21px;height:21px;stroke-width:1.5}
+.arrow{font-size:18px;color:#c6d5e5;margin-top:-20px}
+.footer{padding-top:37px}
+.consent{gap:5px;font-size:10px;line-height:1.8;color:#939eae;margin-bottom:11px}
+.consent input{accent-color:var(--blue);width:17px;height:17px;flex:none}
+.blue{color:#2b8edb}
+.pay,.action{background:#278fe9;border-radius:7px;box-shadow:none;font-weight:600;letter-spacing:.5px}
+.pay{padding:12px;font-size:18px;min-height:48px}
+.pay:disabled,.action:disabled{background:#dae1eb;color:#f9fbff;opacity:1}
+.homebar{margin:22px auto 0;width:110px;height:4px}
+.inputbox{margin:13px 0 12px;background:#ffffffa8;border:1px solid #dce5f2;border-radius:7px;padding:12px;gap:6px}
+.inputbox b{font-size:27px;font-weight:600;color:#3b4654}
+.inputbox input{font-size:25px;font-weight:550;color:#34455a}
+.inputbox input::placeholder{font-size:15px;font-weight:400;color:#b0baca}
+.smalllink{font-size:10px;color:#308ed1;line-height:1.6}
+.options{gap:9px;margin:11px 0 0}
+.opt{height:113px;gap:9px;padding:11px 7px}
+.opt .row{font-size:11px;padding:0 3px}
+.opt .amt{font-size:23px}
+.opt .price{font-size:11px}
+.dot{font-size:13px;color:#c3cedb}
+.selected .dot{color:#3798e4}
+#matches>.caption{font-size:10px}
+#matches>.caption:last-child{margin-top:9px;line-height:1.7}
+#progress>.card:first-child{padding:8px 16px 0;margin-top:4px}
+.summary{display:flex;flex-direction:column;gap:0}
+.summary>div{display:flex;align-items:center;justify-content:space-between;min-height:53px;gap:12px}
+.summary .caption{font-size:12px;color:#919aa8}
+.summary .num{margin:0;font-size:25px;font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+#progress>.card:first-child>.blue{margin-top:8px!important;border-top:1px solid #e9eef4;padding:12px 0;font-size:11px}
+#progress>.card:has(.timeline){padding:22px 19px 12px!important;margin-top:16px!important}
+.timeline{padding-left:3px}
+.timeline li{margin-left:9px;padding-left:25px;padding-bottom:28px;border-color:#dde6f0}
+.timeline strong{font-size:14px;font-weight:600;color:#64758a}
+.timeline .active strong{color:#248bdc}
+.timeline .pending strong{color:#a2adba}
+.timeline .done strong{color:#4e647e}
+.marker{width:19px;height:19px;left:-10px;border-color:#fff;background:#d1dbe7;font-size:10px;box-shadow:0 0 0 3px #f2f6fa}
+.active .marker{background:#2f96e9;box-shadow:0 0 0 4px #e5f2ff}
+.done .marker{background:#99bad9}
+.timeline .caption{font-size:11px;color:#99a5b5;margin:8px 0 10px}
+.action{font-size:12px;padding:10px;min-height:38px;margin-top:2px}
+#progress>.caption{font-size:10px;margin-top:16px}
+.help{font-size:12px;color:#7b8a9d;line-height:1.9}
+.demo{max-width:430px;margin:0 auto 30px;padding:16px;border:1px solid #dce5f0;border-radius:12px;background:#f7faff;box-shadow:none}
+.demo>.caption{font-size:10px;color:#8a9db4}
+.demo .grid{gap:8px;margin:12px 0}
+.demo button{border:1px solid #dce5f1;background:white;border-radius:6px;color:#8091a6;font-size:11px;padding:9px}
+.demo button.current{color:#2b8ed7;border-color:#75b3e6;background:#eaf5ff}
+@media(max-width:450px){body{background:#f5f7fc}.phone{margin:0 auto;min-height:100dvh;width:100%;max-width:450px;border:0;border-radius:0;box-shadow:none;padding-top:18px;padding-bottom:max(12px,env(safe-area-inset-bottom))}.demo{margin:12px;border-radius:10px}.banner h1{font-size:clamp(24px,6.6vw,28px)}.consent{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#balance-switch{position:relative;isolation:isolate}
+#balance-switch.is-switching{overflow:hidden;overflow:clip;pointer-events:none}
+#balance-switch.is-switching>div{width:100%}
+#balance-switch .switch-outgoing{position:absolute!important;top:0;left:0;right:0;z-index:2;margin:0;pointer-events:none}
+#balance-switch .switch-incoming{position:relative;z-index:1}
+#returnPreset{display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:2px 0 2px 6px}
+
+/* One persistent surface, with coordinated drawers; no fading or panel replacement. */
+#balance-switch{background:linear-gradient(135deg,#ecf0fc,#edf3fc);border:1px solid #d5e0ef;border-radius:10px;padding:14px 12px 12px}
+#balance-switch #presets,#balance-switch #customPanel{background:none;border:0;border-radius:0;padding:0}
+#presets>.row{min-height:24px}
+#preset-toggle{display:none;min-height:28px}
+.custom-mode #preset-toggle{display:inline-flex;align-items:center}
+.fold-drawer{display:grid;transition:grid-template-rows 480ms cubic-bezier(.4,0,.2,1);min-height:0}
+.fold-inner{overflow:hidden;min-height:0}
+#preset-drawer{grid-template-rows:1fr}
+#custom-drawer{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 480ms cubic-bezier(.4,0,.2,1),visibility 0s 480ms}
+.custom-mode #preset-drawer{grid-template-rows:0fr}
+.custom-mode #custom-drawer{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 480ms cubic-bezier(.4,0,.2,1),visibility 0s}
+#customPanel>.row{border-top:1px solid #dbe4f1;margin-top:12px;padding-top:13px}
+#returnPreset{display:none}
+#customPanel .inputbox{margin-bottom:1px}
+#matches:not(:empty){margin-top:11px}
+@media(prefers-reduced-motion:reduce){.fold-drawer{transition:none!important}}
+
+
+/* Compact quote cards keep arrival and payment explicitly labelled. */
+#matches .match-heading{font-size:12px;font-weight:600;color:#62748b;margin:15px 0 4px}
+#matches .match-explanation{font-size:10px;color:#98a4b5;line-height:1.7;margin-bottom:11px}
+.quote-options{gap:9px!important;margin-top:0!important;align-items:stretch}
+#matches .quote-option{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-height:143px;padding:12px 12px 0;gap:0;text-align:left;background:#ffffffed;border:1px solid #dce5f0;border-radius:9px;box-shadow:0 2px 5px #466b9103}
+.quote-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#75879d;line-height:17px;margin-bottom:12px;font-weight:500}
+.quote-check{display:grid;place-items:center;width:13px;height:13px;border:1px solid #cad6e5;background:transparent;border-radius:50%;color:white;font-size:9px;line-height:1}
+.quote-label{font-size:10px;line-height:16px;color:#9aa8b9}
+.quote-arrival{font-size:24px;font-weight:650;line-height:1.4;letter-spacing:-.5px;color:#34485e;font-variant-numeric:tabular-nums;margin:1px 0 10px;white-space:nowrap}
+.quote-currency{font-size:13px;letter-spacing:0;font-weight:500;margin-right:2px}
+.quote-payment{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #eaf0f6;padding:9px 0;font-size:10px;color:#97a3b3;line-height:16px}
+.quote-payment strong{font-size:12px;font-weight:550;color:#6c819a;letter-spacing:0;font-variant-numeric:tabular-nums}
+#matches .quote-option.selected{border-color:#3b98e6;background:#e5f1ff;box-shadow:inset 0 0 0 1px #ffffff60}
+.quote-option.selected:after{display:none}
+.quote-option.selected .quote-title,.quote-option.selected .quote-arrival{color:#2389d8}
+.quote-option.selected .quote-check{background:#3297e7;border-color:#3297e7}
+.quote-option.selected .quote-payment{border-color:#d0e5fa}
+.quote-option.selected .quote-payment strong{color:#388bc9}
+.quote-option:hover{border-color:#8dbce6!important}
+@media(max-width:360px){#matches .quote-option{padding-left:9px;padding-right:9px}.quote-arrival{font-size:22px}}
+
+/* Condense comparison into two compact quotes. */
+#matches .match-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin:12px 0 9px;line-height:17px}
+#matches .match-heading>span{font-size:9px;color:#9aa7b7;font-weight:400}
+#matches .quote-option{min-height:0;height:auto;padding:9px 10px 8px;border-radius:7px}
+.quote-title{font-size:10px;margin-bottom:7px;line-height:15px}
+.quote-check{width:11px;height:11px;font-size:8px}
+.quote-amount-line{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.quote-label{font-size:9px;line-height:15px}
+.quote-arrival{font-size:20px;line-height:25px;margin:0;letter-spacing:-.3px}
+.quote-currency{font-size:11px;margin-right:1px}
+.quote-payment{border-top:0!important;padding:0;margin-top:4px;line-height:15px;font-size:9px;justify-content:flex-start;gap:5px}
+.quote-payment strong{font-size:11px;font-weight:500}
+@media(max-width:360px){#matches .quote-option{padding-left:8px;padding-right:8px}.quote-arrival{font-size:19px}}
+
+#matches .match-heading{font-weight:400;color:#929fb0;font-size:10px;line-height:1.8}
+
+/* A single matched quote uses the full width rather than one half of a grid. */
+.matched-quote{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #cbdff3;border-radius:7px;background:#f4f9ff;padding:12px 13px}
+.matched-arrival,.matched-payment{display:flex;flex-direction:column;gap:4px}
+.matched-label{font-size:10px;color:#94a3b5;line-height:15px}
+.matched-arrival strong{font-size:22px;color:#298bd5;font-weight:650;line-height:27px;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.matched-arrival strong small{font-size:12px;font-weight:500;margin-right:2px}
+.matched-payment{text-align:right;padding-left:18px;border-left:1px solid #e0eaf5}
+.matched-payment strong{font-size:17px;font-weight:550;color:#607b97;line-height:27px;font-variant-numeric:tabular-nums}
+
+/* Independent exploration: physical number wheels, consistent quote arithmetic. */
+#tiles .tile{height:60px;min-height:60px;background:#ffffffdd}
+#tiles .amt{font-size:23px;font-weight:600}
+#tiles .tile.selected{background:#deedff}
+#customButton .amt{font-size:15px!important}
+#matches{display:none}
+.reel-panel{margin-top:12px;border:1px solid #d4e1f2;border-radius:12px;background:linear-gradient(140deg,#fff,#f3f8ff);padding:15px 13px 0;box-shadow:0 5px 14px #5480b008;overflow:hidden}
+
+
+
+#roll-again{border:1px solid #dce7f6;border-radius:20px;background:#f6faff;font-size:10px;color:#438fc8;padding:5px 9px}
+#roll-again:disabled{color:#a5b3c6;cursor:default}
+.reel-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid #e8eef7}
+.reel-label{font-size:11px;white-space:nowrap;color:#8193aa;display:flex;align-items:center;gap:6px}
+.reel-dot{width:4px;height:4px;background:#afc5df;border-radius:50%}
+.reel-money{display:flex;align-items:center;gap:4px;color:#607893}
+.reel-yen{font-size:12px}
+.reel-number{display:flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.number-wheel{height:30px;width:19px;overflow:hidden;position:relative;border:1px solid #dce6f3;border-radius:4px;background:linear-gradient(#e8eef8,#fff 44%,#fff 56%,#e8eef8);box-shadow:inset 0 1px 3px #6c88ac0a}
+.number-wheel:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#e7eff680,transparent 25%,transparent 75%,#e7eff680)}
+.number-strip{display:flex;flex-direction:column;will-change:transform}
+.number-strip span{height:28px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;line-height:28px}
+.reel-decimal{font-size:19px;font-weight:600;align-self:flex-end;padding-bottom:1px}
+.arrival-reel{padding-top:0;border-top:0}
+.arrival-reel .reel-money{color:#288ddd}
+.arrival-reel .number-wheel{border-color:#c9dff6;background:linear-gradient(#e2f0ff,#fbfdff 45%,#fbfdff 55%,#e2f0ff)}
+.arrival-reel .reel-dot{background:#3b9aeb}
+.saving-reel .reel-money{color:#4b9e88}
+.saving-reel .number-wheel{border-color:#d6e9e2;background:linear-gradient(#e9f4ef,#fff 45%,#fff 55%,#e9f4ef)}
+.saving-reel .reel-dot{background:#85bda8}
+.reel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf4fc;margin:0 -13px;padding:9px 13px;font-size:9px;color:#94a6bb;min-height:32px}
+.demo-quote{font-size:8px;color:#9aacc2;border:1px solid #d9e4f2;border-radius:3px;padding:1px 4px;white-space:nowrap}
+@media(max-width:360px){.reel-label{font-size:10px}.number-wheel{width:16px}.number-strip span{font-size:18px}.reel-number{gap:1px}}
+
+#reel-choices[hidden]{display:none!important}
+#reel-choices{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid #e5edf7}
+.choice-prompt{margin:0 0 10px;font-size:10px;color:#8c9db2;line-height:1.8}
+.reel-choice-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reel-choice{display:flex;flex-direction:column;gap:4px;border:1px solid #dce6f3;border-radius:7px;padding:9px 10px;background:#f8fbff;text-align:left;color:#6e859e}
+.choice-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:550}
+.choice-caption{font-size:9px;color:#9aaabd;line-height:1.6}
+.choice-tick{width:11px;height:11px;border:1px solid #c8d7e9;border-radius:50%;display:grid;place-items:center;font-size:8px;line-height:1;color:white}
+.reel-choice.is-chosen{border-color:#3c99e8;background:#e7f3ff;color:#298bd4}
+.reel-choice.is-chosen .choice-tick{background:#3298e7;border-color:#3298e7}
+.reel-number:has(.number-wheel){min-height:30px}
+
+#custom-match-notice[hidden]{display:none!important}
+#custom-match-notice{font-size:10px;line-height:1.8;color:#6f8eae;margin:9px 1px 0}
+
+/* Compact two-row choice lives directly under the custom amount. */
+#customPanel #reel-choices{margin:7px 0 0;padding:0;border:0}
+#customPanel .reel-choice-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#customPanel .reel-choice{flex-direction:row;align-items:center;gap:7px;min-height:29px;width:100%;border:0;border-radius:4px;padding:5px 6px;background:transparent}
+#customPanel .reel-choice.is-chosen{background:#dfedfd;color:#278bd8}
+#customPanel .choice-title{font-size:11px;font-weight:400;line-height:18px}
+#customPanel .choice-tick{width:12px;height:12px;flex:none}
+
+/* Visual system — unified typography, spacing and surfaces. */
+:root{--blue:#278ce5;--ink:#2f4056;--muted:#8a99ac;--line:#e3eaf3}
+body{background:#e9eef5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.phone{max-width:430px;min-height:920px;padding:18px 17px 12px;gap:16px;background:linear-gradient(155deg,#f0f3fb 0%,#f7f9fd 50%,#f4f7fc 100%);border:1px solid #dce4ef;border-radius:30px;box-shadow:0 18px 55px #3b587b12}
+.status{padding:3px 7px 7px;color:#28374a;font-size:12px;min-height:32px}
+.nav{height:40px;margin:0 0 2px}
+.nav strong{font-size:14px;font-weight:600;letter-spacing:.2px;color:#475a72}
+.nav .link{font-size:11px;color:#7e8ea4}
+.nav .back{font-size:27px;color:#52667f}
+.banner{padding:4px 1px 0}
+.brand{font-size:9px;letter-spacing:1.7px;color:#8d9db3;gap:6px}
+.brand>svg{height:18px;width:18px;opacity:.8}
+.brand small{font-size:9px;border:1px solid #d9e7f8;color:#6b9dcc;background:#edf5ff;padding:2px 8px;font-weight:400}
+.banner h1{font-size:27px;font-weight:650;line-height:1.35;letter-spacing:-.7px;margin:13px 0 6px;color:#2c3f56}
+.banner .sub{font-size:11px;line-height:1.8;color:#8a9bb0;letter-spacing:.2px}
+#homepage>.card:has(.account){margin-top:18px!important}
+.account{padding:0 1px;margin-bottom:16px;gap:8px}
+.avatar{background:#e8eef7;width:28px;height:28px;color:#93a7bf}
+.account b{font-size:10px;color:#8394aa;font-weight:500}
+.account .caption{font-size:9px;line-height:1.7;letter-spacing:.3px;color:#9aa7b8}
+.account .bound{font-size:9px;background:#edf4f3;color:#7da398;padding:2px 7px;letter-spacing:.3px}
+#balance-switch{border-radius:12px;border-color:#d7e3f3;background:linear-gradient(135deg,#ecf2fd,#eff5fe);padding:13px 12px 12px;box-shadow:inset 0 1px 0 #ffffffa0}
+#presets>.row{min-height:23px}
+#presets>.row b,#customPanel>.row b{font-size:12px;line-height:20px;color:#5a708a;font-weight:600}
+#preset-toggle{font-size:10px;color:#478fca;line-height:20px;padding:2px 0;min-height:26px}
+#tiles{gap:8px;margin-top:11px}
+#tiles .tile{height:55px;min-height:55px;padding:8px 3px;border:1px solid #dfe7f2;border-radius:8px;background:#ffffffed;box-shadow:0 1px 2px #42658b02}
+#tiles .amt{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.4px;color:#4b617d}
+#tiles .tile.selected{background:#e1efff;border-color:#6cace7;box-shadow:inset 0 0 0 1px #ffffff65}
+#tiles .tile.selected .amt{color:#278bda}
+.tile.selected:after{width:15px;height:14px;line-height:14px;border-radius:7px 0 6px 0;font-size:9px;background:#4b9ee3}
+#tiles #customButton{border-style:dashed;border-color:#cfdeef;background:#f6faff}
+#tiles #customButton .amt{font-size:13px!important;color:#8198b3;font-weight:500;letter-spacing:0}
+#customPanel>.row{margin-top:10px;padding-top:12px;border-top-color:#d9e4f3}
+#customPanel .inputbox{border:1px solid #dbe5f2;border-radius:8px;background:#ffffffcf;margin:10px 0 0;padding:11px 12px;min-height:59px;gap:5px;transition:border-color .18s,box-shadow .18s}
+#customPanel .inputbox:focus-within{border-color:#83b6e5;box-shadow:0 0 0 3px #5f9ee30b}
+.inputbox b{font-size:24px;font-weight:550;color:#5e7692}
+.inputbox input{font-size:25px;font-weight:550;letter-spacing:-.4px;color:#415873;line-height:1.3;caret-color:#368fdb}
+.inputbox input::placeholder{font-size:14px;letter-spacing:0;color:#b0bdce;font-weight:400}
+.inputbox input:focus-visible{outline:none}
+#clear{font-size:17px;padding:5px 1px 5px 8px;line-height:20px;color:#a7b6c9!important}
+#custom-match-notice{font-size:10px;line-height:1.8;color:#8c9fb5;margin:9px 1px 0}
+#customPanel #reel-choices{margin-top:7px}
+#customPanel .reel-choice-buttons{gap:8px}
+#customPanel .reel-choice{min-height:31px;padding:6px 8px;gap:6px;border-radius:5px;background:#ffffff65;border:1px solid #e0e9f5;color:#8195ad}
+#customPanel .reel-choice.is-chosen{border-color:#a4cbed;background:#e1efff;color:#318dd5}
+#customPanel .choice-title{font-size:11px;line-height:17px;font-weight:500}
+#customPanel .choice-tick{width:11px;height:11px;border-color:#b6cbe2}
+.reel-choice.is-chosen .choice-tick{border-color:#4198de;background:#4198de}
+.reel-panel{margin-top:14px;padding:15px 14px 0;border:1px solid #dce6f3;border-radius:12px;background:linear-gradient(140deg,#ffffff,#f8fbff);box-shadow:0 4px 15px #39679d04}
+
+
+
+#roll-again{font-size:10px;line-height:18px;padding:3px 9px;min-height:27px;background:#f6faff;border:1px solid #e0e9f5;color:#6a9fc9;border-radius:16px;white-space:nowrap}
+#roll-again:hover:not(:disabled){background:#edf6ff;border-color:#bed7ee;color:#318bd0}
+.reel-row{padding:12px 0;min-height:55px;border-top-color:#eaf0f7;gap:9px}
+.arrival-reel{padding-top:0;min-height:41px}
+.reel-label{font-size:11px;color:#8194ad;gap:7px;font-weight:400;line-height:18px}
+.reel-dot{width:3px;height:3px;background:#bccce0}
+.reel-yen{font-size:11px;color:#8c9fb6;margin-right:1px}
+.reel-number{gap:3px;min-height:30px;font-variant-numeric:tabular-nums}
+.number-wheel{width:20px;height:30px;border-radius:4px;border-color:#e1e9f3;background:linear-gradient(#edf2f9,#fff 40%,#fff 60%,#edf2f9);box-shadow:inset 0 1px 2px #617b9d05}
+.number-strip span{height:28px;line-height:28px;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.number-wheel:after{background:linear-gradient(#edf3fa60,transparent 30%,transparent 70%,#edf3fa60)}
+.arrival-reel .number-wheel{border-color:#cee3f8;background:linear-gradient(#eaf4ff,#fff 42%,#fff 58%,#eaf4ff)}
+.arrival-reel .reel-money,.arrival-reel .reel-yen{color:#348fd8}
+.arrival-reel .reel-label{color:#648aaf}
+.reel-money{color:#647e9c}
+.saving-reel .reel-money,.saving-reel .reel-yen{color:#679e8d}
+.saving-reel .number-wheel{border-color:#dcebe5;background:linear-gradient(#eef7f3,#fff 42%,#fff 58%,#eef7f3)}
+.reel-decimal{font-size:17px;color:inherit;padding-bottom:1px}
+.reel-foot{margin:0 -14px;padding:8px 14px;background:#f0f5fc;border-top:1px solid #eaf0f7;min-height:32px;font-size:8px;line-height:1.8;color:#9baec4;gap:6px}
+.demo-quote{font-size:7px;line-height:1.5;border-color:#dee7f3;color:#a5b5c9;padding:1px 3px}
+.notes.caption{font-size:9px;line-height:1.8;gap:4px;margin-top:11px;padding:0 2px;color:#9caabd}
+#homepage>h2{font-size:15px;font-weight:600;color:#556d88;line-height:23px;margin:22px 1px 11px!important}
+.steps{padding:16px 9px!important;border:1px solid #e5ebf4;border-radius:11px;background:#ffffffc9}
+.step{font-size:10px;gap:9px;color:#94a2b5;line-height:16px;font-weight:400}
+.bubble{width:35px;height:35px;background:#edf5ff;color:#5299d5;box-shadow:inset 0 0 0 1px #e1edfb}
+.bubble svg{width:19px;height:19px;stroke-width:1.5}
+.arrow{font-size:16px;color:#c5d3e5;margin-top:-20px}
+.footer{padding-top:28px}
+.consent{font-size:9px;line-height:1.8;color:#97a6b9;gap:5px;margin-bottom:11px}
+.consent input{appearance:none;width:15px;height:15px;margin:0;flex:none;border:1px solid #c4d3e5;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}
+.consent input:checked{background:#4297df;border-color:#4297df}
+.consent input:checked:after{content:'✓';font-size:9px;color:white;line-height:1}
+.blue{color:#528fbe}
+.pay{border-radius:8px;min-height:46px;padding:11px;font-size:16px;font-weight:600;letter-spacing:.5px;line-height:24px;background:linear-gradient(110deg,#4199e8,#2f8de0);box-shadow:0 3px 8px #388ddc10}
+.pay:disabled{background:#dde5ef;color:#f9fbff;box-shadow:none}
+.homebar{width:105px;height:4px;margin:20px auto 0;background:#334358;opacity:.85}
+#progress>.card{border-radius:12px;border-color:#e0e8f3}
+#progress>.card:first-child{padding:8px 15px 0}
+.summary .caption{font-size:11px;color:#8a9bb1}
+.summary .num{font-size:24px;font-weight:600;color:#506783}
+.summary .num.blue{color:#328fda}
+.timeline strong{font-size:13px;color:#607791}
+.timeline .caption{font-size:11px;line-height:1.8;color:#98a8bb}
+.action{background:#3b94df;border-radius:7px;font-size:12px;font-weight:500}
+@media(max-width:450px){.phone{margin:0 auto;padding:18px 16px max(12px,env(safe-area-inset-bottom));width:100%;min-height:100dvh;border:0;border-radius:0;box-shadow:none}.banner h1{font-size:clamp(23px,6.7vw,27px)}}
+@media(max-width:360px){.phone{padding-left:13px;padding-right:13px}.number-wheel{width:18px}.reel-number{gap:2px}.reel-label{font-size:10px}.reel-foot{font-size:7px}.consent{font-size:8px}}
+
+/* Keep supporting copy readable on a phone. */
+.banner .sub{font-size:12px}
+.nav .link{font-size:12px}.nav .back{font-size:27px}
+.account b{font-size:11px}.account .caption,.account .bound{font-size:10px}
+.reel-label{font-size:12px}.reel-foot{font-size:9px}.demo-quote{font-size:8px}
+.notes.caption{font-size:10px}.consent{font-size:10px}
+@media(max-width:360px){.reel-label{font-size:11px}.consent{font-size:9px}.reel-foot{font-size:8px}}
+
+.auto-loading{display:flex;align-items:center;gap:7px;margin:10px 0 4px;color:#8ea3bb;font-size:11px;line-height:1.8}
+.progress-spinner{width:13px;height:13px;flex:none;border:1.5px solid #dce9f7;border-top-color:#499bdf;border-right-color:#8bbce5;border-radius:50%;animation:progressSpin .9s linear infinite}
+@keyframes progressSpin{to{transform:rotate(360deg)}}
+#progress .timeline li{padding-bottom:30px}#progress .timeline li:last-child{padding-bottom:6px}
+#steam-confirm{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.progress-spinner{animation:none;border-color:#a6c5e0}}
+
+/* Larger labels, tighter quote surface. Digit mechanics remain unchanged. */
+.reel-panel{padding:12px 14px 0;margin-top:12px}
+
+
+
+.reel-row{min-height:45px;padding:7px 0}
+.arrival-reel{min-height:37px;padding-top:0}
+.reel-label{font-size:13px;line-height:21px;color:#637c99;gap:7px;font-weight:500}
+.arrival-reel .reel-label{color:#5480a9}
+.reel-dot{width:3px;height:3px}
+.reel-foot{min-height:28px;padding:6px 14px}
+@media(max-width:360px){.reel-label{font-size:12px;gap:5px}.reel-row{gap:6px}.reel-panel{padding-left:12px;padding-right:12px}.reel-foot{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+
+/* Deep blue variant: readable ink and blue accents on quiet light surfaces. */
+:root{--blue:#2469ad;--ink:#263f5b;--muted:#667e98;--line:#d4dfed}
+body{color:#29415e;background:#e0e7f0}
+.phone{background:linear-gradient(155deg,#eaf0f8,#f3f6fb 55%,#edf2f8);border-color:#cbd8e8;box-shadow:0 18px 55px #24456515}
+.status{color:#243951}.status:after{background:#15283c}
+.nav strong{color:#304d6d}.nav .link{color:#526c89}.nav .back{color:#385574}
+.brand{color:#667e9b}.brand>svg{opacity:1}.brand small{background:#e2ecf8;border-color:#c7d9ef;color:#4a719b}
+.banner h1{color:#233e5c}.banner .sub{color:#667e99}
+.account b{color:#607997}.account .caption{color:#7288a2}.avatar{color:#6e88a5;background:#e0e9f4}.account .bound{color:#527e74;background:#e2eee9}
+#balance-switch{background:linear-gradient(135deg,#e4edf9,#eaf1fb);border-color:#c4d5ea;box-shadow:inset 0 1px 0 #ffffff80}
+#presets>.row b,#customPanel>.row b{color:#405e80}
+#preset-toggle{color:#2d6da9}
+#tiles .tile{background:#f9fbff;border-color:#cddbed}
+#tiles .amt{color:#3c5779}
+#tiles .tile.selected{background:#d4e5fa;border-color:#4585c5;box-shadow:inset 0 0 0 1px #ffffff50}
+#tiles .tile.selected .amt{color:#205f9c}.tile.selected:after{background:#3274b5;color:#fff}
+#tiles #customButton{background:#eff5fc;border-color:#b8cce5}#tiles #customButton .amt{color:#5c7ca2}
+#customPanel>.row{border-color:#cbd9eb}
+#customPanel .inputbox{background:#f7faff;border-color:#c9d8ec}
+#customPanel .inputbox:focus-within{border-color:#4c83b9;box-shadow:0 0 0 3px #3b78b50b}
+.inputbox b{color:#4a6a8d}.inputbox input{color:#2e5076;caret-color:#2469ad}.inputbox input::placeholder{color:#8b9fb9}
+#clear{color:#7b91ad!important}#custom-match-notice{color:#647f9e}
+#customPanel .reel-choice{background:#f4f8fe;border-color:#cbd9ec;color:#617c9c}
+#customPanel .reel-choice.is-chosen{background:#d9e9fa;border-color:#78a3d0;color:#245f9a}
+#customPanel .choice-tick{border-color:#90adce}.reel-choice.is-chosen .choice-tick{background:#3175b7;border-color:#3175b7;color:white}
+.reel-panel{background:linear-gradient(140deg,#fff,#f4f8fd);border-color:#cbd9ea;box-shadow:0 4px 15px #2b567c06}
+#roll-again{background:#edf4fc;border-color:#cbdcf0;color:#3e73a7}#roll-again:disabled{color:#8399b3}
+#roll-again:hover:not(:disabled){background:#dfedfc;border-color:#9bbbdc;color:#255e98}
+.reel-row{border-color:#dde6f1}.reel-label{color:#49698c}.arrival-reel .reel-label{color:#315f8e}.reel-dot{background:#91abc8}
+.reel-money{color:#3d5d82}.reel-yen{color:#617e9f}
+.number-wheel{border-color:#cbd9e9;background:linear-gradient(#e5edf7,#fcfdff 40%,#fcfdff 60%,#e5edf7)}
+.number-wheel:after{background:linear-gradient(#d8e5f250,transparent 30%,transparent 70%,#d8e5f250)}
+.arrival-reel .number-wheel{border-color:#aac9e9;background:linear-gradient(#dfedfc,#fafdff 42%,#fafdff 58%,#dfedfc)}
+.arrival-reel .reel-money,.arrival-reel .reel-yen{color:#226bac}.arrival-reel .reel-dot{background:#377dbd}
+.saving-reel .reel-money,.saving-reel .reel-yen{color:#367666}
+.saving-reel .number-wheel{border-color:#bfd8d0;background:linear-gradient(#dfede7,#fbfefc 42%,#fbfefc 58%,#dfede7)}
+.saving-reel .reel-dot{background:#619e88}
+.reel-foot{background:#e8eff8;border-color:#d6e2f0;color:#6c85a2}.demo-quote{color:#7790ac;border-color:#c9d9ec}
+.notes.caption{color:#6c839f}#quote-notes[hidden]{display:none}
+#homepage>h2{color:#3c5a7e}.steps{background:#f9fbfe;border-color:#d3dfed}.step{color:#6c829f}
+.bubble{background:#e3edf9;color:#3675b0;box-shadow:inset 0 0 0 1px #cfdef0}.arrow{color:#95adca}
+.consent{color:#7288a2}.consent input{border-color:#9db6d2}.consent input:checked{background:#3375b3;border-color:#3375b3}
+.blue{color:#326da4}.pay{background:linear-gradient(110deg,#377dbb,#2869a7);box-shadow:0 3px 8px #245e9512;color:#fff}.pay:disabled{background:#cbd7e6;color:#f9fcff}
+.homebar{background:#2a415d}
+#progress>.card{border-color:#cddbec;background:#fbfdff}
+.summary .caption{color:#6c85a1}.summary .num{color:#375779}.summary .num.blue{color:#256ca8}
+#progress>.card:first-child>.blue{border-color:#dce6f2;color:#3e729f}
+.timeline strong{color:#4d6c8e}.timeline .active strong{color:#246ba9}.timeline .done strong{color:#3d5f82}.timeline .pending strong{color:#8297b0}
+.timeline .caption{color:#728aa5}.timeline li{border-color:#ccdbee}
+.marker{background:#b3c6dd;box-shadow:0 0 0 3px #edf3fb}.active .marker{background:#367bb7;box-shadow:0 0 0 4px #dceafb}.done .marker{background:#6f9ac1}
+.action{background:#3274b1;color:#fff}.action:disabled{background:#cbd7e6}
+.auto-loading{color:#6986a5}.progress-spinner{border-color:#d0e0f1;border-top-color:#2a70ad;border-right-color:#79a6cd}
+#progress>.caption,.help{color:#6d85a0}
+.demo{background:#edf3fa;border-color:#cad9eb}.demo>.caption{color:#718aa7}.demo button{color:#5d7a9b;border-color:#cad9ec}.demo button.current{color:#285f97;background:#dfedfc;border-color:#80a7ce}
+@media(max-width:450px){body{background:#edf2f8}}
+
+.manual-fallback{margin-top:10px}.manual-fallback p{margin:0 0 9px;font-size:11px;line-height:1.8;color:#a07b50}.manual-fallback .action{margin-top:0}
+
+/* Progress page — a more readable hierarchy and relaxed rhythm. */
+.phone:has(#progress:not(.hidden)) .nav{height:48px;margin-bottom:7px}
+.phone:has(#progress:not(.hidden)) .nav strong{font-size:17px;font-weight:600}
+.phone:has(#progress:not(.hidden)) #helpBtn{font-size:13px;padding:7px 0}
+#progress>.card:first-child{padding:10px 18px 0;border-radius:13px;background:#fcfdff}
+#progress .summary>div{min-height:65px;gap:14px}
+#progress .summary .caption{font-size:13px;line-height:1.8;color:#6b819d}
+#progress .summary .num{font-size:29px;font-weight:600;line-height:1.3;color:#345676;letter-spacing:-.4px}
+#progress .summary .num.blue{color:#286eac}
+#progress>.card:first-child>.blue{font-size:13px;padding:14px 0;line-height:21px;margin-top:8px!important;color:#477999}
+#progress>.card:has(.timeline){margin-top:18px!important;padding:26px 22px 18px!important;border-radius:13px;background:#fcfdff}
+#progress .timeline{padding-left:4px}
+#progress .timeline li{margin-left:9px;padding-left:28px;padding-bottom:36px;border-color:#d0deed}
+#progress .timeline li:last-child{padding-bottom:6px}
+#progress .timeline strong{font-size:17px;line-height:25px;font-weight:600;color:#4d6987}
+#progress .timeline .active strong{color:#286da8}
+#progress .timeline .done strong{color:#436582}
+#progress .timeline .pending strong{color:#8397b0}
+#progress .timeline .caption{font-size:13px;line-height:1.85;margin:9px 0 0;color:#7a8fa7}
+#progress .marker{top:3px;width:20px;height:20px;left:-10px;font-size:11px;line-height:1}
+#progress .auto-loading{font-size:13px;line-height:1.85;gap:9px;margin:10px 0 0;color:#6c88a4}
+#progress .progress-spinner{width:16px;height:16px;border-width:2px}
+#progress .action{min-height:46px;padding:11px 14px;border-radius:8px;font-size:15px;font-weight:550;line-height:24px;letter-spacing:.3px;margin-top:15px;background:linear-gradient(110deg,#397fba,#2b6ca8)}
+#progress .manual-fallback{margin-top:10px}
+#progress .manual-fallback p{font-size:13px;line-height:1.85;color:#997a53;margin-bottom:11px}
+#progress .manual-fallback .action{margin-top:0}
+#progress>p.caption{font-size:12px!important;line-height:1.85;margin:18px 12px 0;color:#8094ad}
+#progress>.help{padding:16px 18px;font-size:13px;line-height:1.9;color:#69829e}
+@media(max-width:360px){#progress>.card:has(.timeline){padding-left:18px!important;padding-right:18px!important}#progress .summary .num{font-size:27px}#progress .timeline li{padding-left:24px}}
+
+#progress .timeline .arrival-notice strong{color:#526f8e}
+#progress .timeline .arrival-notice>.marker{background:#e7eef6;color:#7290ae;box-shadow:0 0 0 3px #f5f8fc;font-size:15px;font-weight:400}
+#progress>p.caption:empty{display:none}
+
+#progress>.progress-explainer{font-size:11px;line-height:1.8;color:#7188a2;margin:17px 3px 10px}
+#progress>.progress-explainer+.card:has(.timeline){margin-top:0!important}
+
+/* Essential information only: compact identity, one primary outcome. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.banner{padding:2px 1px 0}.banner h1{margin:5px 0 0;font-size:25px;line-height:1.4}
+#homepage>.card:has(.account){margin-top:12px!important}
+.compact-account{gap:12px;margin-bottom:12px;padding:12px 13px;border:1px solid #d7e3f1;border-radius:12px;background:linear-gradient(115deg,#fff 45%,#f3f8fe);box-shadow:0 2px 8px #2b567c06}
+.account-avatar{display:grid;flex:0 0 44px;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#354b63,#19283b);color:#f3f7fc;font-size:24px;font-weight:600;line-height:1}
+.account-identity{display:grid;gap:3px;min-width:0}
+.account-name{color:#233e5c;font-size:16px;font-weight:650;line-height:21px;overflow-wrap:anywhere}
+.compact-account .account-id{display:flex;flex-wrap:wrap;column-gap:6px;color:#59738f;font-size:11px;line-height:16px;font-variant-numeric:tabular-nums}
+.compact-account .account-id span:first-child{color:#7288a2}
+.account-trade-status{display:flex;align-items:center;gap:5px;color:#26735f;font-size:11px;font-weight:600;line-height:16px}
+.account-trade-dot{flex:none;width:6px;height:6px;border-radius:50%;background:#2b9678}
+.reel-panel{padding-bottom:3px}
+#progress>.card.progress-amount-card:first-child{padding:20px 18px 0;background:linear-gradient(135deg,#fcfdff,#f3f8ff)}
+.progress-amount-label{font-size:13px;color:#7288a2;line-height:22px}
+.progress-amount-main{font-size:36px;line-height:1.35;font-weight:600;letter-spacing:-.8px;color:#286ba6;margin:5px 0 16px;font-variant-numeric:tabular-nums}
+.progress-amount-main>span{font-size:19px;font-weight:500;margin-right:4px;letter-spacing:0}
+.progress-amount-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #dce6f2;padding:14px 0}
+.progress-amount-meta>div{display:flex;align-items:baseline;gap:6px;line-height:22px;white-space:nowrap}
+.progress-amount-meta span{font-size:12px;color:#8296ad}
+.progress-amount-meta strong{font-size:15px;font-weight:550;color:#4d6b8c;font-variant-numeric:tabular-nums}
+.progress-amount-meta .progress-saving span{color:#73998c}
+.progress-amount-meta .progress-saving strong{color:#39826c;font-size:16px}
+@media(max-width:360px){.banner h1{font-size:24px}.progress-amount-meta{gap:8px}.progress-amount-meta span{font-size:11px}.progress-amount-meta strong{font-size:14px}.progress-amount-meta .progress-saving strong{font-size:15px}}
+
+/* Restore business identity while keeping the header concise. */
+.banner h1{font-size:26px;line-height:1.4;letter-spacing:-.6px;margin:5px 0 5px;color:#233e5c}
+.business-subtitle{margin:0;font-size:12px;line-height:1.8;color:#7088a3}
+.reel-label{font-size:14px;line-height:22px;font-weight:500;color:#45678a;gap:0}
+.arrival-reel .reel-label{color:#315f8e}
+@media(max-width:360px){.banner h1{font-size:24px}.business-subtitle{font-size:11px}.reel-label{font-size:13px}.reel-number{gap:1px}.number-wheel{width:17px}}
+
+#roll-again[hidden]{display:none!important}
+#progress>.progress-explainer{font-size:11px;line-height:1.9;margin:17px 3px 10px}
+.steps .step{font-size:10px}
+@media(max-width:360px){.steps{padding-left:5px!important;padding-right:5px!important}.steps .step{font-size:9px}}
+
+/* Make the amount decision and denomination unit easy to notice. */
+#custom-match-notice{font-size:13px;line-height:1.85;font-weight:550;color:#355f89;margin:12px 0 9px;padding:9px 10px;background:#dfebfa;border-left:3px solid #568ec2;border-radius:3px 6px 6px 3px}
+@media(max-width:360px){#custom-match-notice{font-size:12px}}
+
+.reel-heading h2{font-size:18px;line-height:26px;font-weight:600;color:#345c82}
+.business-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.business-heading h1{flex:1}
+#helpBtn[hidden]{display:none!important}.nav:has(#helpBtn[hidden]){justify-content:flex-start}.nav:has(#helpBtn[hidden]) #title{position:absolute;left:50%;transform:translateX(-50%)}
+.listing-failure p{font-size:12px;line-height:1.9;color:#9b7b52;margin:10px 0}.inventory-link{display:block;text-align:center;text-decoration:none;box-sizing:border-box}.manual-done{background:none;border:0;color:#3e7eb4;font-size:12px;padding:12px 0 0;width:100%}
+.record-tabs{display:flex;gap:5px;border-bottom:1px solid #d5e0ef;margin:0 0 17px}.record-tabs button{flex:1;border:0;background:none;padding:13px 0;font-size:13px;color:#8094ad;position:relative}.record-tabs button[aria-selected=true]{color:#345d85;font-weight:600}.record-tabs button[aria-selected=true]:after{content:'';position:absolute;bottom:-1px;left:28%;right:28%;height:3px;border-radius:3px;background:#3c78ac}
+.exchange-record{display:block;width:100%;text-align:left;border:1px solid #d7e2ef;border-radius:11px;padding:16px;background:#fcfdff;margin:0 0 12px;color:#3f5e80}.record-status{font-size:11px;color:#568ab7}.record-status.is-done{color:#67988a}.record-end,.record-empty{text-align:center;font-size:12px;color:#99aabd;margin:24px 0}.record-note{font-size:10px;color:#95a6bb;line-height:1.9;margin:15px 3px}
+.phone:has(#records-page:not(.hidden)) .nav strong{font-size:17px}
+
+/* Help sits next to the headline, with an anchored hover tooltip. */
+.business-heading{position:relative;justify-content:flex-start;align-items:center;gap:6px}
+.business-heading h1{flex:0 1 auto;min-width:0}
+
+#progress>.receipt-card,#progress>.manual-guide{padding:20px 18px;border:1px solid #d3e0ef;border-radius:12px;background:#fcfdff;margin-top:16px}
+#progress>.progress-explainer+.receipt-card{margin-top:0}
+.split-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+.split-card-head h2{font-size:16px;font-weight:600;line-height:24px;color:#3d6084;margin:0}
+.split-badge{font-size:10px;line-height:18px;color:#6991b6;background:#eaf3fc;border:1px solid #d5e6f5;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.arrived-badge{color:#5d917e;background:#edf5f0;border-color:#d6e6de}
+.receipt-count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#839ab2}
+.receipt-count strong{font-size:21px;color:#3d719f;font-weight:600;font-variant-numeric:tabular-nums}
+.receipt-count strong span{font-size:13px;color:#8da3ba;font-weight:400}
+.receipt-track{height:5px;background:#e7eef7;border-radius:4px;overflow:hidden;margin:12px 0}
+.receipt-track>span{display:block;height:100%;background:#709fc6;border-radius:4px;transition:width .3s}
+#progress .receipt-card .auto-loading{font-size:12px;line-height:1.8;margin:10px 0 0;color:#839bb4}
+#progress .receipt-ready{font-size:12px;color:#789d8b;line-height:1.8;margin:10px 0 0}
+.manual-label{font-size:10px;color:#95a6b8;white-space:nowrap}
+@media(max-width:360px){.split-card-head h2{font-size:14px}.manual-label{font-size:9px}}
+.balance-quote{border:1px solid #c4d5ea;border-radius:12px;background:linear-gradient(155deg,#e4edf9,#f4f8fd)}
+.balance-quote #balance-switch{border:0;border-radius:0;background:none;box-shadow:none}
+.balance-quote .reel-panel{display:flex;flex-direction:column;gap:0;margin:0;padding:3px 14px 10px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.balance-quote .reel-panel[hidden]{display:none}
+.balance-quote .reel-row{min-height:44px;padding:6px 0;border:0}
+.balance-quote .reel-row+.reel-row{border-top:1px solid #d8e3f0}
+.balance-quote .reel-label{font-size:13px;line-height:20px}
+.balance-quote .reel-money{gap:2px;flex:none;font-size:25px;font-weight:600}
+.balance-quote .quote-cost .reel-money{font-size:20px}
+.balance-quote .reel-yen{font-size:.72em;margin:0}
+:is(.balance-quote,.pay-quote) .reel-number{min-height:28px;gap:0}
+:is(.balance-quote,.pay-quote) .number-wheel{height:28px;width:.62em;border:0;background:none;box-shadow:none}
+:is(.balance-quote,.pay-quote) .number-wheel:after{content:none}
+:is(.balance-quote,.pay-quote) .number-strip span,:is(.balance-quote,.pay-quote) .reel-decimal{font-size:inherit;letter-spacing:normal}
+:is(.balance-quote,.pay-quote) .reel-decimal{align-self:center;padding:0}
+.quote-cost-values{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.quote-saving{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:2px 6px;background:#e4f2e9;color:#367666;font-size:10px;font-weight:650;line-height:16px;font-variant-numeric:tabular-nums}
+#homepage #pay{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.pay-quote,.pay-amount{display:inline-flex;align-items:center}
+.pay-quote{gap:6px}
+.pay-quote[hidden]{display:none}
+.pay-amount{gap:2px;font-weight:650;letter-spacing:0}
+.pay-quote-divider{opacity:.72}
+
+.balance-quote .quote-saving .reel-number{min-height:16px}
+.balance-quote .quote-saving .number-wheel,.balance-quote .quote-saving .number-strip span{height:16px;line-height:16px}
+.purchase-guide{margin-top:20px}
+.purchase-guide h2{margin:0 0 9px;color:#3c5a7e;font-size:15px;font-weight:650;line-height:22px}
+.purchase-guide button{font-family:inherit}
+.steps.purchase-guide-card{display:block;width:100%;padding:13px 10px!important}
+.purchase-guide-steps{--step-icon-size:35px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(2,minmax(0,1.8fr));align-items:start}
+.purchase-guide-steps > *{grid-row:1}
+.purchase-guide-steps .step{gap:7px;color:#456789;font-size:clamp(10px,3.25vw,11px);font-weight:500;line-height:1.5;white-space:nowrap}
+.purchase-guide-steps .step:nth-child(1){grid-column:1/3}
+.purchase-guide-steps .step:nth-child(3){grid-column:3/5}
+.purchase-guide-steps .step:nth-child(5){grid-column:5/7}
+.purchase-guide-steps .arrow:nth-child(2){grid-column:2/4}
+.purchase-guide-steps .arrow:nth-child(4){grid-column:4/6}
+.purchase-guide-steps .bubble,.purchase-guide-steps .arrow{height:var(--step-icon-size)}
+.purchase-guide-steps .arrow{display:grid;place-items:center;margin:0;padding:0;line-height:1;pointer-events:none}
+:is(.purchase-guide,.redemption-flow-heading) .purchase-guide-heading{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:inherit;font:inherit}.purchase-guide-heading span{font-size:12px;color:#6c829f}
+.purchase-guide-card:hover,.purchase-faq button:hover{background:#f4f9ff}
+.purchase-faq{margin:0;padding:0 13px;list-style:none;background:#f9fbfe;border:1px solid #d3dfed}
+.purchase-faq li+li{border-top:1px solid #e1eaf5}
+.purchase-faq button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;padding:8px 2px;border:0;background:none;color:#365674;font-size:13px;text-align:left}
+.purchase-faq button span{color:#6c829f;font-size:18px}
+#purchase-guide-sheet{position:fixed;inset:auto 0 0;width:100%;max-width:430px;height:55vh;height:55dvh;max-height:85dvh;margin:0 auto;padding:0;border:0;border-radius:18px 18px 0 0;background:#fff;color:#294763;overflow:hidden}
+#purchase-guide-sheet::backdrop{background:#15263c63}
+body:has(#purchase-guide-sheet[open]){overflow:hidden}
+.purchase-sheet-panel{display:flex;flex-direction:column;height:100%}
+.purchase-sheet-heading{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid #e1eaf5}
+.purchase-sheet-heading h2{font-size:17px;line-height:1.4}
+.purchase-sheet-heading button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#edf3fa;color:#395c7c;font-size:22px}
+.purchase-sheet-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 17px max(18px,env(safe-area-inset-bottom));color:#506b84;font-size:14px;line-height:1.7}
+.purchase-sheet-content h3{margin:0 0 4px;color:#294763;font-size:14px}
+.purchase-sheet-content p{margin:0 0 12px}
+.purchase-sheet-content ol{margin:0;padding-left:21px}
+.purchase-sheet-content li+li{margin-top:9px}
+@media(max-width:450px){#purchase-guide-sheet{max-width:450px}}
+#helpBtn:has(.record-entry-count){display:inline-flex;align-items:center;gap:5px}
+.record-entry-count{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#2c70ac;color:#fff;font-size:10px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+#payment-loading{max-width:calc(100% - 32px);padding:18px 22px;border:1px solid #d8e5f3;border-radius:14px;background:#fbfdff;color:#355a7e;box-shadow:0 8px 24px #1d446229}
+#payment-loading::backdrop{background:#15263c58}
+body:has(#payment-loading[open]){overflow:hidden}
+.payment-loading-status{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;font-weight:600}
+.payment-loading-status .progress-spinner{width:17px;height:17px;border-width:2px}
+#payment-case-debug h2{margin:0 0 10px;color:#355a7e;font-size:15px}
+.payment-case-options{display:grid;gap:2px;margin:0;padding:0;border:0}
+.payment-case-options label{display:flex;align-items:center;gap:7px;min-height:32px;color:#3c5873;font-size:13px;cursor:pointer}
+.payment-case-options input{margin:0;accent-color:#3479b8}
+body:has(#homepage.hidden) #payment-case-debug{display:none}
+@media(min-width:1040px){#payment-case-debug{position:fixed;top:28px;left:calc(50% + 234px);width:244px;margin:0}}
+.account-trade-status.is-restricted{color:#9a432c}
+.account-trade-status.is-restricted .account-trade-dot{background:#b9583d}
+:is(#steam-check-issue,#steam-token-device,#automatic-token-intro,#steam-binding-demo){width:min(332px,calc(100% - 32px));padding:20px;border:1px solid #d8e5f3;border-radius:14px;background:#fbfdff;color:#294763;box-shadow:0 8px 24px #1d446229}
+:is(#steam-check-issue,#steam-token-device,#automatic-token-intro,#steam-binding-demo)::backdrop{background:#15263c63}
+body:has(#steam-check-issue[open]){overflow:hidden}
+:is(#steam-check-issue,#steam-token-device,#automatic-token-intro,#steam-binding-demo) h2{font-size:17px;line-height:1.45}
+:is(#steam-check-issue,#steam-token-device,#automatic-token-intro,#steam-binding-demo) p{margin:9px 0 18px;color:#516d86;font-size:13px;line-height:1.7}
+.steam-check-actions{display:flex;gap:9px}
+.steam-check-actions button{flex:1;min-height:42px;padding:8px;border:1px solid transparent;border-radius:8px;font:inherit;font-size:14px;font-weight:600}
+.steam-check-actions .steam-check-secondary{border-color:#cfdef0;background:#f1f6fc;color:#426483}
+.steam-check-actions .steam-check-primary{background:#3075b3;color:white}
+.redemption-timeline{list-style:none;display:grid;gap:10px;margin:8px 0 0;padding:0}
+.redemption-step{position:relative;padding-left:24px}
+.redemption-step:not(:last-child)::before{content:'';position:absolute;top:23px;left:7px;width:1px;height:calc(100% + 10px);background:#cdd9e7}
+.redemption-marker{position:absolute;top:23px;left:7.5px;display:grid;place-items:center;width:9px;height:9px;transform:translate(-50%,-50%);border:1px solid #b7c4d4;border-radius:50%;background:#f0f4fa;font-size:8px;line-height:1}
+.redemption-step.is-current .redemption-marker{width:11px;height:11px;border-color:#3379b7;background:#3379b7;box-shadow:0 0 0 3px #dbe9f7}
+.redemption-step.is-complete .redemption-marker{width:14px;height:14px;border-color:#b7d4c9;background:#e8f3ee;color:#36745e;font-weight:700}
+.redemption-step-content{padding:12px 10px 11px}
+.redemption-step.is-current .redemption-step-content{padding:12px 13px 14px;border-radius:11px;background:#fff;box-shadow:0 2px 9px #2445650c}
+.redemption-step-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.redemption-step-head h2{margin:0;font-size:14px;font-weight:650;line-height:22px;color:#59728c}
+.redemption-step.is-current h2{color:#2e516f}
+.redemption-step.is-pending h2,.redemption-step.is-pending .redemption-step-note{color:#758497}
+.redemption-step-note{margin:5px 0 0;color:#687e94;font-size:12px;line-height:1.65}
+#progress>.redemption-order{margin-top:17px;padding:14px 16px;/* border:1px solid #d8e4f0; */border-radius:11px;background:#f9fbfe}
+.redemption-order h2{margin:0 0 8px;color:#395c7b;font-size:14px;font-weight:650;line-height:22px}
+.redemption-order-fields{display:grid;gap:6px;margin:0;color:#526b84;font-size:12px;line-height:1.7}
+.redemption-order-fields div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.redemption-order-fields dt{color:#6c8299}
+.redemption-order-fields dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#progress>.progress-amount-card,#progress>.redemption-order{border:0}
+#progress>.card.progress-amount-card:first-child{padding:17px 16px 14px}
+.redemption-order-heading{display:flex;align-items:center;gap:7px}
+.redemption-order-heading h2{margin:0;color:#254966;font-size:21px;font-weight:650;line-height:27px}
+.redemption-order-mark{display:grid;place-items:center;flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#e0edfa;color:#3075b3;font-size:10px}
+.redemption-order-mark:empty::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.is-procured .redemption-order-mark{background:#e1f1e9;color:#318268}
+.redemption-order-estimate{margin-top:9px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;padding:8px 10px;border-radius:7px;background:#eaf2fc}
+.redemption-order-estimate .progress-amount-label{font-size:12px;color:#496987}
+.redemption-order-estimate .progress-amount-main{margin:0;font-size:20px;letter-spacing:0}
+.redemption-order-estimate .progress-amount-main>span{font-size:13px;margin-right:3px}
+.redemption-procurement-count{font-variant-numeric:tabular-nums}
+.redemption-flow-heading{margin:16px 0 0;color:#3c5a7e;font-size:15px;font-weight:650;line-height:22px}
+.purchase-sheet-content .purchase-flow-cards{display:grid;gap:8px;padding-left:0;list-style:none;counter-reset:purchase-flow}
+.purchase-flow-cards>li{position:relative;counter-increment:purchase-flow;margin:0;padding:10px 11px 10px 37px;border-radius:8px;background:#f1f6fc}
+.purchase-sheet-content .purchase-flow-cards>li+li{margin:0}
+.purchase-flow-cards>li::before{content:counter(purchase-flow);position:absolute;top:11px;left:10px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#dceafa;color:#386d9c;font-size:11px;font-weight:650}
+.purchase-flow-cards p{margin:0}
+#phone{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#phone>.homebar{position:fixed;z-index:5;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;pointer-events:none}
+.redemption-flow-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.redemption-flow-heading h2{font:inherit}
+.redemption-flow-heading .purchase-guide-heading{min-height:30px;font-size:12px;font-weight:500;color:#567995}
+.redemption-steam-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.redemption-steam-price{color:#687e94;font-size:11px;line-height:1.5}
+.redemption-steam-price strong{color:#395d80;font-size:13px;font-variant-numeric:tabular-nums}
+.redemption-steam-tutorial{display:inline-flex;flex:none;align-items:center;gap:4px;min-height:32px;padding:0;border:0;background:transparent;color:#386d9c;font:inherit;font-size:12px;font-weight:600}
+.purchase-sheet-footer{flex:none;padding:8px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid #e1eaf5;background:#fff}
+.purchase-sheet-footer .action{min-height:42px;padding:9px 12px;font-size:14px}
+#steam-token-debug h2{margin:0 0 7px;color:#355a7e;font-size:14px}
+body:has(#progress.hidden) #steam-token-debug{display:none}
+.redemption-order-estimate{position:relative}
+.redemption-estimate-value{display:inline-flex;align-items:center;gap:6px}
+.redemption-estimate-help summary{display:grid;place-items:center;width:19px;height:19px;border:1px solid #a7bdd5;border-radius:50%;background:#f7fbff;color:#486d91;font-size:12px;font-weight:600;line-height:1;list-style:none;cursor:pointer}
+.redemption-estimate-help summary::-webkit-details-marker{display:none}
+.redemption-estimate-help[open] summary{background:#dceafb}
+.redemption-estimate-help p{position:absolute;top:calc(100% + 6px);right:0;z-index:6;width:min(250px,100%);margin:0;padding:9px 11px;border:1px solid #d7e4f2;border-radius:8px;background:#fff;color:#4d6881;font-size:12px;line-height:1.6;box-shadow:0 4px 12px #24456518}
+.exchange-record .record-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#647d96;font-size:11px;font-variant-numeric:tabular-nums}
+.exchange-record .record-status{padding:2px 7px;border-radius:999px;background:#ebf3fc;color:#376b9b;font-size:11px;font-weight:600;line-height:16px}
+.exchange-record .record-status.is-done{background:#eaf4ee;color:#3e765e}
+.record-estimate{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:9px 0;color:#4d6a87;font-size:12px}
+.record-estimate strong{color:#285e91;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.record-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;padding-top:8px;border-top:1px solid #e6edf6;color:#667f97;font-size:11px}
+.record-details strong{color:#405e7d;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balance-quote .arrival-reel .reel-label{flex:none}
+.balance-quote .arrival-reel .reel-money{flex:0 1 auto;justify-content:flex-end}
+.reel-arrival-surplus{margin-left:3px;color:#4d7294;font-size:11px;font-weight:500;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.balance-quote .arrival-reel .reel-money{font-size:22px}.reel-arrival-surplus{font-size:10px}}
+[data-listing-version="auto"] [data-manual-listing],[data-listing-version="manual"] [data-auto-listing]{display:none}
+.purchase-guide-steps--auto{grid-template-columns:repeat(8,minmax(0,1fr))}
+.purchase-guide-steps--auto .step{white-space:normal;min-width:0}
+.purchase-guide-steps--auto .arrow:nth-child(6){grid-column:6/8}
+.purchase-guide-steps--auto .step:nth-child(7){grid-column:7/9}
+.redemption-step-head--auto{flex-wrap:nowrap}
+.redemption-step-head--auto h2{min-width:0;font-size:clamp(12px,3.7vw,14px);overflow-wrap:anywhere}
+.redemption-token-action{min-height:44px;margin-top:10px;padding:8px 12px;font-size:14px}
+#listing-version-switch h2{margin:0 0 9px;color:#355a7e;font-size:15px}
+.listing-version-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;border:0}
+.listing-version-options label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px;border:1px solid #cddcec;border-radius:8px;background:#fbfdff;color:#456789;font-size:12px;cursor:pointer}
+.listing-version-options label:has(:checked){border-color:#6a9dc7;background:#e1eefb;color:#295a86;font-weight:650}
+.listing-version-options input{margin:0;accent-color:#3479b8}
+.redemption-credited{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 10px 0;color:#557795;font-size:12px}
+.redemption-credited strong{color:#2c668f;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.redemption-steam-tutorial:disabled{color:#7f8fa1}
+body:has(#automatic-token-intro[open]){overflow:hidden}
+#automatic-token-intro #automatic-token-intro-text{margin-bottom:8px}
+.automatic-token-steps{margin:0 0 15px;padding-left:21px;color:#516d86;font-size:13px;line-height:1.65}
+.automatic-token-steps li+li{margin-top:6px}
+.automatic-token-opt-out{display:flex;align-items:center;gap:7px;margin-bottom:12px;color:#526e87;font-size:12px;cursor:pointer}
+.automatic-token-opt-out input{margin:0;accent-color:#3075b3}
+.manual-tutorial{margin:16px 0 12px}
+.manual-tutorial h2{margin:0 0 8px;color:#395c7b;font-size:14px;font-weight:650;line-height:22px;display:flex;align-items:center;justify-content:space-between}
+.manual-tutorial .manual-tutorial-more{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:#386d9c;font:inherit;font-size:12px;font-weight:600}
+.manual-tutorial-card{display:block;width:100%;padding:13px 10px!important;background:#f9fbfe;border:1px solid #d3dfed}
+.manual-tutorial-card:hover{background:#f4f9ff}
+.manual-tutorial-flow{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:start;text-align:center}
+.manual-tutorial-flow .step{display:flex;flex-direction:column;align-items:center;gap:5px;color:#25496e;font-size:12px;font-weight:600;line-height:17px}
+.manual-tutorial-flow small{font-size:10px;font-weight:400;color:#53708e;line-height:14px}
+.manual-tutorial-flow .bubble{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e3edf9;color:#3075b3}
+.manual-tutorial-flow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.manual-tutorial-flow .arrow{margin:0;color:#87aacf;font-size:18px;line-height:34px}
+.account-trade-status.is-warning{color:#b87528}
+.account-trade-status.is-warning .account-trade-dot{background:#dd963e}
+
+#steam-trade-status{padding:0;border:0;background:transparent;font-family:inherit;text-align:left}
+#steam-trade-status:enabled{cursor:pointer}
+.account-id[hidden]{display:none}
+.phone.steam-binding-mode{background:linear-gradient(135deg,#d9f6eb 0%,#cce9ff 32%,#e5f5fc 65%)}
+#steam-binding-page{min-height:650px}
+.steam-binding-hero{position:relative;padding:30px 8px 38px}
+.steam-binding-hero h1{position:relative;z-index:1;margin:0 0 24px;color:#17456a;font-size:26px;letter-spacing:-.5px}
+.steam-binding-hero p{position:relative;z-index:1;color:#315770;font-size:15px;line-height:1.8;margin:0}
+.steam-binding-shield{position:absolute;right:7px;top:12px;display:grid;place-items:center;width:80px;height:100px;background:linear-gradient(140deg,#bbddff,#4b91e3);border:5px solid #abd4ff;border-radius:32px 32px 46px 46px;transform:rotate(12deg);color:white;font-size:48px;box-shadow:0 5px 14px #5e9ddd33}
+#steam-binding-add{display:block;width:100%;min-height:48px;border:0;border-radius:6px;color:white;background:#0785f4;font-size:19px}
+.progress-amount-card.is-failed .redemption-order-mark{background:#fbe8e7;color:#ad4444;box-shadow:none}
+.redemption-failure-reason{margin:8px 0 0;color:#63778d;font-size:12px;line-height:1.6}
+.redemption-manual-listing-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+</style></head><body data-listing-version="auto"><main class="phone" id="phone"><div class="status"><span>10:20</span><span>▴▴▴  ◉  ▰</span></div><div class="nav"><button class="link back" id="back" aria-label="返回">‹</button><strong id="title"></strong><button class="link" id="helpBtn">充值记录</button></div><section id="homepage"><div class="banner"><div class="business-heading"><h1>省钱充Steam余额</h1></div></div><div class="card" style="margin-top:14px"><div class="account compact-account"><span class="account-avatar" aria-hidden="true">?</span><div class="account-identity"><strong class="account-name" id="steam-account-name">Chase</strong><div class="account-id"><span>Steam ID</span> <span id="steam-account-id" data-demo-steam-id="76560000000000821">7656****0821</span></div><button type="button" disabled class="account-trade-status" id="steam-trade-status"><span class="account-trade-dot" aria-hidden="true"></span><span id="steam-trade-label">账号可交易</span></button></div></div><div class="balance-quote"><div id="balance-switch"><div id="presets"><div class="row"><b>您要充多少Steam余额（元）</b><button type="button" class="smalllink" id="preset-toggle" aria-controls="preset-drawer" aria-expanded="true">切回固定面额 ⌄</button></div><div id="preset-drawer" class="fold-drawer"><div class="fold-inner"><div class="grid" id="tiles"></div></div></div></div><div id="custom-drawer" class="fold-drawer"><div class="fold-inner"><div id="customPanel"><div class="row"><b>自定义余额</b><button class="smalllink" id="returnPreset">展开快捷档位 ⌄</button></div><div class="inputbox"><b>¥</b><input id="amount" type="text" inputmode="decimal" placeholder="输入目标金额" aria-label="输入目标金额"><button class="link" id="clear" style="color:#a0a9b6">×</button></div><p id="custom-match-notice" hidden role="status"></p><div id="reel-choices" hidden></div><div id="matches"></div></div></div></div></div><section class="reel-panel" id="balance-quote-result" aria-label="本次兑换报价" hidden><button type="button" id="roll-again" hidden aria-hidden="true"></button><div class="reel-row arrival-reel"><span class="reel-label">预计到账</span><div class="reel-money"><span class="reel-yen">￥</span><div id="reel-arrival" class="reel-number"></div><span id="reel-arrival-surplus" class="reel-arrival-surplus" hidden></span></div></div><div class="reel-row quote-cost"><span class="reel-label">花费</span><div class="quote-cost-values"><span class="quote-saving">省 <span aria-hidden="true">¥</span><span id="reel-saving" class="reel-number"></span></span><div class="reel-money"><span class="reel-yen">¥</span><div id="reel-price" class="reel-number"></div></div></div></div></section><span id="roll-status" class="sr-only" role="status" aria-live="polite"></span></div><div class="notes caption" id="quote-notes" hidden>*预计1-2小时到账，受市场影响，实际到账余额可能有细微偏差</div><button type="button" class="pay" id="pay" disabled><span id="pay-label">立即支付</span><span class="pay-quote" id="pay-quote" hidden aria-hidden="true"><span class="pay-quote-divider">·</span><span class="pay-amount"><span>¥</span><span id="pay-price" class="reel-number"></span></span></span></button></div><section class="purchase-guide" aria-labelledby="purchase-guide-title">
+  <h2 id="purchase-guide-title"><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">充值流程 <span aria-hidden="true">&gt;</span></button></h2>
+  <button type="button" class="card steps purchase-guide-card" data-guide="flow" aria-haspopup="dialog">
+    <span class="purchase-guide-steps" data-manual-listing>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M16 12h5v4h-5a2 2 0 0 1 0-4Z"/></svg></span>支付订单</span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v9l9 5 9-5V8L12 3ZM3 8l9 5 9-5M12 13v9M7 5.8l9 5"/></svg></span>系统自动采购</span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span><span>上架Steam市场令牌确认</span></span>
+    </span>
+    <span class="purchase-guide-steps purchase-guide-steps--auto" data-auto-listing>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M16 12h5v4h-5a2 2 0 0 1 0-4Z"/></svg></span>支付订单</span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v9l9 5 9-5V8L12 3ZM3 8l9 5 9-5M12 13v9M7 5.8l9 5"/></svg></span>系统自动采购</span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span><span>Steam令牌确认</span></span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>等待余额到账</span>
+    </span>
+  </button>
+</section>
+<section class="purchase-guide" aria-labelledby="purchase-faq-title">
+  <h2 id="purchase-faq-title">常见问题</h2>
+  <ul class="card purchase-faq">
+    <li><button type="button" data-guide="receiving" aria-haspopup="dialog">怎么查看饰品到货进度？<span aria-hidden="true">›</span></button></li>
+    <li data-manual-listing><button type="button" data-guide="listing" aria-haspopup="dialog">饰品到货后怎么上架？<span aria-hidden="true">›</span></button></li>
+    <li data-auto-listing><button type="button" data-guide="listing" aria-haspopup="dialog">系统什么时候自动上架？<span aria-hidden="true">›</span></button></li>
+    <li><button type="button" data-guide="confirming" aria-haspopup="dialog">怎么完成 Steam 令牌确认？<span aria-hidden="true">›</span></button></li>
+    <li><button type="button" data-guide="wallet" aria-haspopup="dialog">为什么还没收到 Steam 余额？<span aria-hidden="true">›</span></button></li>
+  </ul>
+</section>
+</section><section id="steam-binding-page" class="hidden" aria-labelledby="steam-binding-heading">
+  <div class="steam-binding-hero">
+    <h1 id="steam-binding-heading">绑定Steam身份牌</h1>
+    <p>饰品周周免费玩<br>更有私密补贴等福利，千万玩家的选择！</p>
+    <span class="steam-binding-shield" aria-hidden="true">✓</span>
+  </div>
+  <button type="button" id="steam-binding-add">添加绑定</button>
+</section>
+<section id="progress" class="hidden"></section><div class="homebar" aria-hidden="true"></div></main>
+<aside id="payment-case-debug" class="demo" aria-labelledby="payment-case-title">
+  <h2 id="payment-case-title">账号校验 Case 调试</h2>
+  <fieldset class="payment-case-options" aria-label="调试场景">
+    <label><input type="radio" name="steam-check-case" value="pass" checked>校验通过</label>
+    <label><input type="radio" name="steam-check-case" value="account-unbound">Steam账号未绑定</label>
+    <label><input type="radio" name="steam-check-case" value="link-missing">未设置交易链接</label>
+    <label><input type="radio" name="steam-check-case" value="link-expired">交易链接已失效</label>
+    <label><input type="radio" name="steam-check-case" value="account-restricted">Steam 账号不可交易</label>
+    <label><input type="radio" name="steam-check-case" value="inventory-private">Steam 库存未公开</label>
+    <label><input type="radio" name="steam-check-case" value="key-shortage">钥匙不足兜底</label>
+  </fieldset>
+</aside>
+<dialog id="payment-loading" aria-labelledby="payment-loading-text">
+  <p class="payment-loading-status" role="status"><span class="progress-spinner" aria-hidden="true"></span><span id="payment-loading-text">模拟支付过程</span></p>
+</dialog>
+<dialog id="steam-binding-demo" aria-labelledby="steam-binding-demo-title">
+  <h2 id="steam-binding-demo-title">绑定Steam账号（演示）</h2>
+  <p>绑定Steam账号并设置交易链接后，可继续发起兑换。</p>
+  <div class="steam-check-actions">
+    <button type="button" class="steam-check-secondary" id="steam-binding-cancel">取消</button>
+    <button type="button" class="steam-check-primary" id="steam-binding-complete">模拟完成绑定</button>
+  </div>
+</dialog>
+<dialog id="steam-check-issue" aria-labelledby="steam-check-issue-title" aria-describedby="steam-check-issue-message">
+  <h2 id="steam-check-issue-title"></h2>
+  <p id="steam-check-issue-message"></p>
+  <form method="dialog" class="steam-check-actions">
+    <button type="submit" class="steam-check-secondary" id="steam-check-close" autofocus>关闭</button>
+    <button type="submit" class="steam-check-primary" id="steam-check-action">去设置</button>
+  </form>
+</dialog>
+<dialog id="steam-token-device" aria-labelledby="steam-token-title" aria-describedby="steam-token-message">
+  <h2 id="steam-token-title"></h2>
+  <p id="steam-token-message"></p>
+  <form method="dialog" class="steam-check-actions">
+    <button type="submit" class="steam-check-secondary" id="steam-token-close">关闭</button>
+    <button type="button" class="steam-check-primary" id="steam-token-action" autofocus></button>
+  </form>
+</dialog>
+<dialog id="automatic-token-intro" aria-labelledby="automatic-token-intro-title" aria-describedby="automatic-token-intro-text">
+  <h2 id="automatic-token-intro-title">首次操作提示</h2>
+  <p id="automatic-token-intro-text">首次操作，您可查看以下操作步骤。</p>
+  <ol class="automatic-token-steps">
+    <li>打开 Steam 手机 App，登录本次充值所用的账号。</li>
+    <li>进入「菜单 → 确认」，找到对应的 Steam 市场上架请求。</li>
+    <li>核对饰品和售价，点击「确认」。</li>
+  </ol>
+  <label class="automatic-token-opt-out"><input type="checkbox" id="automatic-token-skip-next">下次不再提示</label>
+  <div class="steam-check-actions"><button type="button" class="steam-check-primary" id="automatic-token-understood" autofocus>我知道了</button></div>
+</dialog>
+<dialog id="purchase-guide-sheet" aria-labelledby="purchase-sheet-title">
+  <div class="purchase-sheet-panel">
+    <header class="purchase-sheet-heading">
+      <h2 id="purchase-sheet-title"></h2>
+      <form method="dialog"><button type="submit" aria-label="关闭" autofocus>×</button></form>
+    </header>
+    <article id="purchase-sheet-content" class="purchase-sheet-content"></article>
+    <footer class="purchase-sheet-footer" id="purchase-sheet-footer" hidden><button type="button" class="action" id="purchase-sheet-open-token">打开Steam手机令牌</button></footer>
+  </div>
+</dialog>
+<section class="demo hidden" id="demo"></section>
+<aside class="demo" id="steam-token-debug" aria-labelledby="steam-token-debug-title">
+  <h2 id="steam-token-debug-title">令牌设备模拟</h2>
+  <fieldset class="payment-case-options" aria-label="令牌设备状态">
+    <label><input type="checkbox" id="steam-device-vpn" checked>模拟 VPN 已开启</label>
+    <label><input type="checkbox" id="steam-device-installed" checked>模拟已安装 Steam 手机令牌</label>
+  </fieldset>
+</aside>
+<aside class="demo" id="listing-version-switch" aria-labelledby="listing-version-title">
+  <h2 id="listing-version-title">流程版本</h2>
+  <fieldset class="listing-version-options" aria-label="切换流程版本">
+    <label><input type="radio" name="listing-version" value="auto" checked><span>自动上架版本</span></label>
+    <label><input type="radio" name="listing-version" value="manual"><span>手动切换版本</span></label>
+  </fieldset>
+</aside>
+<script>
+
+let listingVersion='auto';
+let balanceSwitchVersion=0;
+async function switchBalanceMode(next){
+ if(mode===next||page!==0)return;
+ const version=++balanceSwitchVersion;
+ mode=next;side='';if(next==='custom')$('amount').value='';
+ render();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,480));
+ if(version!==balanceSwitchVersion||page!==0||mode!==next)return;
+ (next==='custom'?$('amount'):$('customButton'))?.focus({preventScroll:true});
+}
+
+const $=id=>document.getElementById(id);const presets=[70,100,200,300,500];let pick=null,mode='preset',side='',stage=0,page=0,order=null,help=false;const calc=n=>({x:(n*1091/100).toFixed(2),y:(n*1187/100).toFixed(2),w:(n*96/100).toFixed(2)});function quote(){const v=mode==='preset'?pick:Number($('amount').value);const valid=Number.isFinite(v)&&v>=11.87&&v<=100000;const c=valid?Math.round(v*100):0,u=Math.ceil(c/1187),d=Math.floor(c/1187),m=mode==='custom'&&valid&&u*1091>c&&d>0&&d!==u,n=m&&side==='down'?d:u;return {valid,c,u,d,m,n,ready:valid&&(!m||!!side)}}function render(){const q=quote();$('balance-switch').classList.toggle('custom-mode',mode==='custom');$('preset-drawer').inert=mode==='custom';$('preset-drawer').setAttribute('aria-hidden',String(mode==='custom'));$('custom-drawer').inert=mode!=='custom';$('custom-drawer').setAttribute('aria-hidden',String(mode!=='custom'));$('preset-toggle').setAttribute('aria-expanded',String(mode==='preset'));$('tiles').innerHTML=presets.map(t=>{const n=Math.ceil(t*100/1187);return `<button class="tile ${pick===t?'selected':''}" data-preset="${t}" aria-pressed="${pick===t}"><span class="amt">${t}</span></button>`}).join('')+'<button class="tile" id="customButton"><span class="amt" style="font-size:23px">自定义</span></button>';$('tiles').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{pick=+b.dataset.preset;side='';render()});$('customButton').onclick=()=>switchBalanceMode('custom');let html='';if(mode==='custom'){if(q.m){html='<div class="match-heading">当前金额无法精准匹配，为你推荐相近方案。</div><div class="grid options quote-options" role="group" aria-label="相近兑换方案">'+[['down','接近目标',q.d],['up','达到目标',q.u]].map(([id,t,n])=>`<button class="tile opt quote-option ${side===id?'selected':''}" data-side="${id}" aria-pressed="${side===id}"><span class="quote-title">${t}<span class="quote-check" aria-hidden="true">${side===id?'✓':''}</span></span><span class="quote-amount-line"><span class="quote-arrival"><span class="quote-currency">¥</span>${calc(n).y}</span></span><span class="quote-payment"><span>售价</span><strong>¥${calc(n).x}</strong></span></button>`).join('')+'</div>';}else if(q.valid){html=`<div class="match-heading">已为你匹配优惠兑换方案</div><div class="matched-quote" aria-label="已匹配兑换方案"><div class="matched-arrival"><span class="matched-label">预计到账</span><strong><small>¥</small>${calc(q.n).y}</strong></div><div class="matched-payment"><span class="matched-label">需支付</span><strong>¥${calc(q.n).x}</strong></div></div>`}else if($('amount').value)html='<div class="caption">请输入11.87-100000元的金额。</div>'}$('matches').innerHTML=html;$('matches').querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;render()});$('pay').disabled=!q.ready;}
+$('amount').oninput=()=>{side='';render()};$('clear').onclick=()=>{$('amount').value='';side='';render();$('amount').focus()};$('returnPreset').onclick=()=>switchBalanceMode('preset');$('preset-toggle').onclick=()=>switchBalanceMode('preset');$('pay').onclick=()=>{const q=quote();if(!q.ready)return;order=calc(q.n);order.qty=q.n;order.target=q.c/100;order.id='ORDER-'+Date.now();order.createdAt=Date.now();if(listingVersion==='auto')order.demoPurchaseStartedAt=order.createdAt;order.receivingSteam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};listingState='idle';procuredQuantity=0;shippingReceived=0;automationFailure='';stage=0;page=1;help=false;$('homepage').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';$('helpBtn').textContent='说明';renderProgress();window.scrollTo(0,0)};function goHome(){page=0;help=false;mode='preset';side='';$('homepage').classList.remove('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');$('title').textContent='';render();window.scrollTo(0,0)}let automaticProgressTimer=null,automationFailure='',procuredQuantity=0,shippingReceived=0;
+const AUTO_PURCHASE_TICKS=3,AUTO_BALANCE_TICKS=5;
+function demoTicks(start,now=Date.now()){
+ return Math.max(0,Math.floor((now-start)/1000));
+}
+const tokenTimeoutMs=30*60*1000;
+function expireTokenRequest(record,now){
+ if(record.tokenDeadline && now>=record.tokenDeadline && record.pendingTokens>0){
+  record.listingState='token-timeout';
+  delete record.tokenDeadline;
+  return true;
+ }
+ return false;
+}
+function resetAutomaticDemo(){
+ delete order.tokenDeadline;
+ delete order.pendingTokens;
+ clearTimeout(automaticProgressTimer);
+ delete order.demoPurchaseStartedAt;
+ delete order.demoBalanceStartedAt;
+ listingState='idle';
+}
+function renderProgress(){
+ clearTimeout(automaticProgressTimer);
+ const failed=order.marketPriceFailed;
+ const total=order.qty||quote().n,now=Date.now();
+ const auto=listingVersion==='auto';
+ const purchaseStart=auto?order.demoPurchaseStartedAt:undefined;
+ if(Number.isFinite(purchaseStart)){
+  const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(purchaseStart,now));
+  procuredQuantity=Math.floor(total*ticks/AUTO_PURCHASE_TICKS);
+  shippingReceived=procuredQuantity;
+  if(ticks===AUTO_PURCHASE_TICKS){
+   stage=2;
+   delete order.demoPurchaseStartedAt;
+  }
+ }
+ if(auto&&stage>=2&&listingState==='awaiting-balance'&&!Number.isFinite(order.demoBalanceStartedAt)){
+  order.demoBalanceStartedAt=now;
+ }
+ const balanceStart=auto?order.demoBalanceStartedAt:undefined;
+ const expectedCents=Math.round(Number(order.y)*100);
+ const creditTicks=Number.isFinite(balanceStart)?Math.min(AUTO_BALANCE_TICKS,demoTicks(balanceStart,now)):0;
+ if(auto&&listingState==='awaiting-balance'&&creditTicks===AUTO_BALANCE_TICKS)listingState='balance-credited';
+ const balanceComplete=auto&&listingState==='balance-credited';
+ const creditedCents=balanceComplete?expectedCents:Math.floor(expectedCents*creditTicks/AUTO_BALANCE_TICKS);
+ const receiving=stage<2,arrived=receiving?Math.min(shippingReceived,total):total;
+ const listedBeforeRetry=Math.min(2,total-1);
+ const tokenPartiallyConfirmed=listingState==='token-partially-confirmed';
+ const waitingForToken=auto&&!failed&&!receiving&&['idle','token-partially-confirmed','relisting-awaiting-token'].includes(listingState);
+ if(waitingForToken){
+  order.tokenDeadline??=(purchaseStart===undefined?now:purchaseStart+AUTO_PURCHASE_TICKS*1000)+tokenTimeoutMs;
+  order.pendingTokens=tokenPartiallyConfirmed?Math.min(2,total-1):listingState==='relisting-awaiting-token'?total-listedBeforeRetry:total;
+  if(expireTokenRequest(order,now))listingState=order.listingState;
+ }else{
+  delete order.tokenDeadline;
+ }
+ saveCurrentRecord();
+ const purchased=Math.min(procuredQuantity,total);
+ const receiptFailed=receiving&&automationFailure==='receipt';
+ const awaitingReceipt=purchased-arrived;
+ const waitingForBalance=auto&&!receiving&&listingState==='awaiting-balance';
+ const handoffComplete=waitingForBalance||balanceComplete;
+ const timedOut=auto&&listingState==='token-timeout';
+ const showAutoSteps=auto&&!timedOut;
+ const orderComplete=showAutoSteps?balanceComplete:!receiving;
+ const manualListingRequired=showAutoSteps&&listingState==='manual-listing-required';
+ const listingCancelled=auto&&listingState==='listing-cancelled';
+ const relistingAwaitingToken=auto&&listingState==='relisting-awaiting-token';
+ const pendingTokenCount=order.pendingTokens;
+ const awaitingToken=showAutoSteps&&!failed&&!receiving&&!handoffComplete&&!manualListingRequired&&!listingCancelled;
+ const orderStatus=failed?'充值失败':manualListingRequired?'待手动上架':showAutoSteps?(orderComplete?'已完成':'充值中'):(receiving?'采购中':'采购完成');
+ const purchaseState=failed?'is-pending':receiving?'is-current':'is-complete';
+ const listingStepState=failed||receiving?'is-pending':handoffComplete?'is-complete':'is-current';
+ $('progress').innerHTML=`<div class="card progress-amount-card ${failed?'is-failed':''} ${orderComplete?'is-procured':''}">
+  <div class="redemption-order-heading"><span class="redemption-order-mark" aria-hidden="true">${failed?'!':orderComplete?'✓':''}</span><h2>${orderStatus}</h2></div>
+  ${failed?'<p class="redemption-failure-reason">由于市场价格波动，本次充值失败，请您返回重试</p>':`<div class="redemption-order-estimate">
+   <div class="progress-amount-label">预计获得 Steam 余额</div>
+   <div class="redemption-estimate-value">
+    <div class="progress-amount-main"><span>¥</span>${order.y}</div>
+    <details class="redemption-estimate-help">
+     <summary aria-label="预计金额说明">?</summary>
+     <p>此金额通过Steam市场实时换算，由于市场存在波动，此金额可能会细微上下浮动</p>
+    </details>
+   </div>
+  </div>
+  ` }
+  ${handoffComplete?'<p class="redemption-credited"><span>已到账</span><strong>¥'+(creditedCents/100).toFixed(2)+' / ¥'+(expectedCents/100).toFixed(2)+'</strong></p>':''}
+ </div>
+ <div class="redemption-flow-heading"><h2 id="redemption-flow-title">充值进度</h2><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">流程介绍 <span aria-hidden="true">&gt;</span></button></div>
+ <ol class="redemption-timeline" aria-labelledby="redemption-flow-title">
+  <li class="redemption-step ${purchaseState}"${purchaseState==='is-current'?' aria-current="step"':''}>
+   <span class="redemption-marker" aria-hidden="true">${purchaseState==='is-complete'?'✓':''}</span>
+   <div class="redemption-step-content">
+    <div class="redemption-step-head"><h2>采购饰品 ${failed?'':`<span class="redemption-procurement-count">${purchased}/${total}</span>`}</h2></div>
+    ${failed?'':`<p class="redemption-step-note">${!receiving?'已全部到货':receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
+    ${!failed&&receiptFailed&&awaitingReceipt>0?'<div class="manual-fallback"><button class="action" id="manual-receipt">手动收货</button></div>':''}
+   </div>
+  </li>
+  <li class="redemption-step ${listingStepState}"${listingStepState==='is-current'?' aria-current="step"':''}>
+   <span class="redemption-marker" aria-hidden="true">${handoffComplete?'✓':''}</span>
+   <div class="redemption-step-content">
+    <div class="redemption-step-head"><h2>${showAutoSteps?(handoffComplete?'已上架 Steam 市场':'Steam手机令牌确认'):timedOut?'Steam令牌确认':'手动上架'}</h2></div>
+    ${failed?'':showAutoSteps?`
+    ${listingCancelled?`<p class="redemption-step-note">已完成自动上架 ${listedBeforeRetry}/${total} 件。若您误操作取消上架，点击可再次自动上架。</p><button type="button" id="relist-cancelled-items" class="action redemption-token-action">自动上架</button>`:`
+    <p class="redemption-step-note">${manualListingRequired?`${total} 件饰品自动上架失败。请前往 Steam 库存手动上架，再打开 Steam 手机 App，在「菜单 → 确认」中确认上架。`:handoffComplete?'饰品将在 Steam 市场等待售出':receiving?'收货完成后，系统会自动提交上架申请':tokenPartiallyConfirmed?`检测到 Steam 中还有 ${pendingTokenCount} 把饰品待确认，请前往手机令牌逐一确认。`:relistingAwaitingToken?`已完成自动上架 ${listedBeforeRetry}/${total} 件。已重新提交其余 ${total-listedBeforeRetry} 件的上架申请，请在 Steam 手机 App 中确认。`:'系统已提交上架申请，请在 Steam 手机 App 中确认。'}</p>`}
+    ${manualListingRequired?'<a class="action redemption-token-action redemption-manual-listing-link" href="https://steamcommunity.com/my/inventory/" target="_blank" rel="noopener noreferrer">手动上架</a>':''}
+    ${awaitingToken?'<button type="button" class="action redemption-token-action" id="automatic-listing-token">去 Steam 手机令牌</button>':''}
+    `:`
+    <p class="redemption-step-note">${timedOut?'请前往Steam手机令牌「菜单-确认」点击确认上架饰品，售出后余额将到账':'到货后请在 Steam 市场上架饰品，售出后余额将到账。'}</p>
+    <div class="redemption-steam-actions">
+     <span class="redemption-steam-price">推荐售价 <strong>¥13.97</strong> / 件</span>
+     <button type="button" class="redemption-steam-tutorial" data-guide="steamOperation" aria-haspopup="dialog">操作教程<span aria-hidden="true">&gt;</span></button>
+    </div>`}
+   </div>
+  </li>
+  ${showAutoSteps?`
+  <li class="redemption-step ${balanceComplete?'is-complete':waitingForBalance?'is-current':'is-pending'}"${waitingForBalance?' aria-current="step"':''}>
+   <span class="redemption-marker" aria-hidden="true">${balanceComplete?'✓':''}</span>
+   <div class="redemption-step-content">
+    <div class="redemption-step-head"><h2 id="redemption-balance-waiting-title" tabindex="-1">等待Steam余额到账</h2></div>
+    <p class="redemption-step-note">预计1-2小时左右Steam余额到账</p>
+   </div>
+  </li>`:''}
+  </ol>
+  ${(!showAutoSteps||manualListingRequired)&&!failed?`<section class="manual-tutorial" aria-label="售卖操作教程">
+  <h2>售卖操作教程<button type="button" class="manual-tutorial-more" data-guide="steamOperation" aria-haspopup="dialog">详细教程<span aria-hidden="true">&gt;</span></button></h2>
+  <button type="button" class="card manual-tutorial-card" data-guide="steamOperation" aria-haspopup="dialog">
+    <span class="manual-tutorial-flow">
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 13h6"/></svg></span>查找饰品<small>打开 TF2 库存</small></span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span>上架出售<small>用手机令牌确认</small></span>
+      <span class="arrow" aria-hidden="true">›</span>
+      <span class="step"><span class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span>等待售出<small>余额自动到账</small></span>
+    </span>
+  </button>
+ </section>`:''}
+  <section class="card redemption-order" aria-labelledby="redemption-order-title">
+  <h2 id="redemption-order-title">订单信息</h2>
+  <dl class="redemption-order-fields">
+   <div><dt>订单号</dt><dd id="redemption-order-number"></dd></div>
+   <div><dt>下单时间</dt><dd><time id="redemption-order-time"></time></dd></div>
+   <div><dt>收货 Steam</dt><dd id="redemption-order-steam"></dd></div>
+   ${failed?'':`<div><dt>已支付</dt><dd>¥${order.x}</dd></div>
+   <div><dt>${balanceComplete?'实际省':'预计省'}</dt><dd>¥${balanceComplete?((creditedCents-Math.round(Number(order.x)*100))/100).toFixed(2):order.w}</dd></div>`}
+  </dl>
+ </section>
+`;
+ const orderNumber=$('redemption-order-number');
+ if(orderNumber){
+  orderNumber.textContent=order.id||'—';
+  const receivingSteam=order.receivingSteam;
+  const demoAccount=$('steam-account-id');
+  const matchedOldDemo=receivingSteam?.name===$('steam-account-name').textContent.trim()
+   &&receivingSteam?.id===demoAccount.textContent.trim();
+  const savedSteamId=String(receivingSteam?.id??'');
+  const displaySteamId=matchedOldDemo?demoAccount.dataset.demoSteamId
+   :savedSteamId.includes('*')?'完整ID未记录':savedSteamId;
+  $('redemption-order-steam').textContent=[receivingSteam?.name,displaySteamId].filter(Boolean).join(' · ')||'未记录';
+  const orderTime=$('redemption-order-time');
+  const createdAt=new Date(order.createdAt);
+  if(Number.isFinite(order.createdAt)&&!Number.isNaN(createdAt.getTime())){
+   orderTime.dateTime=createdAt.toISOString();
+   orderTime.textContent=new Intl.DateTimeFormat('zh-CN',{
+    timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+   }).format(createdAt);
+  }else{
+   orderTime.textContent='—';
+  }
+ }
+ if(failed){
+  $('demo').classList.add('hidden');
+  return;
+ }
+ if($('manual-receipt'))$('manual-receipt').onclick=()=>{automationFailure='';shippingReceived=purchased;stage=shippingReceived>=total?2:0;renderProgress();};
+ $('demo').innerHTML='<div class="caption">情境演示（仅用于原型，不代表真实交易）</div><div class="grid">'+(auto?'<button id="demo-automatic">全自动</button><button id="demo-listing-failed">自动上架失败</button><button id="demo-listing-cancelled">误取消上架</button><button id="demo-token-partial"'+(total<2?' disabled':'')+'>令牌未全部确认</button><button id="demo-token-timeout">令牌确认超时</button>':'')+'<button id="demo-procurement-in-progress"'+(total<2?' disabled':'')+'>采购未完成、收货未完成</button><button id="demo-partial">采购完成，收货未完成</button><button id="demo-arrived">采购完成，收货完成</button><button id="demo-receipt-failed">收货失败示例</button><button id="demo-market-price-failed">市场价格波动（充值失败）</button><button id="demo-records">查看充值记录</button></div>';
+ $('demo-market-price-failed').onclick=()=>{
+  order.marketPriceFailed=true;
+  resetAutomaticDemo();
+  stage=0;
+  procuredQuantity=0;
+  shippingReceived=0;
+  automationFailure='';
+  records=records.filter(record=>record.id!==order.id);
+  persistRecords();
+  updateRecordEntry();
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ $('demo-procurement-in-progress').onclick=()=>{resetAutomaticDemo();
+  stage=0;
+  procuredQuantity=Math.min(total-1,Math.ceil(total*2/3));
+  shippingReceived=Math.floor(procuredQuantity/2);
+  automationFailure='';
+  renderProgress();
+ };
+ $('demo-partial').onclick=()=>{resetAutomaticDemo();stage=0;procuredQuantity=total;shippingReceived=Math.min(total-1,Math.max(0,Math.floor(total/3)));automationFailure='';renderProgress();};
+ $('demo-arrived').onclick=()=>{resetAutomaticDemo();stage=2;procuredQuantity=total;shippingReceived=total;automationFailure='';renderProgress();};
+ $('demo-receipt-failed').onclick=()=>{resetAutomaticDemo();stage=0;procuredQuantity=total;shippingReceived=0;automationFailure='receipt';renderProgress();};
+ const listingFailedButton=$('demo-listing-failed');
+ if(listingFailedButton)listingFailedButton.onclick=()=>{
+  resetAutomaticDemo();
+  stage=2;
+  procuredQuantity=total;
+  shippingReceived=total;
+  automationFailure='';
+  listingState='manual-listing-required';
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ const automaticDemoButton=$('demo-automatic');
+ if(automaticDemoButton)automaticDemoButton.onclick=()=>{
+  resetAutomaticDemo();
+  stage=0;
+  procuredQuantity=0;
+  shippingReceived=0;
+  automationFailure='';
+  order.demoPurchaseStartedAt=Date.now();
+  renderProgress();
+ };
+ const listingCancelledButton=$('demo-listing-cancelled');
+ if(listingCancelledButton)listingCancelledButton.onclick=()=>{
+  resetAutomaticDemo();
+  stage=2;
+  procuredQuantity=total;
+  shippingReceived=total;
+  automationFailure='';
+  listingState='listing-cancelled';
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ const relistButton=$('relist-cancelled-items');
+ if(relistButton)relistButton.onclick=()=>{
+  listingState='relisting-awaiting-token';
+  renderProgress();
+  $('automatic-listing-token')?.focus();
+ };
+ const partialTokenButton=$('demo-token-partial');
+ if(partialTokenButton)partialTokenButton.onclick=()=>{
+  resetAutomaticDemo();
+  stage=2;
+  procuredQuantity=total;
+  shippingReceived=total;
+  automationFailure='';
+  listingState='token-partially-confirmed';
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ const timeoutButton=$('demo-token-timeout');
+ if(timeoutButton)timeoutButton.onclick=()=>{
+  const pending=order.pendingTokens??Math.min(2,total);
+  const preserveCount=tokenPartiallyConfirmed||relistingAwaitingToken||timedOut;
+  resetAutomaticDemo();
+  stage=2;
+  procuredQuantity=total;
+  shippingReceived=total;
+  automationFailure='';
+  order.pendingTokens=preserveCount?pending:Math.min(2,total);
+  listingState='token-timeout';
+  renderProgress();
+  window.scrollTo(0,0);
+ };
+ if(awaitingToken)automaticProgressTimer=setTimeout(renderProgress,Math.max(1,order.tokenDeadline-now));
+ const tokenButton=$('automatic-listing-token');
+ if(tokenButton)tokenButton.onclick=openAutomaticListingToken;
+ const nextStart=order.demoPurchaseStartedAt??(waitingForBalance?balanceStart:undefined);
+ if(auto&&Number.isFinite(nextStart)){
+  const delay=Math.max(1,nextStart+(demoTicks(nextStart,now)+1)*1000-Date.now());
+  automaticProgressTimer=setTimeout(renderProgress,delay);
+ }
+ $('demo-records').onclick=showRecords;$('helpBtn').hidden=true;
+}
+
+render();
+
+// Quote animation only: all three rows use the same quote, never independent prizes.
+let reelTimer=null,reelVersion=0,reelBusy=false,reelKey='';
+const baseReelRender=render,baseReelPay=$('pay').onclick;
+function spinDigits(id,value,duration,{digitHeight=28,timeScale=1}={}){
+ const root=$(id);root.innerHTML='';root.setAttribute('aria-label','人民币 '+value+' 元');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(const char of value){
+  if(char==='.'){const dot=document.createElement('span');dot.className='reel-decimal';dot.textContent='.';dot.setAttribute('aria-hidden','true');root.append(dot);continue;}
+  const wheel=document.createElement('span');wheel.className='number-wheel';wheel.setAttribute('aria-hidden','true');const strip=document.createElement('span');strip.className='number-strip';
+  const last=20+Number(char);for(let i=0;i<=last;i++){const digit=document.createElement('span');digit.textContent=i%10;strip.append(digit);}
+  wheel.append(strip);root.append(wheel);const end=-last*digitHeight;
+  strip.style.transform=`translateY(${end}px)`;
+  if(!reduced)strip.animate([{transform:'translateY(0)'},{transform:`translateY(${end}px)`}],{duration:(duration+root.children.length*45)*timeScale,easing:'cubic-bezier(.12,.65,.18,1)',fill:'none'});
+ }
+}
+function getPaymentCase(){
+ return document.querySelector('input[name="steam-check-case"]:checked').value;
+}
+function updatePayButton(q){
+ const pay=$('pay');
+ const unavailable=getPaymentCase()==='key-shortage';
+ $('pay-label').textContent=unavailable?'暂无可用兑换方案，请稍后查看':'立即支付';
+ $('pay-quote').hidden=unavailable||!q.ready;
+ pay.disabled=unavailable||reelBusy||!q.ready;
+ if(q.ready&&!unavailable){
+  pay.setAttribute('aria-label','立即支付 '+calc(q.n).x+' 元');
+ }else{
+  pay.removeAttribute('aria-label');
+ }
+}
+function updateReels(force=false){
+ const q=quote(),key=mode+':'+(mode==='preset'?pick:$('amount').value)+':'+side;if(!force&&key===reelKey){updatePayButton(q);return;}
+ reelKey=key;const version=++reelVersion;clearTimeout(reelTimer);
+ $('balance-quote-result').hidden=!q.ready;
+ $('quote-notes').hidden=!q.ready;
+ reelBusy=q.ready;
+ updatePayButton(q);
+ if(!q.ready){$('reel-arrival-surplus').hidden=true;for(const id of ['reel-arrival','reel-price','reel-saving','pay-price']){$(id).textContent='—';$(id).removeAttribute('aria-label');}$('roll-status').textContent=mode==='preset'?'选择余额档位后查看报价':q.valid?'先选择金额方案，再查看本次报价':'输入金额后，获取本次报价';$('roll-again').disabled=true;return;}
+ const values=calc(q.n);
+ const surplusCents=Math.round(Number(values.y)*100)-q.c;
+ const surplus=$('reel-arrival-surplus');
+ surplus.hidden=surplusCents<=0;
+ surplus.textContent=surplusCents>0?'(多送￥'+(surplusCents/100).toFixed(2)+')':'';
+ $('roll-again').disabled=true;$('roll-status').textContent='正在匹配本次报价…';
+ const payRollTimeScale=.9;
+ spinDigits('reel-arrival',values.y,850);
+ spinDigits('pay-price',values.x,1050,{timeScale:payRollTimeScale});
+ spinDigits('reel-price',values.x,1050,{timeScale:payRollTimeScale});
+ spinDigits('reel-saving',values.w,1250,{digitHeight:16,timeScale:payRollTimeScale});
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1650*payRollTimeScale;
+ reelTimer=setTimeout(()=>{if(version!==reelVersion)return;reelBusy=false;$('roll-again').disabled=false;$('roll-status').textContent='报价已就绪 · 预计金额以实际成交为准';updatePayButton(quote());},duration);
+}
+render=function(){
+ baseReelRender();const q=quote(),choices=$('reel-choices');choices.hidden=!q.m;
+ const notice=$('custom-match-notice');notice.hidden=!q.m;notice.textContent=q.m?`${(q.c/100).toLocaleString('zh-CN',{maximumFractionDigits:2})}元暂无精准匹配，可选择以下方案：`:'';
+ choices.innerHTML=q.m?`<div class="reel-choice-buttons" role="group" aria-label="选择金额方案">${[['down','少充一点'],['up','多充一点']].map(([id,title])=>`<button type="button" class="reel-choice ${side===id?'is-chosen':''}" data-reel-side="${id}" aria-pressed="${side===id}"><span class="choice-tick" aria-hidden="true">${side===id?'✓':''}</span><span class="choice-title">${title}</span></button>`).join('')}</div>`:'';
+ choices.querySelectorAll('[data-reel-side]').forEach(button=>button.onclick=()=>{side=button.dataset.reelSide;render();choices.querySelector(`[data-reel-side="${side}"]`).focus({preventScroll:true});});
+ updateReels();
+};
+
+$('roll-again').onclick=()=>updateReels(true);
+const paymentLoading=$('payment-loading');
+const steamCheckIssue=$('steam-check-issue');
+const steamCheckCases={
+ 'account-unbound':{title:'未绑定steam账号',message:'请先绑定Steam账号并设置交易链接，设置后即可重新发起兑换。',canSet:true},
+ 'link-missing':{title:'未设置交易链接',message:'请先设置 Steam 交易链接，设置后即可重新发起兑换。',canSet:true},
+ 'link-expired':{title:'交易链接已失效',message:'请更新 Steam 交易链接，更新后即可重新发起兑换。',canSet:true},
+ 'account-restricted':{title:'当前 Steam 账号不可交易',message:'当前 Steam 账号无法交易，暂时无法兑换。',canSet:false},
+ 'inventory-private':{title:'Steam 库存未公开',message:'请在 Steam 隐私设置中将库存设为公开，再重新发起兑换。',canSet:true}
+};
+const boundAccountName=$('steam-account-name').textContent;
+function updateSteamAccountCase(){
+ const chosenCase=getPaymentCase();
+ const unbound=chosenCase==='account-unbound';
+ const restricted=chosenCase==='account-restricted';
+ const warning=['link-missing','link-expired','inventory-private'].includes(chosenCase);
+ $('steam-account-name').textContent=unbound?'未绑定Steam账号':boundAccountName;
+ $('steam-account-id').closest('.account-id').hidden=unbound;
+ $('steam-trade-status').disabled=!unbound;
+ $('steam-trade-status').classList.toggle('is-restricted',restricted||unbound);
+ $('steam-trade-status').classList.toggle('is-warning',warning);
+ $('steam-trade-label').textContent=warning?steamCheckCases[chosenCase].title:unbound?'Steam账号未绑定':restricted?'Steam不可交易':'账号可交易';
+ updatePayButton(quote());
+}
+function openSteamBinding(){
+ if(steamCheckIssue.open)steamCheckIssue.close();
+ clearTimeout(automaticProgressTimer);
+ page=3;
+ $('homepage').classList.add('hidden');
+ $('progress').classList.add('hidden');
+ $('records-page').classList.add('hidden');
+ $('demo').classList.add('hidden');
+ $('steam-binding-page').classList.remove('hidden');
+ $('phone').classList.add('steam-binding-mode');
+ $('title').textContent='Steam账号管理';
+ $('helpBtn').hidden=true;
+ window.scrollTo(0,0);
+}
+function returnFromSteamBinding(){
+ $('steam-binding-page').classList.add('hidden');
+ $('phone').classList.remove('steam-binding-mode');
+ page=0;
+ $('homepage').classList.remove('hidden');
+ $('title').textContent='';
+ $('helpBtn').hidden=false;
+ updateRecordEntry();
+ window.scrollTo(0,0);
+}
+$('steam-trade-status').onclick=openSteamBinding;
+$('steam-binding-add').onclick=()=>$('steam-binding-demo').showModal();
+$('steam-binding-cancel').onclick=()=>$('steam-binding-demo').close();
+$('steam-binding-complete').onclick=()=>{
+ $('steam-binding-demo').close();
+ document.querySelector('input[name="steam-check-case"][value="pass"]').checked=true;
+ updateSteamAccountCase();
+ returnFromSteamBinding();
+};
+$('payment-case-debug').addEventListener('change',event=>{
+ if(event.target.name==='steam-check-case')updateSteamAccountCase();
+});
+function showSteamCheckIssue(issue){
+ $('steam-check-issue-title').textContent=issue.title;
+ $('steam-check-issue-message').textContent=issue.message;
+ $('steam-check-close').hidden=!issue.canSet;
+ $('steam-check-action').dataset.bindingSettings=String(issue===steamCheckCases['account-unbound']);
+ $('steam-check-action').textContent=issue.canSet?'去设置':'我知道了';
+ steamCheckIssue.showModal();
+}
+$('steam-check-action').addEventListener('click',event=>{
+ if(event.currentTarget.dataset.bindingSettings!=='true')return;
+ event.preventDefault();
+ openSteamBinding();
+});
+paymentLoading.addEventListener('cancel',event=>event.preventDefault());
+$('pay').onclick=()=>{
+ if($('pay').disabled||paymentLoading.open||steamCheckIssue.open)return;
+ const chosenCase=getPaymentCase();
+ const issue=steamCheckCases[chosenCase];
+ if(issue){
+  showSteamCheckIssue(issue);
+  return;
+ }
+ $('payment-loading-text').textContent='模拟支付过程';
+ paymentLoading.showModal();
+ setTimeout(()=>{
+  paymentLoading.close();
+  baseReelPay();
+ },2000);
+};
+render();
+
+const recordStorageByVersion={manual:'uuyp-manual-guide-records-v1',auto:'uuyp-auto-listing-records-v1'};
+let records=[],listingState='idle',recordFilter='all',detailFromRecords=false,recordStorageFailed=false;
+function loadRecords(){
+ recordStorageFailed=false;
+ try{
+  const saved=JSON.parse(localStorage.getItem(recordStorageByVersion[listingVersion])||'[]');
+  records=Array.isArray(saved)?saved.filter(record=>record&&typeof record.id==='string'&&Number.isFinite(record.qty)&&record.qty>0):[];
+  records.forEach(record=>{if(record.listingState==='working')record.listingState='idle';});
+ }catch{
+  records=[];
+  recordStorageFailed=true;
+ }
+}
+loadRecords();
+function persistRecords(){try{localStorage.setItem(recordStorageByVersion[listingVersion],JSON.stringify(records));}catch{recordStorageFailed=true;}}
+function saveCurrentRecord(){if(!order?.id||order.marketPriceFailed)return;const saved={...order,stage,procured:procuredQuantity,arrived:stage<2?shippingReceived:order.qty,automationFailure,listingState};const index=records.findIndex(r=>r.id===order.id);if(index<0)records.unshift(saved);else records[index]=saved;persistRecords();}
+
+function openRecord(id){const r=records.find(r=>r.id===id);if(!r)return;order={...r};stage=r.stage;shippingReceived=r.arrived||0;automationFailure=r.automationFailure||'';procuredQuantity=getRecordProcured(r);listingState=r.listingState||'idle';page=1;detailFromRecords=true;help=false;$('homepage').classList.add('hidden');$('records-page').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';renderProgress();window.scrollTo(0,0);}
+const recordPage=document.createElement('section');recordPage.id='records-page';recordPage.className='hidden';$('progress').after(recordPage);
+const isReceiptComplete=record=>record.stage>=2;
+function isRechargeComplete(record){
+ if(listingVersion==='manual')return isReceiptComplete(record);
+ return record.listingState==='balance-credited'||(record.listingState==='awaiting-balance'&&Number.isFinite(record.demoBalanceStartedAt)&&demoTicks(record.demoBalanceStartedAt)>=AUTO_BALANCE_TICKS);
+}
+function getRecordProcured(record){
+ if(Number.isFinite(record.demoPurchaseStartedAt)){
+  const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(record.demoPurchaseStartedAt));
+  return Math.floor(record.qty*ticks/AUTO_PURCHASE_TICKS);
+ }
+ const fallback=isReceiptComplete(record)||record.automationFailure==='receipt'?record.qty:record.arrived;
+ const quantity=Number(record.procured??fallback);
+ return Number.isFinite(quantity)?Math.min(record.qty,Math.max(0,quantity)):0;
+}
+function showRecords(){
+ const now=Date.now();
+ let changed=false;
+ for(const record of records){
+  if(expireTokenRequest(record,now))changed=true;
+ }
+ if(changed)persistRecords();
+ clearTimeout(automaticProgressTimer);page=2;$('homepage').classList.add('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');recordPage.classList.remove('hidden');$('title').textContent='充值记录';$('helpBtn').hidden=true;
+ const tabs=[['all','全部'],['active',listingVersion==='auto'?'充值中':'进行中'],['done','已完成']],done=isRechargeComplete;
+ const visible=records.filter(r=>recordFilter==='all'||(recordFilter==='done'?done(r):!done(r))).sort((a,b)=>b.createdAt-a.createdAt);
+ const timeFormat=new Intl.DateTimeFormat('zh-CN',{
+  timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+ });
+ const cards=visible.map((record,index)=>{
+  const complete=done(record);
+  const statusLabel=record.listingState==='token-timeout'?'待令牌确认':record.listingState==='manual-listing-required'?'待手动上架':listingVersion==='auto'?(complete?'已完成':'充值中'):(complete?'采购完成':'采购中');
+  const date=new Date(record.createdAt);
+  const dateLabel=Number.isFinite(record.createdAt)&&Number.isFinite(date.getTime())
+   ?`<time datetime="${date.toISOString()}">${timeFormat.format(date)}</time>`:'<span>下单时间未记录</span>';
+  const estimated=Number(record.y),paid=Number(record.x);
+  return `<button type="button" class="exchange-record" data-record-index="${index}">
+   <span class="record-top">${dateLabel}<span class="record-status ${complete?'is-done':''}">${statusLabel}</span></span>
+   <span class="record-estimate"><span>预计到账 Steam 余额</span><strong>${Number.isFinite(estimated)?'¥'+estimated.toFixed(2):'—'}</strong></span>
+   <span class="record-details"><span>实付金额 <strong>${Number.isFinite(paid)?'¥'+paid.toFixed(2):'—'}</strong></span><span>采购进度 <strong>${getRecordProcured(record)}/${record.qty}</strong></span></span>
+  </button>`;
+ }).join('');
+ recordPage.innerHTML='<div class="record-tabs" role="tablist">'+tabs.map(([id,label])=>`<button role="tab" aria-selected="${recordFilter===id}" data-record-filter="${id}">${label} (${records.filter(r=>id==='all'||(id==='done'?done(r):!done(r))).length})</button>`).join('')+'</div>'+(recordStorageFailed?'<p class="record-note">浏览器无法保存记录，关闭页面后本次记录可能丢失。</p>':'')+cards+(visible.length?'<p class="record-end">没有更多了</p>':'<p class="record-empty">暂无充值记录</p>')+(listingVersion==='auto'?'<p class="record-note">等待 Steam 余额到账的订单会显示为充值中。</p>':'<p class="record-note">“已完成”仅表示饰品收货完成，上架、令牌确认及到账请在 Steam 查看。</p>');
+ recordPage.querySelectorAll('[data-record-filter]').forEach(b=>b.onclick=()=>{recordFilter=b.dataset.recordFilter;showRecords();});recordPage.querySelectorAll('[data-record-index]').forEach(b=>b.onclick=()=>openRecord(visible[Number(b.dataset.recordIndex)].id));window.scrollTo(0,0);
+}
+function updateRecordEntry(){
+ const entry=$('helpBtn');
+ const activeCount=records.filter(record=>!isRechargeComplete(record)).length;
+ entry.textContent='充值记录';
+ entry.removeAttribute('aria-label');
+ if(activeCount===0)return;
+ const badge=document.createElement('span');
+ badge.className='record-entry-count';
+ badge.textContent=activeCount;
+ badge.setAttribute('aria-hidden','true');
+ entry.append(badge);
+ entry.setAttribute('aria-label','充值记录，'+activeCount+' 笔'+(listingVersion==='auto'?'充值中':'进行中'));
+}
+const originalGoHome=goHome;
+goHome=function(){
+ $('steam-binding-page').classList.add('hidden');
+ $('phone').classList.remove('steam-binding-mode');
+ clearTimeout(automaticProgressTimer);
+ detailFromRecords=false;
+ originalGoHome();
+ recordPage.classList.add('hidden');
+ $('helpBtn').hidden=false;
+ updateRecordEntry();
+};
+updateRecordEntry();
+$('helpBtn').onclick=showRecords;
+$('listing-version-switch').addEventListener('change',event=>{
+ if(event.target.name!=='listing-version'||event.target.value===listingVersion)return;
+ listingVersion=event.target.value;
+ document.body.dataset.listingVersion=listingVersion;
+ balanceSwitchVersion++;
+ clearTimeout(automaticProgressTimer);
+ pick=null;
+ order=null;
+ $('amount').value='';
+ recordFilter='all';
+ loadRecords();
+ goHome();
+});
+
+$('back').onclick=()=>{if(page===3){returnFromSteamBinding();return;}if(page===2){goHome();return;}if(page===1){if(detailFromRecords)showRecords();else goHome();return;}if(mode==='custom')switchBalanceMode('preset');};
+const purchaseGuides={
+ steamOperation:{
+  title:'Steam 售卖操作教程',
+  content:'<ol class="purchase-flow-cards"><li><h3>在库存找到饰品</h3><p>打开 Steam 库存，切换到「TF2」，选择「TF2 曼恩公司供应箱钥匙」。</p></li><li><h3>上架 Steam 市场并用令牌确认</h3><p>点击「出售」，核对售价并提交上架。Steam 手机令牌会收到确认信息。打开 Steam 手机 App，进入「菜单 → 确认」，找到这条上架请求，核对后点击「确认」。</p></li><li><h3>等待售出和余额到账</h3><p>预计 1–2 小时售出，实际时间以成交为准。售出后，余额自动进入该 Steam 账号的钱包。</p></li></ol>'
+ },
+ flow:{
+  title:'购买流程',
+  content:'<ol class="purchase-flow-cards"><li><h3>支付订单</h3><p>核对 Steam 账号、预计到账和花费，再点击「立即支付」。</p></li><li><h3>系统自动采购</h3><p>支付后，系统自动采购并接收饰品。可在「充值进度」查看饰品到货情况。</p></li><li><h3>上架Steam市场令牌确认</h3><p>到货后，从 Steam 库存将饰品上架到社区市场，并在 Steam 手机 App 中确认上架。饰品成交后，在 Steam 钱包查看余额。</p></li></ol>'
+ },
+ receiving:{
+  title:'怎么查看饰品到货进度？',
+  content:'<ol><li>支付后，在「充值进度」查看已到货数量和本单总数。</li><li>离开页面后，可以从首页右上角进入「充值记录」，打开对应订单继续查看。</li><li>饰品到货后，前往 Steam 库存上架。</li></ol>'
+ },
+ listing:{
+  title:'饰品到货后怎么上架？',
+  content:'<ol><li>登录本次兑换使用的 Steam 账号，打开「库存」，找到已到货的饰品。</li><li>选择对应饰品，点击「出售」，核对售价和预计实收金额后提交上架。</li><li>打开 Steam 手机 App，核对并确认本次上架请求。</li></ol>'
+ },
+ confirming:{
+  title:'怎么完成 Steam 令牌确认？',
+  content:'<ol><li>提交上架后，打开 Steam 手机 App，确认已登录本次兑换使用的账号。</li><li>在菜单里进入「确认」，找到对应的上架请求。</li><li>核对饰品和金额后确认，再到社区市场查看上架情况。</li></ol>'
+ },
+ wallet:{
+  title:'为什么还没收到 Steam 余额？',
+  content:'<ol><li>如果还在等待到货，先在「充值进度」查看饰品到货情况。</li><li>如果饰品已到货，检查是否已上架，并在 Steam 手机 App 中完成令牌确认。</li><li>如果已经上架，前往 Steam 社区市场查看在售列表和市场历史。饰品成交后，在 Steam 钱包查看余额。</li></ol><p>实际到账金额以成交价格和 Steam 市场手续费为准。</p>'
+ }
+};
+const autoListingGuides={
+ flow:{
+  title:'充值流程',
+  content:'<ol class="purchase-flow-cards"><li><h3>支付订单</h3><p>核对 Steam 账号和报价后，点击「立即支付」。</p></li><li><h3>系统自动采购</h3><p>系统自动采购并收货。饰品到货后，系统会提交 Steam 市场上架。</p></li><li><h3>Steam令牌确认</h3><p>打开 Steam 手机 App，在「菜单 → 确认」核对并确认上架请求。</p></li><li><h3>等待余额到账</h3><p>饰品售出后，余额自动进入 Steam 钱包。</p></li></ol>'
+ },
+ steamOperation:{
+  title:'Steam 令牌确认教程',
+  content:'<ol class="purchase-flow-cards"><li><h3>查看上架确认请求</h3><p>饰品到货后，Steam 手机令牌会收到上架确认信息。</p></li><li><h3>在 Steam 手机令牌中确认</h3><p>打开 Steam 手机 App，进入「菜单 → 确认」，找到订单的饰品上架请求，核对后点击「确认」，系统会自动上架售卖。</p></li><li><h3>等待售出和余额到账</h3><p>预计 1–2 小时售出，实际时间以成交为准。售出后，余额自动进入 Steam 钱包。</p></li></ol>'
+ },
+ receiving:{
+  title:'怎么查看饰品到货进度？',
+  content:'<ol><li>支付后，在「充值进度」查看采购和收货情况。</li><li>离开页面后，可从「充值记录」打开对应订单。</li><li>饰品到货后，系统会提交 Steam 市场上架，您只需在手机令牌里确认。</li></ol>'
+ },
+ listing:{
+  title:'系统什么时候自动上架？',
+  content:'<p>饰品到货后，系统会提交 Steam 市场上架。收到确认信息后，请打开 Steam 手机 App 完成令牌确认。</p>'
+ },
+ confirming:{
+  title:'怎么完成 Steam 令牌确认？',
+  content:'<ol><li>系统提交上架后，打开本次使用的 Steam 账号的手机 App。</li><li>进入「菜单 → 确认」，找到并核对上架请求。</li><li>点击「确认」，然后等待饰品售出。</li></ol>'
+ },
+ wallet:{
+  title:'为什么还没收到 Steam 余额？',
+  content:'<ol><li>在「充值进度」查看饰品是否已到货。</li><li>到货后，检查 Steam 手机 App 里是否还有待确认的上架请求。</li><li>上架后，在 Steam 社区市场查看成交情况，在 Steam 钱包查看余额。</li></ol>'
+ }
+};
+const purchaseGuideSheet=$('purchase-guide-sheet');
+const steamTokenDevice=$('steam-token-device');
+const steamTokenVPN=$('steam-device-vpn');
+const steamTokenInstalled=$('steam-device-installed');
+const steamTokenAction=$('steam-token-action');
+const steamTokenPrompts={
+ vpn:{title:'访问 Steam 页面提示',message:'访问 Steam 手机令牌需要您开启加速器，请开启后再试。',action:'已开启加速器',showClose:true},
+ missing:{title:'未找到 Steam 手机令牌',message:'未在您手机中找到 Steam 手机令牌，若您已下载应用请手动打开。',action:'我知道了'}
+};
+function showSteamTokenPrompt(kind){
+ const prompt=steamTokenPrompts[kind];
+ $('steam-token-title').textContent=prompt.title;
+ $('steam-token-message').textContent=prompt.message;
+ $('steam-token-close').hidden=!prompt.showClose;
+ steamTokenAction.textContent=prompt.action;
+ steamTokenAction.dataset.prompt=kind;
+ if(!steamTokenDevice.open)steamTokenDevice.showModal();
+}
+const automaticTokenIntro=$('automatic-token-intro');
+const automaticTokenTipKey='uuyp-auto-listing-skip-token-tip';
+let skipAutomaticTokenTip=false;
+try{skipAutomaticTokenTip=localStorage.getItem(automaticTokenTipKey)==='yes';}catch{}
+function openAutomaticListingToken(){
+ if(skipAutomaticTokenTip){
+  beginAutomaticListingConfirmation();
+  return;
+ }
+ $('automatic-token-skip-next').checked=false;
+ automaticTokenIntro.showModal();
+}
+$('automatic-token-understood').onclick=()=>{
+ if($('automatic-token-skip-next').checked){
+  skipAutomaticTokenTip=true;
+  try{localStorage.setItem(automaticTokenTipKey,'yes');}catch{}
+ }
+ automaticTokenIntro.close();
+ beginAutomaticListingConfirmation();
+};
+function beginAutomaticListingConfirmation(){
+ if(listingVersion!=='auto'||page!==1||stage<2||!['idle','relisting-awaiting-token','token-partially-confirmed'].includes(listingState)||paymentLoading.open)return;
+ if(purchaseGuideSheet.open)purchaseGuideSheet.close();
+ clearTimeout(automaticProgressTimer);
+ if(order.tokenDeadline<=Date.now()){
+  renderProgress();
+  return;
+ }
+ $('payment-loading-text').textContent='模拟令牌确认上架过程';
+ paymentLoading.showModal();
+ automaticProgressTimer=setTimeout(()=>{
+  paymentLoading.close();
+  listingState='awaiting-balance';
+  order.demoBalanceStartedAt=Date.now();
+  renderProgress();
+  $('redemption-balance-waiting-title').focus();
+ },1000);
+}
+function checkSteamTokenDevice(){
+ if(!steamTokenVPN.checked){
+  showSteamTokenPrompt('vpn');
+ }else if(!steamTokenInstalled.checked){
+  showSteamTokenPrompt('missing');
+ }else{
+  if(steamTokenDevice.open)steamTokenDevice.close();
+  beginAutomaticListingConfirmation();
+ }
+}
+$('purchase-sheet-open-token').onclick=checkSteamTokenDevice;
+steamTokenAction.onclick=()=>{
+ const kind=steamTokenAction.dataset.prompt;
+ if(kind==='vpn'){
+  steamTokenVPN.checked=true;
+  checkSteamTokenDevice();
+ }else{
+  steamTokenDevice.close();
+ }
+};
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('button[data-guide]');
+ if(!trigger)return;
+ const guideName=trigger.dataset.guide;
+ const manualDetail=page===1&&listingState==='token-timeout';
+ const guide=(listingVersion==='auto'&&!manualDetail?autoListingGuides[guideName]:null)||purchaseGuides[guideName];
+ $('purchase-sheet-title').textContent=guide.title;
+ $('purchase-sheet-content').innerHTML=guide.content;
+ $('purchase-sheet-footer').hidden=trigger.dataset.guide!=='steamOperation';
+ purchaseGuideSheet.showModal();
+ $('purchase-sheet-content').scrollTop=0;
+});
+purchaseGuideSheet.addEventListener('click',event=>{
+ if(event.target===purchaseGuideSheet)purchaseGuideSheet.close();
+});
+</script></body></html>
