@@ -1145,7 +1145,7 @@ function renderProgress(){
    <span class="redemption-marker" aria-hidden="true">${purchaseState==='is-complete'?'✓':''}</span>
    <div class="redemption-step-content">
     <div class="redemption-step-head"><h2>采购饰品 ${failed?'':`<span class="redemption-procurement-count">${purchased}/${total}</span>`}</h2></div>
-    ${failed?'':`<p class="redemption-step-note">${refund?`${purchased} 把钥匙已到货。因价格上涨，剩余款项不足以购买最后 1 把，已自动取消该笔采购并退回 ¥${money(refund)}。`:!receiving?`${total} 件饰品已采购完成，送达您的 Steam 库存`:receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
+    ${failed?'':`<p class="redemption-step-note">${refund?`${purchased} 把钥匙已到货。因市场价格波动，1把采购失败已退款`:!receiving?`${total} 件饰品已采购完成，送达您的 Steam 库存`:receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
     ${!failed&&receiptFailed&&awaitingReceipt>0?'<div class="manual-fallback"><button class="action" id="manual-receipt">手动收货</button></div>':''}
    </div>
   </li>
