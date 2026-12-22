@@ -752,17 +752,13 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
 #push-panel th:nth-child(2){width:35%}
 #demo .cases>.caption{font-size:11px;color:#667e96}
 #phone:has(.price-change)>.homebar{position:static;transform:none;margin:18px auto 0}
-.price-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
-.price-actions button{border:0;cursor:pointer;font-size:13px;border-radius:7px;height:40px}
-#pay-gap{background:#2976b3;color:white;font-weight:600;flex:1}
-#skip-gap{color:#58738d;background:transparent;padding:0 12px}
 #demo .manual-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;gap:7px}
 #demo .manual-cases button{padding:12px 2px;font-size:13px;color:#315d80;font-weight:600}
 #demo .manual-cases button.current{background:#e3f2ff;border-color:#77afe0;color:#17659e}
 #demo-listing-failed{grid-column:1/-1}
 #demo .grid button small{display:block;font-size:10px;font-weight:400;margin-top:5px;color:#617b93}
 #demo :is(#demo-listing-cancelled,#demo-token-partial){font-size:13px;font-weight:600;color:#315d80;padding:12px 2px}
-#demo-market-price-failed{grid-column:1/-1}
+#demo-token-intro,#demo-market-price-failed{grid-column:1/-1}
 #push-panel{position:fixed;z-index:30;right:16px;top:20px;background:#fff;border:1px solid #dae4f0;border-radius:14px;margin:0;padding:0;box-shadow:0 8px 30px #17375e14;max-height:calc(100dvh - 40px);overflow:auto}
 #push-panel summary{display:flex;align-items:center;gap:22px;justify-content:space-between;padding:14px 18px;font-size:14px;font-weight:650;color:#294b69;cursor:pointer;position:sticky;top:0;background:#fff;z-index:1}
 #push-panel summary::-webkit-details-marker{display:none}
@@ -983,7 +979,7 @@ function populatePush(total,listedBeforeRetry,expectedCents){
  ['收货完成（手动版）',['manual','饰品已到货',`${total} 件饰品已送达 Steam 库存，请手动上架至 Steam 市场`,'.manual-tutorial']],
  ['收货完成（自动版）',['token','请确认饰品上架',`请在 30 分钟内前往 Steam 手机令牌确认 ${total} 件饰品的上架申请，超时将转为手动上架`]],
  ['收货失败',['receipt','需要手动收货',`${total} 件饰品自动收货失败，请手动确认收货`,'#manual-receipt']],
- ['价格波动（待补差价）',['market','剩余 1 把钥匙采购失败','请在充值详情中补足差价，或取消补购并退回剩余款项','.redemption-failure-reason']],
+ ['价格波动（自动退款）',['market','剩余款项已退回','因价格上涨，已自动取消最后 1 把钥匙的采购，退款金额请查看充值详情','.redemption-failure-reason']],
  ['自动上架失败',['fallback','请手动上架饰品',`${total} 件饰品已到货，自动上架未成功，请前往 Steam 市场手动上架`,'.manual-tutorial']],
  ['部分饰品未上架',['cancelled','部分饰品未上架',`还有 ${total-listedBeforeRetry} 件饰品未上架，请在 {剩余分钟数} 分钟内进入充值详情点击「自动上架」，超时将转为手动上架`,'#relist-cancelled-items']],
  ['重新提交上架申请',['relist','已重新提交上架申请',`请在 30 分钟内前往 Steam 手机令牌确认 ${total-listedBeforeRetry} 件饰品的上架申请，超时将转为手动上架`]],
@@ -995,7 +991,7 @@ function populatePush(total,listedBeforeRetry,expectedCents){
  manual:['手动版全部饰品到货，进入手动上架步骤','最后一件入库后立即发','每单 1 次'],
  token:['自动版全部到货，首次提交上架申请成功且需令牌确认','收到提交成功结果后立即发','每单 1 次'],
  receipt:['自动收货失败，系统停止重试，仍有饰品需用户手动接收','转为手动收货时立即发，合并待收件数','每单最多 1 次'],
- market:['因涨价导致剩余款项不足，需用户补差或取消补购','确认差价并开放补购入口时立即发','每单 1 次'],
+ market:['剩余款项不足以购买最后 1 把钥匙，系统已自动取消该笔采购','退款成功后立即发','每单 1 次'],
  fallback:['首次自动上架失败，系统已转为手动上架','切换成功后立即发，不再发常规到货提醒','每单 1 次'],
  cancelled:['轮询发现部分饰品回到库存，且仍可自动上架','本轮首次确认有未上架饰品时立即发','每轮最多 1 次，每单最多 3 次'],
  relist:['用户点击自动上架，剩余饰品的上架申请重新提交成功','提交成功后立即发，重新计时','每次成功重提发 1 次，每单最多 3 次'],
@@ -1055,12 +1051,6 @@ function renderProgress(){
  const settlement=order.settlement,failed=false;
  const refund=settlement?.state==='cancelled'?settlement.refund:0;
  const money=cents=>(cents/100).toFixed(2);
- if(settlement?.state==='buying'&&Date.now()>=settlement.until){
-  settlement.state='bought';
-  settlement.count=procuredQuantity=shippingReceived=order.qty;
-  stage=2;
- }
- const pendingChoice=settlement?.state==='choice';
  const total=order.qty||quote().n,now=Date.now();
  const autoMode=listingVersion==='auto';
  if(autoMode&&listingState==='listing-cancelled'){
@@ -1145,7 +1135,7 @@ function renderProgress(){
    </div>
   </div>
   ${refund?`<p class="redemption-credited"><span>已退款</span><strong>¥${money(refund)}</strong></p>`:''}
-  ${handoffComplete?'<p class="redemption-credited"><span>已到账</span><strong>¥'+(creditedCents/100).toFixed(2)+' / ¥'+(expectedCents/100).toFixed(2)+'</strong></p>':''}
+  ${handoffComplete?'<p class="redemption-credited"><span>已到账</span><strong>¥'+(creditedCents/100).toFixed(2)+'</strong></p>':''}
  </div>
  <div class="redemption-flow-heading"><h2 id="redemption-flow-title">充值进度</h2>
  <button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">流程介绍 <span aria-hidden="true">&gt;</span></button></div>
@@ -1155,8 +1145,7 @@ function renderProgress(){
    <span class="redemption-marker" aria-hidden="true">${purchaseState==='is-complete'?'✓':''}</span>
    <div class="redemption-step-content">
     <div class="redemption-step-head"><h2>采购饰品 ${failed?'':`<span class="redemption-procurement-count">${purchased}/${total}</span>`}</h2></div>
-    ${failed?'':`<p class="redemption-step-note">${pendingChoice?`${purchased} 把钥匙已送达您的 Steam 库存，由于市场价格波动，剩余1把采购失败`:settlement?.state==='buying'?'差价已补足，正在为您重新采购剩余 1 把钥匙':refund?`${purchased} 把钥匙已到货，剩余 1 把已取消补购`:!receiving?`${total} 件饰品已采购完成，送达您的 Steam 库存`:receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
-    ${pendingChoice?`<div class="price-actions"><button id="pay-gap">补足差价¥${money(settlement.gap)}</button><button id="skip-gap" aria-label="取消补购">取消</button></div>`:''}
+    ${failed?'':`<p class="redemption-step-note">${refund?`${purchased} 把钥匙已到货。因价格上涨，剩余款项不足以购买最后 1 把，已自动取消该笔采购并退回 ¥${money(refund)}。`:!receiving?`${total} 件饰品已采购完成，送达您的 Steam 库存`:receiptFailed?`有 ${awaitingReceipt} 件自动收货失败，请手动确认收货`:'系统将自动收货'+(arrived?`，已收到 ${arrived}/${total} 件`:'')}</p>`}
     ${!failed&&receiptFailed&&awaitingReceipt>0?'<div class="manual-fallback"><button class="action" id="manual-receipt">手动收货</button></div>':''}
    </div>
   </li>
@@ -1252,8 +1241,9 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
  <button id="demo-partial">采购完成，收货未完成</button>
  <button id="demo-arrived">采购完成，收货完成</button>
  <button id="demo-receipt-failed">收货失败示例</button>
- <button id="demo-market-price-failed">价格波动（待补差价）</button>
+ <button id="demo-market-price-failed">价格波动（自动退款）</button>
  ${autoMode?`<h3>上架与令牌确认</h3>
+ <button type="button" id="demo-token-intro">Steam 手机令牌首次操作提示<small>点击重现弹窗</small></button>
  <button id="demo-listing-cancelled">部分饰品未上架<small>点击自动上架 → 再上架成功</small></button>
  ${tokenPartiallyConfirmed&&!simulateToken?`<button type="button" id="demo-confirm-one">模拟 Steam 确认 1 件<small>点击后刷新上架状态查看</small></button>`:''}
  <button id="demo-token-partial"${total<2?' disabled':''}>令牌未全部确认<small>前往手机令牌 → 全部确认成功</small></button>
@@ -1262,33 +1252,17 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
  <button id="demo-records">查看充值记录</button></div>
  </div>`;
  populatePush(total,listedBeforeRetry,expectedCents);
- if(pendingChoice){
-  $('pay-gap').onclick=()=>{
-   if(settlement.state!=='choice')return;
-   settlement.state='buying';
-   order.x=money(Math.round(Number(order.x)*100)+settlement.gap);
-   settlement.until=Date.now()+1800;
-   renderProgress();
-  };
-  $('skip-gap').onclick=()=>{
-   if(settlement.state!=='choice')return;
-   settlement.state='cancelled';
-   order.y=money(settlement.credit);
-   stage=2;
-   renderProgress();
-   window.scrollTo(0,0);
-  };
- }
- if(settlement?.state==='buying')automaticProgressTimer=setTimeout(renderProgress,Math.max(1,settlement.until-Date.now()));
+ const introExample=$('demo-token-intro');
+ if(introExample)introExample.onclick=()=>showTokenIntro(true);
  $('demo-market-price-failed').onclick=()=>{
   resetAutomaticDemo();
-  const count=12,cost=1091*count,paid=1091*13;
-  order={...calc(13),qty:13,id:'ORDER-DEMO-13-'+listingVersion,createdAt:Date.now(),receivingSteam:order.receivingSteam,
-   settlement:{count,cost,refund:paid-cost,credit:1187*count,gap:100,state:'choice'}};
-  stage=0;
-  procuredQuantity=shippingReceived=count;
+  const qty=13;
+  order={...calc(qty),qty,id:'ORDER-DEMO-13-'+listingVersion,createdAt:Date.now(),receivingSteam:order.receivingSteam};
+  refundLastKey(order,qty-1);
+  stage=order.stage;
+  procuredQuantity=shippingReceived=order.arrived;
   automationFailure='';
-  listingState='manual-listing-required';
+  listingState=order.listingState;
   renderProgress();
   window.scrollTo(0,0);
  };
@@ -1555,12 +1529,35 @@ render();
 
 const recordStorageByVersion={manual:'uuyp-manual-guide-records-v1',auto:'uuyp-auto-listing-records-v1'};
 let records=[],listingState='idle',recordFilter='all',detailFromRecords=false,recordStorageFailed=false;
+function refundLastKey(record,count){
+ const cost=record.settlement?.cost??1091*count;
+ const refund=Math.round(Number(record.x)*100)-cost;
+ record.settlement={state:'cancelled',count,cost,refund};
+ record.y=calc(count).y;
+ record.procured=record.arrived=count;
+ record.stage=2;
+ record.listingState='manual-listing-required';
+}
 function loadRecords(){
  recordStorageFailed=false;
  try{
   const saved=JSON.parse(localStorage.getItem(recordStorageByVersion[listingVersion])||'[]');
   records=Array.isArray(saved)?saved.filter(record=>record&&typeof record.id==='string'&&Number.isFinite(record.qty)&&record.qty>0):[];
-  records.forEach(record=>{if(record.listingState==='working')record.listingState='idle';});
+  let migrated=false;
+  for(const record of records){
+   if(record.listingState==='working')record.listingState='idle';
+   if(record.settlement?.state==='choice'){
+    refundLastKey(record,record.settlement.count);
+    migrated=true;
+   }else if(record.settlement?.state==='buying'){
+    // Earlier demos already charged the extra payment.
+    record.settlement.state='bought';
+    record.stage=2;
+    record.procured=record.arrived=record.settlement.count=record.qty;
+    migrated=true;
+   }
+  }
+  if(migrated)persistRecords();
  }catch{
   records=[];
   recordStorageFailed=true;
@@ -1593,9 +1590,6 @@ function showRecords(){
  const now=Date.now();
  let changed=false;
  for(const record of records){
-  if(record.settlement?.state==='buying'&&record.settlement.until<=now){
-   record.stage=2;record.procured=record.arrived=record.settlement.count=record.qty;record.settlement.state='bought';changed=true;
-  }
   if(expireTokenRequest(record,now))changed=true;
  }
  if(changed)persistRecords();
@@ -1754,10 +1748,18 @@ function openAutomaticListingToken(){
   beginAutomaticListingConfirmation();
   return;
  }
+ showTokenIntro(false);
+}
+function showTokenIntro(preview){
+ automaticTokenIntro.dataset.preview=String(preview);
  $('automatic-token-skip-next').checked=false;
  automaticTokenIntro.showModal();
 }
 $('automatic-token-understood').onclick=()=>{
+ if(automaticTokenIntro.dataset.preview==='true'){
+  automaticTokenIntro.close();
+  return;
+ }
  if($('automatic-token-skip-next').checked){
   skipAutomaticTokenTip=true;
   try{localStorage.setItem(automaticTokenTipKey,'yes');}catch{}
