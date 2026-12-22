@@ -787,6 +787,10 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
  #push-panel td:last-child{margin-top:6px;padding:8px;background:#f0f6fc;border-radius:7px}
  #push-panel td:last-child:before{content:'触发时机  ';color:#296799;font-weight:600}
 }
+.redemption-step-head .refresh-progress{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 6px;border:0;background:transparent;color:#256ba9;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.refresh-progress svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.refresh-progress:disabled{color:#487a69;cursor:default}
+
 </style></head><body data-listing-version="auto"><aside id="pushBox" hidden aria-label="模拟推送"><button id="pushOpen" type="button"><small><svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="14" height="11" rx="2"/><path d="M15 7h-5v4h5"/></svg>省钱买余额 · 模拟推送 · 现在</small><span role="status" aria-live="polite"><strong id="pushTitle"></strong><span id="pushMessage"></span></span></button><button id="pushDismiss" aria-label="关闭推送">×</button></aside><main class="phone" id="phone"><div class="status"><span>10:20</span><span>▴▴▴  ◉  ▰</span></div><div class="nav"><button class="link back" id="back" aria-label="返回">‹</button><strong id="title"></strong><button class="link" id="helpBtn">充值记录</button></div><section id="homepage"><div class="banner"><div class="business-heading"><h1>省钱充Steam余额</h1></div></div><div class="card" style="margin-top:14px"><div class="account compact-account"><span class="account-avatar" aria-hidden="true">?</span><div class="account-identity"><strong class="account-name" id="steam-account-name">Chase</strong><div class="account-id"><span>Steam ID</span> <span id="steam-account-id" data-demo-steam-id="76560000000000821">7656****0821</span></div><button type="button" disabled class="account-trade-status" id="steam-trade-status"><span class="account-trade-dot" aria-hidden="true"></span><span id="steam-trade-label">账号可交易</span></button></div></div><div class="balance-quote"><div id="balance-switch"><div id="presets"><div class="row"><b>您要充多少Steam余额（元）</b><button type="button" class="smalllink" id="preset-toggle" aria-controls="preset-drawer" aria-expanded="true">切回固定面额 ⌄</button></div><div id="preset-drawer" class="fold-drawer"><div class="fold-inner"><div class="grid" id="tiles"></div></div></div></div><div id="custom-drawer" class="fold-drawer"><div class="fold-inner"><div id="customPanel"><div class="row"><b>自定义余额</b><button class="smalllink" id="returnPreset">展开快捷档位 ⌄</button></div><div class="inputbox"><b>¥</b><input id="amount" type="text" inputmode="decimal" placeholder="输入目标金额" aria-label="输入目标金额"><button class="link" id="clear" style="color:#a0a9b6">×</button></div><p id="custom-match-notice" hidden role="status"></p><div id="reel-choices" hidden></div><div id="matches"></div></div></div></div></div><section class="reel-panel" id="balance-quote-result" aria-label="本次兑换报价" hidden><button type="button" id="roll-again" hidden aria-hidden="true"></button><div class="reel-row arrival-reel"><span class="reel-label">预计到账</span><div class="reel-money"><span class="reel-yen">￥</span><div id="reel-arrival" class="reel-number"></div><span id="reel-arrival-surplus" class="reel-arrival-surplus" hidden></span></div></div><div class="reel-row quote-cost"><span class="reel-label">花费</span><div class="quote-cost-values"><span class="quote-saving">省 <span aria-hidden="true">¥</span><span id="reel-saving" class="reel-number"></span></span><div class="reel-money"><span class="reel-yen">¥</span><div id="reel-price" class="reel-number"></div></div></div></div></section><span id="roll-status" class="sr-only" role="status" aria-live="polite"></span></div><div class="notes caption" id="quote-notes" hidden>*预计1-2小时到账，受市场影响，实际到账余额可能有细微偏差</div><button type="button" class="pay" id="pay" disabled><span id="pay-label">立即支付</span><span class="pay-quote" id="pay-quote" hidden aria-hidden="true"><span class="pay-quote-divider">·</span><span class="pay-amount"><span>¥</span><span id="pay-price" class="reel-number"></span></span></span></button></div><section class="purchase-guide" aria-labelledby="purchase-guide-title">
   <h2 id="purchase-guide-title"><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">充值流程 <span aria-hidden="true">&gt;</span></button></h2>
   <button type="button" class="card steps purchase-guide-card" data-guide="flow" aria-haspopup="dialog">
@@ -1015,6 +1019,37 @@ function populatePush(total,listedBeforeRetry,expectedCents){
 $('push-panel').open=window.innerWidth>=1040;
 populatePush(6,2,7122);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))$('push-panel').open=false});
+let lastRefreshOrder=null;
+let lastRefreshAt=0;
+let refreshFeedbackTimer;
+function refreshProgress(source){
+ if(page!==1||!order)return;
+ if(source==='return'&&(document.hidden||document.querySelector('dialog[open]')))return;
+ const now=Date.now();
+ if(source==='return'&&lastRefreshOrder===order&&now-lastRefreshAt<350)return;
+ const restoreFocus=document.activeElement?.id;
+ lastRefreshAt=source==='return'?now:0;
+ lastRefreshOrder=order;
+ renderProgress();
+ const button=$('refresh-progress');
+ if(!button)return;
+ button.disabled=true;
+ button.querySelector('span').textContent='已刷新';
+ clearTimeout(refreshFeedbackTimer);
+ refreshFeedbackTimer=setTimeout(()=>{
+  button.disabled=false;
+  button.querySelector('span').textContent='我已操作，刷新';
+  if(source==='manual'&&document.activeElement===document.body&&button.isConnected)button.focus({preventScroll:true});
+ },1000);
+ if(source==='return'&&restoreFocus)$(restoreFocus)?.focus({preventScroll:true});
+}
+function refreshOnReturn(){
+ if($('automatic-listing-token')&&!order?.timeoutDemo)refreshProgress('return');
+}
+document.addEventListener('visibilitychange',refreshOnReturn);
+window.addEventListener('focus',refreshOnReturn);
+window.addEventListener('pageshow',refreshOnReturn);
+
 function renderProgress(){
  clearTimeout(automaticProgressTimer);
  const settlement=order.settlement,failed=false;
@@ -1112,7 +1147,8 @@ function renderProgress(){
   ${refund?`<p class="redemption-credited"><span>已退款</span><strong>¥${money(refund)}</strong></p>`:''}
   ${handoffComplete?'<p class="redemption-credited"><span>已到账</span><strong>¥'+(creditedCents/100).toFixed(2)+' / ¥'+(expectedCents/100).toFixed(2)+'</strong></p>':''}
  </div>
- <div class="redemption-flow-heading"><h2 id="redemption-flow-title">充值进度</h2><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">流程介绍 <span aria-hidden="true">&gt;</span></button></div>
+ <div class="redemption-flow-heading"><h2 id="redemption-flow-title">充值进度</h2>
+ <button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">流程介绍 <span aria-hidden="true">&gt;</span></button></div>
  <div style="container-type:inline-size"><p class="flow-summary" style="margin:3px 0 0;color:#61758a;font-size:10px;font-size:min(12px,2.94cqi);line-height:18px;white-space:nowrap">${timedOut?'饰品已提交上架申请，请在 Steam 手机令牌中手动确认':auto&&!order.manualDemoConfirmed?'系统帮您代购饰品并自动上架Steam市场，售出后您可获得 Steam 余额':'系统帮您代购饰品，您手动上架Steam市场，售出后可获得 Steam 余额'}</p></div>
  <ol class="redemption-timeline" aria-labelledby="redemption-flow-title">
   <li class="redemption-step ${purchaseState}"${purchaseState==='is-current'?' aria-current="step"':''}>
@@ -1127,7 +1163,11 @@ function renderProgress(){
   <li class="redemption-step ${listingStepState}"${listingStepState==='is-current'?' aria-current="step"':''}>
    <span class="redemption-marker" aria-hidden="true">${handoffComplete?'✓':''}</span>
    <div class="redemption-step-content">
-    <div class="redemption-step-head"><h2>${showAutoSteps?`Steam手机令牌确认 ${receiving||failed?'':(handoffComplete?purchased:listingCancelled?listedBeforeRetry:total-pendingTokenCount)+'/'+(settlement?purchased:total)}`:timedOut?'Steam手机令牌确认':'手动上架'}</h2></div>
+    <div class="redemption-step-head"><h2>${showAutoSteps?`Steam手机令牌确认 ${receiving||failed?'':(handoffComplete?purchased:listingCancelled?listedBeforeRetry:total-pendingTokenCount)+'/'+(settlement?purchased:total)}`:timedOut?'Steam手机令牌确认':'手动上架'}</h2>
+ ${showAutoSteps&&!receiving&&!order.timeoutDemo&&(listingCancelled||tokenPartiallyConfirmed||relistingAwaitingToken)?`<button type="button" id="refresh-progress" class="refresh-progress" aria-label="刷新上架确认状态">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg><span aria-live="polite">我已操作，刷新</span>
+ </button>`:''}
+    </div>
     ${failed?'':showAutoSteps?`
     <p class="redemption-step-note">${handoffComplete?(balanceComplete?'饰品已售出，余额已到账':'饰品已上架 Steam 市场，等待售出'):receiving?'收货完成后，系统会自动提交上架申请':listingCancelled?`${total-listedBeforeRetry} 件饰品未上架，请先上架再去steam确认 <button type="button" id="relist-cancelled-items">自动上架&gt;</button>`:tokenPartiallyConfirmed?`Steam 中有 ${pendingTokenCount} 件饰品待确认，请前往手机令牌确认`:relistingAwaitingToken?'已重新提交上架申请，请前往手机令牌确认':'系统已提交上架申请，请在 Steam 手机 App 中确认'}</p>
     ${awaitingToken||listingCancelled?'<button type="button" class="action redemption-token-action" id="automatic-listing-token">去 Steam 手机令牌</button>':''}
@@ -1198,6 +1238,7 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
    orderTime.textContent='—';
   }
  }
+ if($('refresh-progress'))$('refresh-progress').onclick=()=>refreshProgress('manual');
  $('demo').classList.remove('hidden');
  if($('manual-receipt'))$('manual-receipt').onclick=()=>{automationFailure='';shippingReceived=purchased;stage=shippingReceived>=total?2:0;renderProgress();};
  const simulateRelist=order.timeoutDemo==='relist'&&listingCancelled;
@@ -1214,6 +1255,7 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
  <button id="demo-market-price-failed">价格波动（待补差价）</button>
  ${autoMode?`<h3>上架与令牌确认</h3>
  <button id="demo-listing-cancelled">部分饰品未上架<small>点击自动上架 → 再上架成功</small></button>
+ ${tokenPartiallyConfirmed&&!simulateToken?`<button type="button" id="demo-confirm-one">模拟 Steam 确认 1 件<small>点击后刷新上架状态查看</small></button>`:''}
  <button id="demo-token-partial"${total<2?' disabled':''}>令牌未全部确认<small>前往手机令牌 → 全部确认成功</small></button>
  <h3>转手动 <small style="font-weight:400;color:#627a94">超时场景用 2 秒模拟 30 分钟</small></h3>
  <div class="manual-cases"><button id="demo-relist-timeout">再上架超时<small>30 分钟未重新上架 → 转手动</small></button><button id="demo-token-timeout"${total<2?' disabled':''}>令牌确认超时<small>30 分钟未全部确认 → 转手动</small></button><button id="demo-listing-failed">自动上架失败</button></div>`:''}
@@ -1312,6 +1354,14 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   const active=simulateRelist?'relist-timeout':simulateToken?'token-timeout':listingCancelled||relistingAwaitingToken?'listing-cancelled':listingState==='token-timeout'?'token-timeout':tokenPartiallyConfirmed?'token-partial':order.unlisted&&!auto?'relist-timeout':listingState==='manual-listing-required'&&!settlement?'listing-failed':null;
   if(active)$('demo-'+active).classList.add('current');
  }
+ const confirmOne=$('demo-confirm-one');
+ if(confirmOne)confirmOne.onclick=()=>{
+  if(order.tokenDeadline<=Date.now()){renderProgress();return;}
+  if(remainingTokens(order)>0)order.demoMarket.listed++;
+  confirmOne.disabled=remainingTokens(order)===0;
+  confirmOne.querySelector('small').textContent='已模拟确认，点击「刷新」查看';
+  saveCurrentRecord();
+ };
  const relistButton=$('relist-cancelled-items');
  if(relistButton)relistButton.onclick=()=>{
   if(Date.now()>=order.relistDeadline){renderProgress();return;}
@@ -1319,7 +1369,7 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   delete order.relistDeadline;
   order.tokenDeadline=Date.now()+tokenTimeoutMs;
   listingState='relisting-awaiting-token';
-  renderProgress();
+  refreshProgress('relist');
   $('automatic-listing-token')?.focus();
  };
  if(canSimulate){
@@ -1731,7 +1781,7 @@ function beginAutomaticListingConfirmation(){
   order.manualDemoConfirmed=listingVersion==='manual'||listingState==='manual-listing-required';
   listingState='awaiting-balance';
   order.demoBalanceStartedAt=Date.now();
-  renderProgress();
+  refreshProgress('confirmed');
   $('redemption-balance-waiting-title').focus();
  },1000);
 }
