@@ -787,6 +787,165 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
 .refresh-progress svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .refresh-progress:disabled{color:#487a69;cursor:default}
 
+#payLab h2{font-size:15px;margin:0;color:#254665}
+#payLab p,#payLab summary,#payLab details label{line-height:1.6;font-size:12px;color:#647c95;margin:8px 0}
+#payLab summary{cursor:pointer}
+#payLab label{cursor:pointer;display:flex;align-items:center;gap:8px}
+#payLab input{accent-color:#2678bf;margin:0}
+#payOptions{display:grid;gap:6px}
+#payOptions label{font-size:13px;color:#405a75;background:white;border:1px solid #dfe8f1;padding:9px;border-radius:8px}
+#payOptions label:has(:checked){border-color:#6aa7d8;background:#eaf5ff;color:#16598f;font-weight:600}
+#payLab #caseHint{color:#265f90;background:#e8f2fb;border-radius:8px;padding:9px}
+#payment-case-debug{position:static;width:auto;max-width:430px;margin:14px auto}
+#payLab{margin:14px auto}
+@media(min-width:1040px){
+ body:not(:has(#push-panel[open])) #payLab{position:fixed;left:calc(50% + 238px);top:84px;max-height:calc(100dvh - 105px);overflow:auto;width:min(304px,calc(50vw - 250px));margin:0}
+}
+body:has(#records-page:not(.hidden)) #payLab,body:has(#progress:not(.hidden)) #payLab,body:has(#steam-binding-page:not(.hidden)) #payLab,body:has(.pay-wait) #steam-token-debug{display:none}
+#checkout{margin:auto;padding:24px;width:min(350px,calc(100% - 36px));border:1px solid #ebf2fa;border-radius:20px;box-shadow:0 22px 65px #0e29462e;color:#203f5e;background:#fff;text-align:center}
+#checkout .pair{display:flex;gap:10px}
+#checkout button,#pendingAction{border:0;border-radius:10px;padding:13px 6px;flex:1;background:#2f78b7;color:white;font-size:15px;font-weight:600;cursor:pointer}
+#checkout .muted{background:#edf3f9;color:#416482}
+#checkout .progress-spinner{display:inline-block;width:26px;height:26px;margin:10px auto 20px}
+#payToast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:166px;height:103px;max-width:90vw;background:rgba(38,44,52,.94);color:white;border-radius:10px;pointer-events:none;z-index:1000;font-size:16px;line-height:20px;font-weight:500}
+#payToast:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#payToast::before{content:'';width:26px;height:26px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='11'/%3E%3Cpath d='M10 10l6 6m0-6l-6 6'/%3E%3C/svg%3E")}
+
+.pay-wait .redemption-order-heading time{margin-left:auto;font-variant-numeric:tabular-nums;font-size:15px;color:#2c74aa}
+.pay-wait .hint{margin:10px 0 0;line-height:1.6;font-size:13px;color:#627b94}
+.pay-wait .redemption-step{min-height:65px}
+.pay-wait .redemption-step h2,.pay-wait .redemption-step-note{color:#8796a6}
+#payLab small{font-size:11px;color:#718598}
+#payOptions label{padding:10px 9px}
+#payOptions small{display:block;font-weight:400;line-height:1.55;margin-top:4px}
+#payOptions b{font-size:13px}
+#records-page .p-unpaid{color:#ac650d;background:#fff5df}
+#records-page .p-closed{color:#727f8e;background:#eef1f5}
+#records-page .p-unknown{color:#2374af;background:#e8f4ff}
+html:has(#checkout[open]){overflow:hidden}
+#checkout{position:fixed;inset:auto;margin:0;padding:0;border:0;max-width:none;max-height:none;background:#131b247d;color:#162738;text-align:center;box-shadow:none;border-radius:26px;overflow:hidden}
+#checkout::backdrop{background:transparent}
+#checkout[open]{display:flex;align-items:center;justify-content:center}
+#checkout.cashier{align-items:flex-end}
+#checkout article{position:relative;width:84%;max-height:100%;overflow:auto;background:#fff;padding:24px 20px 20px;border-radius:16px}
+#checkout.cashier article{width:100%;padding:26px 16px max(25px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;color:#121417}
+#checkout h2{font-size:18px;margin:0 0 18px}
+#checkout p{font-size:14px;line-height:1.7;margin:0 0 22px;text-align:left;color:#566879}
+#checkout .progress-spinner{display:inline-block;width:25px;height:25px}
+#checkout .cross{position:absolute;right:0;top:0;background:transparent;font-size:26px;font-weight:400;padding:6px 13px;color:#a6a9ad}
+#checkout .sum{color:#fa6160;font-size:36px;font-weight:650;line-height:1.2;margin:22px 0 15px}
+#checkout .sum small{font-size:17px}
+#checkout .notice{background:#fff5e3;color:#cc8827;padding:10px 3px;font-size:13px;border-radius:5px}
+#checkout .channels{border:1px solid #eaecee;border-radius:6px;margin:12px 0 16px;text-align:left;padding:15px 12px 3px;background:#fdfdfd}
+.channels h3{font-size:15px;margin:0 0 7px}
+.channels label{display:flex;gap:11px;align-items:center;min-height:61px;font-size:15px;cursor:pointer}
+.channels label+label{border-top:1px solid #eee}
+.channels i{display:grid;place-items:center;background:#121212;width:26px;height:26px;border-radius:50%;color:#ffd24e;font:bold italic 16px Georgia}
+.channels label+label i{background:#147aff;color:white;border-radius:6px;font:18px serif}
+.channels em{font:13px sans-serif;color:#888}
+.channels small{display:block;color:#d99835;margin-top:3px;font-size:11px}
+.channels input{margin-left:auto;appearance:none;width:18px;height:18px;border:1px solid #cfd7df;border-radius:50%}
+.channels input:checked{background:#078af7;border-color:#078af7}
+.channels input:checked:after{content:'✓';display:block;text-align:center;color:white;font:bold 13px/16px sans-serif}
+#checkout.cashier .pair button{background:#058bfa;font-size:17px;padding:12px;border-radius:6px}
+@media(max-width:450px){#checkout{border-radius:0}}
+#workbench{display:grid;grid-template-columns:430px minmax(315px,390px);gap:24px;align-items:start;max-width:876px;margin:22px auto 30px;padding:0 16px}
+#workbench #phone{margin:0 auto;width:100%;min-width:0}
+#caseRail,#caseRail #demo{display:grid;gap:16px;min-width:0}
+#workbench #caseRail .demo,#workbench #caseRail .caseblock{position:static;margin:0;width:100%;max-width:none;max-height:none;overflow:visible;padding:17px;border:1px solid #c7d6e7;background:#eef4fb;border-radius:15px;box-shadow:0 4px 16px #30496606}
+#workbench #caseRail #demo{background:none;border:0;box-shadow:none;padding:0}
+#caseRail h2{font-size:16px;color:#234663;line-height:1.5;margin:0}
+#caseRail #payment-case-title{margin-bottom:12px}
+#caseRail .payment-case-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#caseRail .payment-case-options label,#caseRail #payOptions label{padding:9px 10px;background:#fff;border:1px solid #d6e1ed;border-radius:8px;font-size:13px;min-height:39px;line-height:1.4;color:#35546e}
+#caseRail #payment-case-debug label:first-child{grid-column:1/-1}
+#caseRail .payment-case-options label:has(:checked),#caseRail #payOptions label:has(:checked),#caseRail #demo button.current{background:#e1efff;color:#175c99;border-color:#6da9e6}
+#caseRail #payOptions{gap:6px}
+#caseRail #payOptions small{font-size:11px;margin-top:2px}
+#caseRail #caseHint{margin:9px 0 4px;padding:7px 9px}
+#caseRail #listing-version-switch h2,#caseRail #steam-token-debug h2{margin-bottom:10px;font-size:14px}
+#caseRail #steam-token-debug fieldset{grid-template-columns:2fr 3fr}
+#caseRail #steam-token-debug label{font-size:12px;padding:7px}
+#caseRail header,#caseRail h3{display:flex;justify-content:space-between;align-items:center}
+#caseRail h3{font-size:13px;color:#4d6782;margin:15px 0 7px}
+#caseRail h3 span{font-size:11px;color:#607995;font-weight:400}
+#caseRail .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#caseRail .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#caseRail #demo button{border:1px solid #cedcea;background:white;color:#31536f;border-radius:8px;padding:11px 3px;font-size:13px;font-weight:600;line-height:1.45}
+#caseRail #demo button:hover:not(:disabled),#caseRail label:hover{border-color:#78aadd}
+#caseRail button:disabled{opacity:.5}
+#caseRail #demo button small{display:block;font-weight:400;font-size:11px;color:#647c93;margin-top:4px}
+#caseRail #demo #demo-automatic{color:#24689e;border:none;background:none;padding:3px 0;font-size:12px}
+#caseRail #demo #demo-token-intro{width:100%;font-size:12px;font-weight:500;color:#25649c;margin-top:12px;padding:9px 2px}
+#demo-confirm-one{grid-column:1/-1}
+#caseRail #demo #demo-listing-failed small{display:inline;margin-left:10px}
+#caseRail #demo-records{margin:0}
+#workbench:has(#homepage.hidden):has(#demo.hidden){grid-template-columns:430px;justify-content:center}
+#workbench:has(#homepage.hidden):has(#demo.hidden) #caseRail{max-width:430px}
+body:has(#push-panel[open]){padding-right:0}
+#push-panel[open]{width:min(680px,calc(100vw - 32px))}
+@media(min-width:790px) and (max-width:1260px){
+ #push-panel:not([open]){top:auto;bottom:8px;right:8px}
+ #push-panel:not([open]) summary{padding:9px 12px;font-size:12px}
+}
+@media(max-width:789px){
+ #workbench,#workbench:has(#homepage.hidden):has(#demo.hidden){grid-template-columns:minmax(0,430px);justify-content:center;padding:0;margin:0 auto 70px;gap:14px}
+ #caseRail{margin:0 10px}
+ #caseRail .payment-case-options label{font-size:12px;padding:7px}
+ #caseRail #steam-token-debug fieldset{grid-template-columns:1fr}
+ #push-panel:not([open]){top:auto;bottom:8px;right:8px}
+}
+body #workbench #caseRail #payLab{position:static;width:100%;max-height:none;margin:0;overflow:visible}
+#workbench #phone>.homebar{position:static;transform:none;margin:auto auto 0;flex-shrink:0}
+#demo #demo-market-price-failed{grid-column:auto}
+#workbench #caseRail #demo .choices button{padding:9px 2px}
+#workbench #caseRail #demo .choices button small{margin-top:2px}
+#workbench #caseRail #demo #demo-listing-failed small{display:inline;margin-left:9px}
+#workbench #caseRail #listing-version-switch{display:flex;align-items:center;gap:12px;padding:12px}
+#workbench #listing-version-switch h2{margin:0;white-space:nowrap;font-size:13px}
+#listing-version-switch fieldset{flex:1}
+#workbench .listing-version-options label{padding:5px 2px;gap:4px}
+#caseRail #payOptions label{padding:7px 10px}
+@media(min-width:790px){
+ #workbench:has(#homepage:not(.hidden)) ~ #pushBox,body:has(#workbench #homepage:not(.hidden)) #pushBox,body:has(#workbench #demo:not(.hidden)) #pushBox{left:calc(50% - min(207px, 50vw - 231px))}
+ body:has(#workbench #homepage:not(.hidden)) dialog:not(#checkout),body:has(#workbench #demo:not(.hidden)) dialog:not(#checkout){translate:max(-207px,231px - 50vw) 0}
+}
+#workbench #caseRail #demo{gap:14px}
+#workbench #caseRail #demo .caseblock,#demo-settings{background:#f3f7fc;border-radius:16px;border:1px solid #c9d8e8;padding:18px}
+#caseRail #demo .timeline35{display:flex;margin:19px -9px 1px}
+#caseRail #demo .timeline35 button{flex:1;position:relative;background:none;border:0;font-size:12px;color:#667c95;padding:0;line-height:1.6;font-weight:500}
+#caseRail .timeline35 span{display:grid;place-items:center;margin:0 auto 7px;border-radius:50%;width:26px;height:26px;background:#fff;border:1px solid #c9d7e8;font-size:13px;font-weight:600}
+.timeline35 button:not(:first-child):before{content:"";position:absolute;top:13px;left:calc(-50% + 16px);width:calc(100% - 32px);height:1px;background:#cbd9e9}
+#caseRail .timeline35 .past span{color:#2774af;background:#e1effb;border-color:#c0dbf2}
+#caseRail #demo .timeline35 .here{font-weight:700;color:#216aa4}
+#caseRail .timeline35 .here span{background:#2979b6;color:#fff;border-color:#2979b6;box-shadow:0 0 0 4px #e0edfb}
+#caseRail .timeline35 button:hover span{border-color:#347db6}
+#demo :is(.event35,.branch35){font-size:14px;color:#314f6a;margin-top:14px}
+#demo .event35{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#caseRail #demo .event35 button{min-width:115px;padding:9px 11px;font-size:12px}
+#demo .branch35{border-top:1px solid #d9e3f0;padding-top:14px}
+#demo .branch35 p,.note35{font-size:12px;line-height:1.6;color:#607896;margin:4px 0 10px}
+.note35{margin:14px 0 0;font-size:11px}
+#caseRail #demo .caseblock button.current{color:#1267a6;border-color:#6ca7d8;background:#e2f1ff}
+#demo-settings summary{cursor:pointer;font-size:15px;color:#284a69;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+#demo-settings summary:after{content:'展开 ﹀';color:#577695;font-size:12px;font-weight:400}
+#demo-settings[open] summary:after{content:'收起 ︿'}
+#config-body{display:grid;gap:10px;margin-top:14px}
+#workbench #caseRail #demo-settings .demo{padding:8px 0;background:none;box-shadow:none;border:none}
+#config-body button{border:1px solid #cadaed;border-radius:8px;padding:10px;background:white;color:#355f88;font-size:13px}
+body[data-listing-version="manual"] #demo-token-intro{display:none}
+@media(max-width:375px){#caseRail #demo .timeline35 button{font-size:11px}#caseRail #demo .event35 button{padding:8px 5px}}
+#caseRail #demo #demo-automatic{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 14px;border:1px solid #236ca9;border-radius:8px;color:white;background:#2876b5;font-size:13px;box-shadow:0 2px 4px #195e9420;cursor:pointer}
+#caseRail #demo #demo-automatic:hover{background:#20649b}
+#caseRail #demo #demo-automatic:active{background:#195684;transform:translateY(1px)}
+#caseRail #demo #demo-automatic:focus-visible{outline:3px solid #98cafa;outline-offset:2px}
+@media(max-width:365px){#caseRail #demo #demo-automatic{padding:7px 8px;font-size:12px}}
+#caseRail #demo #demo-automatic{display:flex;width:100%;margin:14px 0 0;min-height:38px}#workbench #caseRail #demo .caseblock{padding:16px 18px}
+#caseRail #demo .caseblock>button{width:100%;margin-top:10px;padding:10px 4px}
+#caseRail #demo .branch35{margin-top:12px;padding-top:12px}
+#caseRail #demo .token38{border:0;padding-top:0}
+#caseRail #demo .hint38{margin-top:12px;background:#e4effb;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.65;color:#315e86}
+#caseRail #demo #demo-automatic.current{background:#236da9;color:white}
 </style></head><body data-listing-version="auto"><aside id="pushBox" hidden aria-label="模拟推送"><button id="pushOpen" type="button"><small><svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="14" height="11" rx="2"/><path d="M15 7h-5v4h5"/></svg>省钱买余额 · 模拟推送 · 现在</small><span role="status" aria-live="polite"><strong id="pushTitle"></strong><span id="pushMessage"></span></span></button><button id="pushDismiss" aria-label="关闭推送">×</button></aside><main class="phone" id="phone"><div class="status"><span>10:20</span><span>▴▴▴  ◉  ▰</span></div><div class="nav"><button class="link back" id="back" aria-label="返回">‹</button><strong id="title"></strong><button class="link" id="helpBtn">充值记录</button></div><section id="homepage"><div class="banner"><div class="business-heading"><h1>省钱充Steam余额</h1></div></div><div class="card" style="margin-top:14px"><div class="account compact-account"><span class="account-avatar" aria-hidden="true">?</span><div class="account-identity"><strong class="account-name" id="steam-account-name">Chase</strong><div class="account-id"><span>Steam ID</span> <span id="steam-account-id" data-demo-steam-id="76560000000000821">7656****0821</span></div><button type="button" disabled class="account-trade-status" id="steam-trade-status"><span class="account-trade-dot" aria-hidden="true"></span><span id="steam-trade-label">账号可交易</span></button></div></div><div class="balance-quote"><div id="balance-switch"><div id="presets"><div class="row"><b>您要充多少Steam余额（元）</b><button type="button" class="smalllink" id="preset-toggle" aria-controls="preset-drawer" aria-expanded="true">切回固定面额 ⌄</button></div><div id="preset-drawer" class="fold-drawer"><div class="fold-inner"><div class="grid" id="tiles"></div></div></div></div><div id="custom-drawer" class="fold-drawer"><div class="fold-inner"><div id="customPanel"><div class="row"><b>自定义余额</b><button class="smalllink" id="returnPreset">展开快捷档位 ⌄</button></div><div class="inputbox"><b>¥</b><input id="amount" type="text" inputmode="decimal" placeholder="输入目标金额" aria-label="输入目标金额"><button class="link" id="clear" style="color:#a0a9b6">×</button></div><p id="custom-match-notice" hidden role="status"></p><div id="reel-choices" hidden></div><div id="matches"></div></div></div></div></div><section class="reel-panel" id="balance-quote-result" aria-label="本次兑换报价" hidden><button type="button" id="roll-again" hidden aria-hidden="true"></button><div class="reel-row arrival-reel"><span class="reel-label">预计到账</span><div class="reel-money"><span class="reel-yen">￥</span><div id="reel-arrival" class="reel-number"></div><span id="reel-arrival-surplus" class="reel-arrival-surplus" hidden></span></div></div><div class="reel-row quote-cost"><span class="reel-label">花费</span><div class="quote-cost-values"><span class="quote-saving">省 <span aria-hidden="true">¥</span><span id="reel-saving" class="reel-number"></span></span><div class="reel-money"><span class="reel-yen">¥</span><div id="reel-price" class="reel-number"></div></div></div></div></section><span id="roll-status" class="sr-only" role="status" aria-live="polite"></span></div><div class="notes caption" id="quote-notes" hidden>*预计1-2小时到账，受市场影响，实际到账余额可能有细微偏差</div><button type="button" class="pay" id="pay" disabled><span id="pay-label">立即支付</span><span class="pay-quote" id="pay-quote" hidden aria-hidden="true"><span class="pay-quote-divider">·</span><span class="pay-amount"><span>¥</span><span id="pay-price" class="reel-number"></span></span></span></button></div><section class="purchase-guide" aria-labelledby="purchase-guide-title">
   <h2 id="purchase-guide-title"><button type="button" class="purchase-guide-heading" data-guide="flow" aria-haspopup="dialog">充值流程 <span aria-hidden="true">&gt;</span></button></h2>
   <button type="button" class="card steps purchase-guide-card" data-guide="flow" aria-haspopup="dialog">
@@ -827,6 +986,9 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
   <button type="button" id="steam-binding-add">添加绑定</button>
 </section>
 <section id="progress" class="hidden"></section><div class="homebar" aria-hidden="true"></div></main>
+<aside class="demo" id="payLab"><h2>支付 Case 调试</h2><p>选择场景后，选择金额并点击「立即支付」</p>
+<div id="payOptions"></div><p id="caseHint"></p><small>仅供演示，不会实际扣款</small></aside>
+<dialog id="checkout" aria-labelledby="checkoutTitle"></dialog><div id="payToast" hidden role="status"></div>
 <aside id="payment-case-debug" class="demo" aria-labelledby="payment-case-title">
   <h2 id="payment-case-title">账号校验 Case 调试</h2>
   <fieldset class="payment-case-options" aria-label="调试场景">
@@ -899,7 +1061,7 @@ body:has(#automatic-token-intro[open]){overflow:hidden}
   <h2 id="listing-version-title">流程版本</h2>
   <fieldset class="listing-version-options" aria-label="切换流程版本">
     <label><input type="radio" name="listing-version" value="auto" checked><span>自动上架版本</span></label>
-    <label><input type="radio" name="listing-version" value="manual"><span>手动切换版本</span></label>
+    <label><input type="radio" name="listing-version" value="manual"><span>手动上架版本</span></label>
   </fieldset>
 </aside>
 <script>
@@ -955,6 +1117,7 @@ function hidePush(){
 }
 $('pushDismiss').onclick=hidePush;
 function resetAutomaticDemo(){
+ delete order.replayStages;
  delete order.timeoutDemo;
  hidePush();
  delete order.manualDemoConfirmed;
@@ -1012,7 +1175,7 @@ function populatePush(total,listedBeforeRetry,expectedCents){
   cell.append(tag);
  }
  }
-$('push-panel').open=window.innerWidth>=1040;
+$('push-panel').open=false;
 populatePush(6,2,7122);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))$('push-panel').open=false});
 let lastRefreshOrder=null;
@@ -1046,7 +1209,13 @@ document.addEventListener('visibilitychange',refreshOnReturn);
 window.addEventListener('focus',refreshOnReturn);
 window.addEventListener('pageshow',refreshOnReturn);
 
+let demoChoice='';
+$('demo').addEventListener('click',e=>{
+ const b=e.target.closest('.caseblock button');
+ if(b&&!b.disabled)demoChoice=b.id.slice(5);
+},true);
 function renderProgress(){
+ if(order?.payState){drawBill(order);return}
  clearTimeout(automaticProgressTimer);
  const settlement=order.settlement,failed=false;
  const refund=settlement?.state==='cancelled'?settlement.refund:0;
@@ -1068,7 +1237,7 @@ function renderProgress(){
   }
  }
  let auto=(autoMode&&!['manual-listing-required','token-timeout'].includes(listingState))||['awaiting-balance','balance-credited'].includes(listingState);
- const purchaseStart=auto?order.demoPurchaseStartedAt:undefined;
+ const purchaseStart=order.demoPurchaseStartedAt;
  if(Number.isFinite(order.retryStartedAt)){
   procuredQuantity=shippingReceived=retryProgress(order.retryStartedAt,total,now);
   if(procuredQuantity===total){
@@ -1080,7 +1249,9 @@ function renderProgress(){
   const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(purchaseStart,now));
   procuredQuantity=Math.floor(total*ticks/AUTO_PURCHASE_TICKS);
   shippingReceived=procuredQuantity;
+  if(order.replayStages&&ticks===AUTO_PURCHASE_TICKS-1)procuredQuantity=total;
   if(ticks===AUTO_PURCHASE_TICKS){
+   delete order.replayStages;
    stage=2;
    delete order.demoPurchaseStartedAt;
   }
@@ -1233,24 +1404,33 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
  const simulateRelist=order.timeoutDemo==='relist'&&listingCancelled;
  const simulateToken=order.timeoutDemo==='token'&&listingState==='token-partially-confirmed';
  const canSimulate=autoMode&&(simulateRelist||simulateToken);
- $('demo').innerHTML=`<div class='cases'>
- <div class="caption">情境演示（仅用于原型，不代表真实交易）</div><div class="grid">
- ${autoMode?`<button id="demo-automatic">全自动</button>`:''}
- <h3>采购收货阶段</h3>
- <button id="demo-procurement-in-progress"${total<2?' disabled':''}>采购未完成，收货未完成</button>
- <button id="demo-partial">采购完成，收货未完成</button>
- <button id="demo-arrived">采购完成，收货完成</button>
- <button id="demo-receipt-failed">收货失败示例</button>
- <button id="demo-market-price-failed">价格波动（自动退款）</button>
- ${autoMode?`<h3>上架与令牌确认</h3>
- <button type="button" id="demo-token-intro">Steam 手机令牌首次操作提示<small>点击重现弹窗</small></button>
- <button id="demo-listing-cancelled">部分饰品未上架<small>点击自动上架 → 再上架成功</small></button>
- ${tokenPartiallyConfirmed&&!simulateToken?`<button type="button" id="demo-confirm-one">模拟 Steam 确认 1 件<small>点击后刷新上架状态查看</small></button>`:''}
- <button id="demo-token-partial"${total<2?' disabled':''}>令牌未全部确认<small>前往手机令牌 → 全部确认成功</small></button>
- <h3>转手动 <small style="font-weight:400;color:#627a94">超时场景用 2 秒模拟 30 分钟</small></h3>
- <div class="manual-cases"><button id="demo-relist-timeout">再上架超时<small>30 分钟未重新上架 → 转手动</small></button><button id="demo-token-timeout"${total<2?' disabled':''}>令牌确认超时<small>30 分钟未全部确认 → 转手动</small></button><button id="demo-listing-failed">自动上架失败</button></div>`:''}
- <button id="demo-records">查看充值记录</button></div>
- </div>`;
+ const hints={
+ 'automatic':autoMode?'系统自动采购并收货。请在手机令牌中确认上架，饰品售出后余额到账。':'系统自动采购并收货，随后由用户在 Steam 市场手动上架。',
+ 'receipt-failed':'饰品已采购，自动收货失败。请在 Steam 中手动接受交易报价。',
+ 'market-price-failed':'钥匙涨价，原计划采购 13 把，实际到货 12 把。剩余款项自动退回，已到货的钥匙由用户手动上架。',
+ 'listing-failed':'自动上架失败，订单直接转为手动版。用户需在 Steam 库存中上架饰品。',
+ 'listing-cancelled':'点击「自动上架」重新提交申请，成功后前往 Steam 手机令牌确认。',
+ 'relist-timeout':'用户 30 分钟内未重新上架，订单转为手动版。演示用 2 秒模拟 30 分钟。',
+ 'token-partial':'前往 Steam 手机令牌确认剩余申请，全部确认后进入等待到账阶段。',
+ 'token-timeout':'用户 30 分钟内未确认全部申请，订单转为手动版。演示用 2 秒模拟 30 分钟。'
+ };
+ const opt=(key,label)=>`<button id="demo-${key}" class="${demoChoice===key?'current':''}" aria-pressed="${demoChoice===key}" ${key.startsWith('token-')&&total<2?'disabled':''}>${label}</button>`;
+ $('demo').innerHTML=`
+ <section class="caseblock"><h2>正常充值流程case</h2>${opt('automatic','正常流程')}</section>
+ <section class="caseblock"><h2>采购与收货异常case调试</h2>
+ ${opt('receipt-failed','收货失败转手动收货')}
+ ${opt('market-price-failed','付的金额不足以购买计划数量，部分退款')}</section>
+ ${autoMode?`<section class="caseblock"><h2>上架异常case调试</h2>
+ ${opt('listing-failed','自动上架失败转手动版')}
+ <div class="branch35"><b>部分饰品未上架</b><p>用户误取消上架，库存中仍有饰品可上架</p>
+ <div class="choices">${opt('listing-cancelled','重新上架成功')}${opt('relist-timeout','重新上架超时')}</div></div></section>
+ <section class="caseblock"><h2>令牌确认异常case调试</h2>
+ <div class="branch35 token38"><b>令牌未全部确认</b><p>用户在Steam手机令牌中漏掉部分上架申请</p>
+ <div class="choices">${opt('token-partial','全部确认成功')}${opt('token-timeout','令牌确认超时')}</div></div></section>`:''}`;
+ const selected=$('demo').querySelector('.current');
+ if(selected)selected.closest('.caseblock').insertAdjacentHTML('beforeend',`<div class="hint38" role="status">${hints[demoChoice]}</div>`);
+ $('demo-confirm-one')?.remove();
+ if(tokenPartiallyConfirmed&&!simulateToken)$('demo-token-intro').insertAdjacentHTML('afterend','<button id="demo-confirm-one">模拟确认 1 件 <small>刷新上架状态后查看</small></button>');
  populatePush(total,listedBeforeRetry,expectedCents);
  const introExample=$('demo-token-intro');
  if(introExample)introExample.onclick=()=>showTokenIntro(true);
@@ -1266,15 +1446,6 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   renderProgress();
   window.scrollTo(0,0);
  };
- $('demo-procurement-in-progress').onclick=()=>{resetAutomaticDemo();
-  stage=0;
-  procuredQuantity=Math.min(total-1,Math.ceil(total*2/3));
-  shippingReceived=Math.floor(procuredQuantity/2);
-  automationFailure='';
-  renderProgress();
- };
- $('demo-partial').onclick=()=>{resetAutomaticDemo();stage=0;procuredQuantity=total;shippingReceived=Math.min(total-1,Math.max(0,Math.floor(total/3)));automationFailure='';renderProgress();};
- $('demo-arrived').onclick=()=>{resetAutomaticDemo();stage=2;procuredQuantity=total;shippingReceived=total;automationFailure='';renderProgress();};
  $('demo-receipt-failed').onclick=()=>{resetAutomaticDemo();stage=0;procuredQuantity=total;shippingReceived=0;automationFailure='receipt';renderProgress();};
  const listingFailedButton=$('demo-listing-failed');
  if(listingFailedButton)listingFailedButton.onclick=()=>{
@@ -1294,8 +1465,9 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   procuredQuantity=0;
   shippingReceived=0;
   automationFailure='';
-  order.demoPurchaseStartedAt=Date.now();
+  order.replayStages=true;order.demoPurchaseStartedAt=Date.now();
   renderProgress();
+  window.scrollTo(0,0);
  };
  function branch(state,timeoutDemo=null){
   const repeat=!timeoutDemo&&state==='listing-cancelled'&&relistingAwaitingToken;
@@ -1325,8 +1497,6 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   $('demo-relist-timeout').onclick=()=>branch('listing-cancelled','relist');
   $('demo-token-partial').onclick=()=>branch('token-partially-confirmed');
   $('demo-token-timeout').onclick=()=>branch('token-partially-confirmed','token');
-  const active=simulateRelist?'relist-timeout':simulateToken?'token-timeout':listingCancelled||relistingAwaitingToken?'listing-cancelled':listingState==='token-timeout'?'token-timeout':tokenPartiallyConfirmed?'token-partial':order.unlisted&&!auto?'relist-timeout':listingState==='manual-listing-required'&&!settlement?'listing-failed':null;
-  if(active)$('demo-'+active).classList.add('current');
  }
  const confirmOne=$('demo-confirm-one');
  if(confirmOne)confirmOne.onclick=()=>{
@@ -1371,7 +1541,7 @@ ${timedOut?`<span class="step"><span class="bubble"><svg viewBox="0 0 24 24" ari
   const delay=Math.max(1,nextStart+(demoTicks(nextStart,now)+1)*1000-Date.now());
   automaticProgressTimer=setTimeout(renderProgress,delay);
  }
- $('demo-records').onclick=showRecords;$('helpBtn').hidden=true;
+ $('demo-records').onclick=()=>{recordFilter='all';showRecords()};$('helpBtn').hidden=true;
 }
 
 render();
@@ -1518,12 +1688,7 @@ $('pay').onclick=()=>{
   showSteamCheckIssue(issue);
   return;
  }
- $('payment-loading-text').textContent='模拟支付过程';
- paymentLoading.showModal();
- setTimeout(()=>{
-  paymentLoading.close();
-  baseReelPay();
- },2000);
+ startBill();
 };
 render();
 
@@ -1565,9 +1730,9 @@ function loadRecords(){
 }
 loadRecords();
 function persistRecords(){try{localStorage.setItem(recordStorageByVersion[listingVersion],JSON.stringify(records));}catch{recordStorageFailed=true;}}
-function saveCurrentRecord(){if(!order?.id||order.marketPriceFailed)return;const saved={...order,stage,procured:procuredQuantity,arrived:order.settlement?.count??(stage<2?shippingReceived:order.qty),automationFailure,listingState};const index=records.findIndex(r=>r.id===order.id);if(index<0)records.unshift(saved);else records[index]=saved;persistRecords();}
+function saveCurrentRecord(){if(order?.payState)return;if(!order?.id||order.marketPriceFailed)return;const saved={...order,stage,procured:procuredQuantity,arrived:order.settlement?.count??(stage<2?shippingReceived:order.qty),automationFailure,listingState};const index=records.findIndex(r=>r.id===order.id);if(index<0)records.unshift(saved);else records[index]=saved;persistRecords();}
 
-function openRecord(id){const r=records.find(r=>r.id===id);if(!r)return;order={...r};stage=r.stage;shippingReceived=r.arrived||0;automationFailure=r.automationFailure||'';procuredQuantity=getRecordProcured(r);listingState=r.listingState||'idle';page=1;detailFromRecords=true;help=false;$('homepage').classList.add('hidden');$('records-page').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';renderProgress();window.scrollTo(0,0);}
+function openRecord(id){demoChoice='';const r=records.find(r=>r.id===id);if(!r)return;if(r.payState){viewBill(r,true);return}order={...r};stage=r.stage;shippingReceived=r.arrived||0;automationFailure=r.automationFailure||'';procuredQuantity=getRecordProcured(r);listingState=r.listingState||'idle';page=1;detailFromRecords=true;help=false;$('homepage').classList.add('hidden');$('records-page').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';renderProgress();window.scrollTo(0,0);}
 const recordPage=document.createElement('section');recordPage.id='records-page';recordPage.className='hidden';$('progress').after(recordPage);
 const isReceiptComplete=record=>record.stage>=2;
 function isRechargeComplete(record){
@@ -1579,7 +1744,7 @@ function getRecordProcured(record){
  if(Number.isFinite(record.retryStartedAt))return retryProgress(record.retryStartedAt,record.qty);
  if(Number.isFinite(record.demoPurchaseStartedAt)){
   const ticks=Math.min(AUTO_PURCHASE_TICKS,demoTicks(record.demoPurchaseStartedAt));
-  return Math.floor(record.qty*ticks/AUTO_PURCHASE_TICKS);
+  return record.replayStages&&ticks===AUTO_PURCHASE_TICKS-1?record.qty:Math.floor(record.qty*ticks/AUTO_PURCHASE_TICKS);
  }
  const fallback=isReceiptComplete(record)||record.automationFailure==='receipt'?record.qty:record.arrived;
  const quantity=Number(record.procured??fallback);
@@ -1595,29 +1760,29 @@ function showRecords(){
  if(changed)persistRecords();
  clearTimeout(automaticProgressTimer);page=2;$('homepage').classList.add('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');recordPage.classList.remove('hidden');$('title').textContent='充值记录';$('helpBtn').hidden=true;
  const tabs=[['all','全部'],['active',listingVersion==='auto'?'充值中':'进行中'],['done','已完成']],done=isRechargeComplete;
- const visible=records.filter(r=>recordFilter==='all'||(recordFilter==='done'?done(r):!done(r))).sort((a,b)=>b.createdAt-a.createdAt);
+ const visible=records.filter(r=>recordFilter==='all'||(recordFilter==='done'?done(r):!r.payState&&!done(r))).sort((a,b)=>(b.demoTop||b.createdAt)-(a.demoTop||a.createdAt));
  const timeFormat=new Intl.DateTimeFormat('zh-CN',{
   timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
  });
  const cards=visible.map((record,index)=>{
   const complete=done(record);
-  const statusLabel=record.settlement?(record.stage<2?'采购中':'采购完成'):['token-timeout','manual-listing-required'].includes(record.listingState)?'采购完成':listingVersion==='auto'?(complete?'已完成':'充值中'):(complete?'采购完成':'采购中');
+  const statusLabel=record.payState?({closed:'支付超时',unknown:'支付结果查询中',unpaid:'待支付'})[record.payState]:record.settlement?(record.stage<2?'采购中':'采购完成'):['token-timeout','manual-listing-required'].includes(record.listingState)?'采购完成':listingVersion==='auto'?(complete?'已完成':'充值中'):(complete?'采购完成':'采购中');
   const date=new Date(record.createdAt);
   const dateLabel=Number.isFinite(record.createdAt)&&Number.isFinite(date.getTime())
    ?`<time datetime="${date.toISOString()}">${timeFormat.format(date)}</time>`:'<span>下单时间未记录</span>';
   const estimated=Number(record.y),paid=Number(record.x);
   return `<button type="button" class="exchange-record" data-record-index="${index}">
-   <span class="record-top">${dateLabel}<span class="record-status ${complete?'is-done':''}">${statusLabel}</span></span>
+   <span class="record-top">${dateLabel}<span class="record-status p-${record.payState} ${complete?'is-done':''}">${statusLabel}</span></span>
    <span class="record-estimate"><span>预计到账 Steam 余额</span><strong>${Number.isFinite(estimated)?'¥'+estimated.toFixed(2):'—'}</strong></span>
-   <span class="record-details"><span>实付金额 <strong>${Number.isFinite(paid)?'¥'+paid.toFixed(2):'—'}</strong></span><span>采购进度 <strong>${getRecordProcured(record)}/${record.qty}</strong></span></span>
+   <span class="record-details"><span>${record.payState?'应付金额':'实付金额'} <strong>${Number.isFinite(paid)?'¥'+paid.toFixed(2):'—'}</strong></span><span>采购进度 <strong>${getRecordProcured(record)}/${record.qty}</strong></span></span>
   </button>`;
  }).join('');
- recordPage.innerHTML='<div class="record-tabs" role="tablist">'+tabs.map(([id,label])=>`<button role="tab" aria-selected="${recordFilter===id}" data-record-filter="${id}">${label} (${records.filter(r=>id==='all'||(id==='done'?done(r):!done(r))).length})</button>`).join('')+'</div>'+(recordStorageFailed?'<p class="record-note">浏览器无法保存记录，关闭页面后本次记录可能丢失。</p>':'')+cards+(visible.length?'<p class="record-end">没有更多了</p>':'<p class="record-empty">暂无充值记录</p>')+(listingVersion==='auto'?'<p class="record-note">等待 Steam 余额到账的订单会显示为充值中。</p>':'<p class="record-note">“已完成”仅表示饰品收货完成，上架、令牌确认及到账请在 Steam 查看。</p>');
+ recordPage.innerHTML='<div class="record-tabs" role="tablist">'+tabs.map(([id,label])=>`<button role="tab" aria-selected="${recordFilter===id}" data-record-filter="${id}">${label} (${records.filter(r=>id==='all'||(id==='done'?done(r):!r.payState&&!done(r))).length})</button>`).join('')+'</div>'+(recordStorageFailed?'<p class="record-note">浏览器无法保存记录，关闭页面后本次记录可能丢失。</p>':'')+cards+(visible.length?'<p class="record-end">没有更多了</p>':'<p class="record-empty">暂无充值记录</p>')+(listingVersion==='auto'?'<p class="record-note">等待 Steam 余额到账的订单会显示为充值中。</p>':'<p class="record-note">“已完成”仅表示饰品收货完成，上架、令牌确认及到账请在 Steam 查看。</p>');
  recordPage.querySelectorAll('[data-record-filter]').forEach(b=>b.onclick=()=>{recordFilter=b.dataset.recordFilter;showRecords();});recordPage.querySelectorAll('[data-record-index]').forEach(b=>b.onclick=()=>openRecord(visible[Number(b.dataset.recordIndex)].id));window.scrollTo(0,0);
 }
 function updateRecordEntry(){
  const entry=$('helpBtn');
- const activeCount=records.filter(record=>!isRechargeComplete(record)).length;
+ const activeCount=records.filter(record=>record.payState!=='closed'&&!isRechargeComplete(record)).length;
  entry.textContent='充值记录';
  entry.removeAttribute('aria-label');
  if(activeCount===0)return;
@@ -1641,7 +1806,7 @@ goHome=function(){
  updateRecordEntry();
 };
 updateRecordEntry();
-$('helpBtn').onclick=showRecords;
+$('helpBtn').onclick=()=>{recordFilter='all';showRecords()};
 $('listing-version-switch').addEventListener('change',event=>{
  if(event.target.name!=='listing-version'||event.target.value===listingVersion)return;
  listingVersion=event.target.value;
@@ -1830,5 +1995,190 @@ document.addEventListener('click',event=>{
 });
 purchaseGuideSheet.addEventListener('click',event=>{
  if(event.target===purchaseGuideSheet)purchaseGuideSheet.close();
+});
+const scenarios=[
+ ['success','正常支付','确认支付后进入采购','默认流程，支付成功后查看充值详情。'],
+ ['late','支付结果查询中','查询超时弹窗 → 延迟回调成功','返回后查询 5 秒。关闭后回到首页，点击右上角「充值记录」，再过 5 秒原单自动进入采购。'],
+ ['cancel','待支付','取消支付 → 继续支付','点击确认支付模拟取消付款。返回后查询 5 秒，在充值记录中可继续支付。'],
+ ['expired','支付超时','超过 2 小时未支付 → 订单关闭','模拟返回后未支付，查询 5 秒后显示待支付。再用 5 秒演示订单到期。'],
+ ['dup','重复充值提醒','同金额未完成订单 → 二次确认','模拟已有同金额未完成订单，首次点击「立即支付」即可看到提醒。'],
+ ['fail','支付失败','Toast 提示 → 待支付','点击确认支付模拟支付失败，原单可继续支付。']
+];
+let scene='success',focusPay=null,payTimer,toastTimer,escapePay;
+const cash=$('checkout');
+scenarios.forEach(([id,name,sub,hint],i)=>{
+ const label=document.createElement('label');
+ label.innerHTML=`<input type="radio" name="payTest" value="${id}" ${i?'':'checked'}><span><b>${name}</b><small>${sub}</small></span>`;
+ label.onchange=()=>{scene=id;$('caseHint').textContent=hint;};
+ $('payOptions').append(label);
+});
+$('caseHint').textContent=scenarios[0][3];
+function placeCash(){
+ const rect=$('phone').getBoundingClientRect(),y=Math.max(0,rect.top);
+ Object.assign(cash.style,{left:rect.left+'px',top:y+'px',width:rect.width+'px',height:Math.max(0,Math.min(innerHeight,rect.bottom)-y)+'px'});
+}
+window.addEventListener('resize',()=>{if(cash.open)placeCash()});
+function toast(msg){
+ const bounds=$('phone').getBoundingClientRect();
+ $('payToast').style.left=(bounds.left+bounds.width/2)+'px';
+ $('payToast').style.top=((Math.max(0,bounds.top)+Math.min(innerHeight,bounds.bottom))/2)+'px';
+ clearTimeout(toastTimer);$('payToast').textContent=msg;$('payToast').hidden=false;
+ toastTimer=setTimeout(()=>$('payToast').hidden=true,2300);
+}
+function endBill(){
+ clearTimeout(payTimer);if(cash.open)cash.close();focusPay=null;escapePay=null;
+}
+function sheet(r,title,body,buttons=[],cancel=null){
+ clearTimeout(payTimer);focusPay=r;escapePay=cancel;
+ cash.className="";cash.innerHTML=`<article><h2 id="checkoutTitle">${title}</h2>${body}<div class="pair"></div></article>`;
+ buttons.forEach(([text,fn],i)=>{
+  const el=document.createElement('button');el.textContent=text;el.onclick=fn;
+  if(!i&&buttons.length>1)el.className='muted';
+  cash.querySelector('.pair').append(el);
+ });
+ if(!cash.open)cash.showModal();placeCash();
+}
+cash.oncancel=e=>{e.preventDefault();escapePay?.()};
+function loading(r,title,ms,fn){
+ sheet(r,title,'<span class="progress-spinner"></span>');
+ payTimer=setTimeout(()=>{if(focusPay===r)fn()},ms);
+}
+function persistPay(){persistRecords();updateRecordEntry()}
+function viewBill(r,fromList=false){
+ endBill();clearTimeout(automaticProgressTimer);
+ order=r;page=1;stage=0;procuredQuantity=shippingReceived=0;listingState='idle';automationFailure='';
+ detailFromRecords=fromList;
+ for(const id of ['homepage','records-page','demo'])$(id).classList.add('hidden');
+ $('helpBtn').hidden=true;$('title').textContent='充值详情';$('progress').classList.remove('hidden');
+ drawBill(r);window.scrollTo(0,0);
+}
+function ticksLeft(r){
+ const n=Math.max(0,Math.ceil((r.expires-Date.now())/1000));
+ return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(t=>String(t).padStart(2,'0')).join(':');
+}
+function drawBill(r){
+ const closed=r.payState==='closed',unknown=r.payState==='unknown';
+ const tip=closed?'订单已超时关闭，请重新充值':unknown?'支付结果查询中，请勿重复支付':r.reason||'请在倒计时结束前完成支付';
+ const steps=listingVersion==='auto'?['采购饰品 0/'+r.qty,'Steam手机令牌确认','等待Steam余额到账']:['采购饰品 0/'+r.qty,'手动上架'];
+ $('progress').innerHTML=`<section class="pay-wait">
+ <div class="card progress-amount-card"><div class="redemption-order-heading"><span class="redemption-order-mark"></span><h2>${closed?'支付超时':unknown?'支付结果查询中':'待支付'}</h2>${closed||unknown?'':'<time id="payClock">'+ticksLeft(r)+'</time>'}</div>
+ ${closed?'':'<div class="redemption-order-estimate"><div class="progress-amount-label">预计获得 Steam 余额</div><div class="progress-amount-main"><span>¥</span>'+r.y+'</div></div>'}
+ <p class="hint">${tip}</p></div>
+ <div class="redemption-flow-heading"><h2>充值进度</h2></div>
+ <ol class="redemption-timeline">${steps.map((v,i)=>`<li class="redemption-step is-pending"><span class="redemption-marker"></span><div class="redemption-step-content"><div class="redemption-step-head"><h2>${v}</h2></div>${i||closed?'':'<p class="redemption-step-note">支付成功后，系统将自动采购并收货</p>'}</div></li>`).join('')}</ol>
+ <section class="card redemption-order"><h2>订单信息</h2><dl class="redemption-order-fields"></dl></section>
+ <button id="pendingAction">${closed?'重新充值':unknown?'返回充值记录':'继续支付'}</button></section>`;
+ const dl=$('progress').querySelector('dl');
+ for(const [k,v] of [['订单号',r.id],['下单时间',new Date(r.createdAt).toLocaleString('zh-CN',{hour12:false})],['收货 Steam',r.receivingSteam.name+' · '+r.receivingSteam.id],[closed?'订单金额':'待支付','¥'+r.x],['预计省','¥'+r.w]]){
+  const row=document.createElement('div');row.innerHTML='<dt></dt><dd></dd>';row.firstChild.textContent=k;row.lastChild.textContent=v;dl.append(row)
+ }
+ $('pendingAction').onclick=()=>{
+  if(closed){$('payOptions').querySelector('input').click();goHome();return}
+  if(unknown){recordFilter='all';showRecords();return}
+  checkout(r,'success')
+ }
+}
+function creditBill(r){
+ if(!records.includes(r)||!r.payState||r.payState==='closed')return;
+ const visible=focusPay===r||(page===1&&order?.id===r.id);
+ if(focusPay===r)endBill();
+ delete r.payState;delete r.callbackAt;delete r.reason;
+ r.paidAt=Date.now();r.demoPurchaseStartedAt=r.paidAt;
+ persistPay();
+ if(visible){
+  const fromList=page===1&&detailFromRecords;
+  openRecord(r.id);detailFromRecords=fromList;
+ }else if(page===2){recordFilter='all';showRecords()}
+}
+function expireBill(r){
+ if(r.payState!=='unpaid'||Date.now()<r.expires)return false;
+ r.payState='closed';persistPay();
+ if(focusPay===r||page===1&&order?.id===r.id)viewBill(r,detailFromRecords);
+ else if(page===2)showRecords();
+ return true
+}
+function checkout(r,scenario){
+ if(expireBill(r)||r.payState!=='unpaid')return;
+ const fromDetail=page===1;
+ const leave=()=>{
+  endBill();persistPay();
+  if(fromDetail)viewBill(r,true);
+  else {recordFilter='all';showRecords()}
+ };
+ const cancel=()=>{endBill();if(fromDetail)viewBill(r,true);else updateRecordEntry()};
+ const confirm=()=>{
+  if(expireBill(r))return;
+  if(!r.funded&&$('balOpt').checked&&+r.x>22.11){
+   sheet(r,'余额充值','<p>当前余额 ¥22.11，模拟充值 ¥'+(r.x-22.11).toFixed(2)+' 后可继续支付。</p>',[['返回',()=>checkout(r,scenario)],['模拟充值',()=>{r.funded=true;checkout(r,scenario)}]],cancel);return
+  }
+  if(scenario==='fail'){cancel();toast('支付失败');return}
+  if(['expired','cancel'].includes(scenario)){
+   loading(r,'正在查询支付结果',5000,()=>{
+    if(scenario==='expired'){r.expires=Date.now()+5000;r.createdAt=r.expires-7200000;r.demoTop=Date.now()}
+    leave()
+   });return
+  }
+  r.payState='unknown';persistPay();
+  if(scenario==='late'){
+   const close=()=>{r.callbackAt=Date.now()+5000;endBill();persistPay();goHome()};
+   loading(r,'正在查询支付结果',5000,()=>{
+    sheet(r,'温馨提示','<p>暂未查询到本次支付结果，请勿重复支付。系统将继续查询，您可稍后在充值记录中查看结果。</p>',[['关闭',close]],close)
+   })
+  }else{
+   r.callbackAt=Date.now()+850;persistPay();
+   loading(r,'正在查询支付结果',850,()=>creditBill(r))
+  }
+ };
+ const low=!r.funded&&+r.x>22.11;
+ sheet(r,'确认支付',`<button class="cross" aria-label="关闭">×</button><div class="sum"><small>¥</small>${r.x}</div>
+ <div class="notice">饰品价格可能波动，请尽快完成付款</div>
+ <div class="channels"><h3>请选择支付方式</h3>
+ <label><i>Y</i><span>余额 <em>¥ ${r.funded?r.x:'22.11'}</em>${low?'<small>余额不足，请充值</small>':''}</span><input type="radio" id="balOpt" name="method" ${low?'':'checked'}></label>
+ <label><i>支</i>支付宝<input type="radio" name="method" ${low?'checked':''}></label></div>`,[['确认支付',confirm]],cancel);
+ cash.className='cashier';cash.querySelector('.cross').blur();cash.querySelector('.cross').onclick=cancel;
+ cash.querySelector('.channels').onchange=()=>cash.querySelector('.pair button').textContent=low&&$('balOpt').checked?'前往充值':'确认支付';
+}
+function startBill(){
+ const q=quote();if(!q.ready||cash.open)return;
+ detailFromRecords=false;
+ const steam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};
+ const make=(now)=>{const r={...calc(q.n),id:'ORDER-'+now,qty:q.n,target:q.c/100,createdAt:now,expires:now+7200000,receivingSteam:steam,stage:0,procured:0,arrived:0,listingState:'idle',payState:'unpaid'};
+ records.unshift(r);persistPay();return r};
+ const create=()=>checkout(make(Date.now()),scene);
+ if(scene==='dup'){
+  sheet(null,'重复充值提醒','<p>您有一笔相同金额的充值订单尚未完成，是否继续充值？</p>',[['取消充值',endBill],['继续充值',create]],endBill);return
+ }
+ create()
+}
+function syncBills(){
+ for(const r of [...records]){
+  if(r.payState==='unknown'&&!r.callbackAt&&r!==focusPay){r.callbackAt=Date.now()+5000;persistPay()}
+  if(r.payState==='unknown'&&r.callbackAt&&Date.now()>=r.callbackAt){creditBill(r);continue}
+  if(r.payState==='unpaid')expireBill(r)
+ }
+ if(page===1&&order?.payState&&$('payClock'))$('payClock').textContent=ticksLeft(order)
+}
+setInterval(syncBills,250);
+syncBills();
+
+const workbench=document.createElement('div'),rail=document.createElement('div');
+workbench.id='workbench';rail.id='caseRail';
+$('phone').before(workbench);
+workbench.append($('phone'),rail);
+const config=document.createElement('details');
+config.id='demo-settings';
+config.innerHTML='<summary>演示设置</summary><div id="config-body"><button id="demo-token-intro">重现 Steam 手机令牌首次操作提示</button><button id="demo-records">查看充值记录 ›</button></div>';
+rail.append($('payment-case-debug'),$('payLab'),$('demo'),config);
+$('config-body').prepend($('listing-version-switch'),$('steam-token-debug'));
+function updateConfig(){
+ const detail=!$('demo').classList.contains('hidden');
+ if(!detail){config.open=false;rail.append($('listing-version-switch'))}
+ else if(!config.contains($('listing-version-switch')))$('config-body').prepend($('listing-version-switch'));
+ config.hidden=!detail;
+}
+new MutationObserver(updateConfig).observe($('demo'),{attributes:true,attributeFilter:['class']});
+updateConfig();
+rail.addEventListener('click',e=>{
+ if(innerWidth<790&&e.target.closest('#demo button'))window.scrollTo(0,0);
 });
 </script></body></html>
