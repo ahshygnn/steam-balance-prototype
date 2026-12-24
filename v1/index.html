@@ -1003,7 +1003,7 @@ body[data-listing-version="manual"] #demo-token-intro{display:none}
     <label><input type="radio" name="steam-check-case" value="link-missing">未设置交易链接</label>
     <label><input type="radio" name="steam-check-case" value="link-expired">交易链接已失效</label>
     <label><input type="radio" name="steam-check-case" value="account-restricted">Steam 账号不可交易</label>
-    <label><input type="radio" name="steam-check-case" value="inventory-private">Steam 库存未公开</label>
+    <label><input type="radio" name="steam-check-case" value="market-restricted">Steam 社区市场不可交易</label>
     <label><input type="radio" name="steam-check-case" value="key-shortage">钥匙不足兜底</label>
   </fieldset>
 </aside>
@@ -1118,7 +1118,7 @@ $('amount').oninput=({target:field})=>{
   field.setSelectionRange(pos,pos);
  }
  side='';render();
-};$('clear').onclick=()=>{resetAmountNotice();$('amount').value='';side='';render();$('amount').focus()};$('returnPreset').onclick=()=>switchBalanceMode('preset');$('preset-toggle').onclick=()=>switchBalanceMode('preset');$('pay').onclick=()=>{const q=quote();if(!q.ready)return;order=calc(q.n);order.qty=q.n;order.target=q.c/100;order.id='ORDER-'+Date.now();order.createdAt=Date.now();if(listingVersion==='auto')order.demoPurchaseStartedAt=order.createdAt;order.receivingSteam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};listingState='idle';procuredQuantity=0;shippingReceived=0;automationFailure='';stage=0;page=1;help=false;$('homepage').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';$('helpBtn').textContent='说明';renderProgress();window.scrollTo(0,0)};function goHome(){page=0;help=false;mode='preset';side='';$('homepage').classList.remove('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');$('title').textContent='';render();window.scrollTo(0,0)}let automaticProgressTimer=null,automationFailure='',procuredQuantity=0,shippingReceived=0;
+};$('clear').onclick=()=>{resetAmountNotice();$('amount').value='';side='';render();$('amount').focus()};$('returnPreset').onclick=()=>switchBalanceMode('preset');$('preset-toggle').onclick=()=>switchBalanceMode('preset');$('pay').onclick=()=>{const q=quote();if(!q.ready)return;order=calc(q.n);order.qty=q.n;order.target=q.c/100;order.id='ORDER-'+Date.now();order.createdAt=Date.now();if(listingVersion==='auto')order.demoPurchaseStartedAt=order.createdAt;order.receivingSteam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};listingState='idle';procuredQuantity=0;shippingReceived=0;automationFailure='';stage=0;page=1;help=false;$('homepage').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';$('helpBtn').textContent='说明';renderProgress();window.scrollTo(0,0)};function goHome(){document.body.dataset.listingVersion=listingVersion;page=0;help=false;mode='preset';side='';$('homepage').classList.remove('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');$('title').textContent='';render();window.scrollTo(0,0)}let automaticProgressTimer=null,automationFailure='',procuredQuantity=0,shippingReceived=0;
 const AUTO_PURCHASE_TICKS=3,AUTO_BALANCE_TICKS=5;
 function demoTicks(start,now=Date.now()){
  return Math.max(0,Math.floor((now-start)/1000));
@@ -1260,7 +1260,7 @@ function renderProgress(){
  const refund=settlement?.state==='cancelled'?settlement.refund:0;
  const money=cents=>(cents/100).toFixed(2);
  const total=order.qty||quote().n,now=Date.now();
- const autoMode=listingVersion==='auto';
+ const autoMode=listingVersion==='auto'&&!order.manualMarket;
  if(autoMode&&listingState==='listing-cancelled'){
   order.relistDeadline??=now+tokenTimeoutMs;
   if(now>=order.relistDeadline||(order.relistCount||0)>=3){
@@ -1653,7 +1653,7 @@ const steamCheckCases={
  'link-missing':{title:'未设置交易链接',message:'请先设置 Steam 交易链接，设置后即可重新发起兑换。',canSet:true},
  'link-expired':{title:'交易链接已失效',message:'请更新 Steam 交易链接，更新后即可重新发起兑换。',canSet:true},
  'account-restricted':{title:'当前 Steam 账号不可交易',message:'当前 Steam 账号无法交易，暂时无法兑换。',canSet:false},
- 'inventory-private':{title:'Steam 库存未公开',message:'请在 Steam 隐私设置中将库存设为公开，再重新发起兑换。',canSet:true}
+ 'market-restricted':{title:'Steam 社区市场不可交易',message:'当前 Steam 账号暂时无法在社区市场出售饰品。继续充值后，您将正常收到饰品，待市场交易权限恢复后，需手动上架饰品获取余额。'}
 };
 const boundAccountName=$('steam-account-name').textContent;
 function updateSteamAccountCase(){
@@ -1661,7 +1661,7 @@ function updateSteamAccountCase(){
  const chosenCase=getPaymentCase();
  const unbound=chosenCase==='account-unbound';
  const restricted=chosenCase==='account-restricted';
- const warning=['link-missing','link-expired','inventory-private'].includes(chosenCase);
+ const warning=['link-missing','link-expired','market-restricted'].includes(chosenCase);
  $('steam-account-name').textContent=unbound?'未绑定Steam账号':boundAccountName;
  $('steam-account-id').closest('.account-id').hidden=unbound;
  $('steam-trade-status').disabled=!unbound;
@@ -1725,6 +1725,10 @@ $('pay').onclick=()=>{
  if(amountError()){showAmountNotice();return}
  const chosenCase=getPaymentCase();
  const issue=steamCheckCases[chosenCase];
+ if(chosenCase==='market-restricted'){
+  sheet(null,'温馨提示','<p>'+issue.message+'</p>',[['取消',endBill],['继续充值',()=>{endBill();startBill(true)}]],endBill);
+  return;
+ }
  if(issue){
   showSteamCheckIssue(issue);
   return;
@@ -1773,12 +1777,12 @@ loadRecords();
 function persistRecords(){try{localStorage.setItem(recordStorageByVersion[listingVersion],JSON.stringify(records));}catch{recordStorageFailed=true;}}
 function saveCurrentRecord(){if(order?.payState)return;if(!order?.id||order.marketPriceFailed)return;const saved={...order,stage,procured:procuredQuantity,arrived:order.settlement?.count??(stage<2?shippingReceived:order.qty),automationFailure,listingState};const index=records.findIndex(r=>r.id===order.id);if(index<0)records.unshift(saved);else records[index]=saved;persistRecords();}
 
-function openRecord(id){demoChoice='';const r=records.find(r=>r.id===id);if(!r)return;if(r.payState){viewBill(r,true);return}order={...r};stage=r.stage;shippingReceived=r.arrived||0;automationFailure=r.automationFailure||'';procuredQuantity=getRecordProcured(r);listingState=r.listingState||'idle';page=1;detailFromRecords=true;help=false;$('homepage').classList.add('hidden');$('records-page').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';renderProgress();window.scrollTo(0,0);}
+function openRecord(id){demoChoice='';const r=records.find(r=>r.id===id);if(!r)return;if(r.payState){viewBill(r,true);return}document.body.dataset.listingVersion=r.manualMarket?'manual':listingVersion;order={...r};stage=r.stage;shippingReceived=r.arrived||0;automationFailure=r.automationFailure||'';procuredQuantity=getRecordProcured(r);listingState=r.listingState||'idle';page=1;detailFromRecords=true;help=false;$('homepage').classList.add('hidden');$('records-page').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';renderProgress();window.scrollTo(0,0);}
 const recordPage=document.createElement('section');recordPage.id='records-page';recordPage.className='hidden';$('progress').after(recordPage);
 const isReceiptComplete=record=>record.stage>=2;
 function isRechargeComplete(record){
  if(record.settlement)return record.stage>=2;
- if(listingVersion==='manual')return isReceiptComplete(record);
+ if(listingVersion==='manual'||record.manualMarket)return isReceiptComplete(record);
  return record.listingState==='balance-credited'||(record.listingState==='awaiting-balance'&&Number.isFinite(record.demoBalanceStartedAt)&&demoTicks(record.demoBalanceStartedAt)>=AUTO_BALANCE_TICKS);
 }
 function getRecordProcured(record){
@@ -1791,7 +1795,7 @@ function getRecordProcured(record){
  const quantity=Number(record.procured??fallback);
  return Number.isFinite(quantity)?Math.min(record.qty,Math.max(0,quantity)):0;
 }
-function showRecords(){
+function showRecords(){document.body.dataset.listingVersion=listingVersion;
  hidePush();
  const now=Date.now();
  let changed=false;
@@ -1808,7 +1812,7 @@ function showRecords(){
  });
  const cards=visible.map((record,index)=>{
   const complete=done(record);
-  const statusLabel=record.payState?({closed:'支付超时',cancelled:'已取消',unknown:'支付中',unpaid:'待支付'})[record.payState]:record.settlement?(record.stage<2?'采购中':'采购完成'):['token-timeout','manual-listing-required'].includes(record.listingState)?'采购完成':listingVersion==='auto'?(complete?'已完成':'充值中'):(complete?'采购完成':'采购中');
+  const statusLabel=record.payState?({closed:'支付超时',cancelled:'已取消',unknown:'支付中',unpaid:'待支付'})[record.payState]:record.settlement?(record.stage<2?'采购中':'采购完成'):['token-timeout','manual-listing-required'].includes(record.listingState)?'采购完成':listingVersion==='auto'&&!record.manualMarket?(complete?'已完成':'充值中'):(complete?'采购完成':'采购中');
   const date=new Date(record.createdAt);
   const dateLabel=Number.isFinite(record.createdAt)&&Number.isFinite(date.getTime())
    ?`<time datetime="${date.toISOString()}">${timeFormat.format(date)}</time>`:'<span>下单时间未记录</span>';
@@ -1988,7 +1992,7 @@ function beginAutomaticListingConfirmation(){
  paymentLoading.showModal();
  automaticProgressTimer=setTimeout(()=>{
   paymentLoading.close();
-  order.manualDemoConfirmed=listingVersion==='manual'||listingState==='manual-listing-required';
+  order.manualDemoConfirmed=order.manualMarket||listingVersion==='manual'||listingState==='manual-listing-required';
   listingState='awaiting-balance';
   order.demoBalanceStartedAt=Date.now();
   refreshProgress('confirmed');
@@ -2025,7 +2029,7 @@ document.addEventListener('click',event=>{
  const trigger=event.target.closest('button[data-guide]');
  if(!trigger)return;
  const guideName=trigger.dataset.guide;
- const manualDetail=page===1&&['token-timeout','manual-listing-required'].includes(listingState);
+ const manualDetail=page===1&&!!order?.manualMarket||page===1&&['token-timeout','manual-listing-required'].includes(listingState);
  const guide=guideName==='tokenHelp'?{
  title:'手动确认 Steam 令牌',
  content:'<ol><li><h3>打开 Steam 手机 App</h3><p>登录接收饰品的账号，打开「菜单 → 确认」。</p></li><li><h3>逐一确认</h3><p>核对饰品与售价，仅确认本单的上架申请。已确认的饰品无需重复上架。</p></li><li><h3>查看到账情况</h3><p>请在 Steam 市场查看在售记录，售出后到 Steam 钱包查看余额。</p></li></ol>'
@@ -2104,7 +2108,7 @@ function ticksLeft(r){
 function drawBill(r){
  const cancelled=r.payState==='cancelled',closed=cancelled||r.payState==='closed',unknown=r.payState==='unknown';
  const tip=cancelled?'您已取消本次充值，如需充值请重新下单':closed?'订单已超时关闭，请重新充值':unknown?'正在确认支付结果，请勿重复支付':r.reason||'请尽快支付，超时订单将自动关闭';
- const steps=listingVersion==='auto'?['采购饰品 0/'+r.qty,'Steam手机令牌确认','等待Steam余额到账']:['采购饰品 0/'+r.qty,'手动上架'];
+ const steps=listingVersion==='auto'&&!r.manualMarket?['采购饰品 0/'+r.qty,'Steam手机令牌确认','等待Steam余额到账']:['采购饰品 0/'+r.qty,'手动上架'];
  $('progress').innerHTML=`<section class="pay-wait">
  <div class="card progress-amount-card"><div class="redemption-order-heading"><span class="redemption-order-mark"></span><h2>${cancelled?'已取消':closed?'支付超时':unknown?'支付中':'待支付'}</h2></div>
  ${closed?'':'<div class="redemption-order-estimate"><div class="progress-amount-label">预计获得 Steam 余额</div><div class="progress-amount-main"><span>¥</span>'+r.y+'</div></div>'}
@@ -2194,11 +2198,11 @@ function checkout(r,scenario){
  cash.className='cashier';cash.querySelector('.cross').blur();cash.querySelector('.cross').onclick=cancel;
  cash.querySelector('.channels').onchange=()=>cash.querySelector('.pair button').textContent=low&&$('balOpt').checked?'前往充值':'确认支付';
 }
-function startBill(){
+function startBill(manualMarket=false){
  const q=quote();if(!q.ready||cash.open)return;
  detailFromRecords=false;
  const steam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};
- const make=(now)=>{const r={...calc(q.n),id:'ORDER-'+now,qty:q.n,target:q.c/100,createdAt:now,expires:now+7200000,receivingSteam:steam,stage:0,procured:0,arrived:0,listingState:'idle',payState:'unpaid'};
+ const make=(now)=>{const r={...calc(q.n),id:'ORDER-'+now,qty:q.n,target:q.c/100,createdAt:now,expires:now+7200000,manualMarket,receivingSteam:steam,stage:0,procured:0,arrived:0,listingState:'idle',payState:'unpaid'};
  records.unshift(r);persistPay();return r};
  const create=()=>checkout(make(Date.now()),scene);
  if(scene==='cancelOrder'){viewBill(make(Date.now()),true);return}
