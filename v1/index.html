@@ -1726,7 +1726,7 @@ $('pay').onclick=()=>{
  const chosenCase=getPaymentCase();
  const issue=steamCheckCases[chosenCase];
  if(chosenCase==='market-restricted'){
-  sheet(null,'温馨提示','<p>'+issue.message+'<br><a href="https://steamcommunity.com/market/?l=schinese" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding-top:8px;color:#216db0;font-weight:600;text-decoration:none">查看受限原因 ›</a></p>',[['取消',endBill],['继续充值',()=>{endBill();startBill(true)}]],endBill);
+  sheet(null,'温馨提示','<p>'+issue.message+'<br><a href="https://steamcommunity.com/market/?l=schinese" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding-top:8px;color:#216db0;font-weight:600;text-decoration:none">前往 Steam 市场 ›</a></p>',[['取消',endBill],['继续充值',()=>{endBill();startBill(true)}]],endBill);
   return;
  }
  if(issue){
