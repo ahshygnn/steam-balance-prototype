@@ -1653,7 +1653,7 @@ const steamCheckCases={
  'link-missing':{title:'未设置交易链接',message:'请先设置 Steam 交易链接，设置后即可重新发起兑换。',canSet:true},
  'link-expired':{title:'交易链接已失效',message:'请更新 Steam 交易链接，更新后即可重新发起兑换。',canSet:true},
  'account-restricted':{title:'当前 Steam 账号不可交易',message:'当前 Steam 账号无法交易，暂时无法兑换。',canSet:false},
- 'market-restricted':{title:'Steam 社区市场不可交易',message:'当前账号暂无法在 Steam 市场出售饰品。继续充值可正常收货，权限恢复后需手动上架，售出后余额到账。'}
+ 'market-restricted':{title:'Steam 社区市场不可交易',message:'当前 Steam 账号暂时无法在社区市场出售饰品。继续充值后，饰品将正常到账，您需在交易权限恢复后手动上架出售。'}
 };
 const boundAccountName=$('steam-account-name').textContent;
 function updateSteamAccountCase(){
@@ -1726,7 +1726,7 @@ $('pay').onclick=()=>{
  const chosenCase=getPaymentCase();
  const issue=steamCheckCases[chosenCase];
  if(chosenCase==='market-restricted'){
-  sheet(null,'温馨提示','<p>'+issue.message+'<br><a href="https://steamcommunity.com/market/?l=schinese" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding-top:8px;color:#216db0;font-weight:600;text-decoration:none">前往 Steam 查看受限原因 ›</a></p>',[['取消',endBill],['继续充值',()=>{endBill();startBill(true)}]],endBill);
+  sheet(null,'温馨提示','<p>'+issue.message+'<br><a href="https://steamcommunity.com/market/?l=schinese" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding-top:8px;color:#216db0;font-weight:600;text-decoration:none">查看受限原因 ›</a></p>',[['取消',endBill],['继续充值',()=>{endBill();startBill(true)}]],endBill);
   return;
  }
  if(issue){
