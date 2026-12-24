@@ -1085,31 +1085,40 @@ async function switchBalanceMode(next){
 }
 
 const $=id=>document.getElementById(id);const presets=[70,100,200,300,500];let pick=null,mode='preset',side='',stage=0,page=0,order=null,help=false;const calc=n=>({x:(n*1091/100).toFixed(2),y:(n*1187/100).toFixed(2),w:(n*96/100).toFixed(2)});
-let amountDelay;
+
 function amountError(){
  const raw=$('amount').value.trim();
  if(mode!=='custom'||!raw)return '';
  if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw))return '请输入有效金额';
  if(Number(raw)<10)return '金额不可少于 10 元';
  if(Number(raw)>1000)return '金额不可超过 1000 元';
- return /\.\d{3}/.test(raw)?'金额最多保留两位小数':'';
+ return '';
 }
 function resetAmountNotice(){
- clearTimeout(amountDelay);
+
  if($('payToast').classList.contains('amount-warning'))$('payToast').hidden=true;
  $('amount').removeAttribute('aria-invalid');
 }
 function showAmountNotice(){
- clearTimeout(amountDelay);
+
  const message=amountError();
  if(page===0&&message){
   $('amount').setAttribute('aria-invalid','true');
   toast(message,true);
  }
 }
-$('amount').addEventListener('keydown',e=>{if(e.key==='Enter')showAmountNotice()});
-function quote(){const v=mode==='preset'?pick:Number($('amount').value);const valid=Number.isFinite(v)&&v>=10&&v<=1000&&!amountError();const c=valid?Math.round(v*100):0,u=Math.ceil(c/1187),d=Math.floor(c/1187),m=mode==='custom'&&valid&&u*1091>c&&d>0&&d!==u,n=m&&side==='down'?d:u;return {valid,c,u,d,m,n,ready:valid&&(!m||!!side)}}function render(){const q=quote();$('balance-switch').classList.toggle('custom-mode',mode==='custom');$('preset-drawer').inert=mode==='custom';$('preset-drawer').setAttribute('aria-hidden',String(mode==='custom'));$('custom-drawer').inert=mode!=='custom';$('custom-drawer').setAttribute('aria-hidden',String(mode!=='custom'));$('preset-toggle').setAttribute('aria-expanded',String(mode==='preset'));$('tiles').innerHTML=presets.map(t=>{const n=Math.ceil(t*100/1187);return `<button class="tile ${pick===t?'selected':''}" data-preset="${t}" aria-pressed="${pick===t}"><span class="amt">${t}</span></button>`}).join('')+'<button class="tile" id="customButton"><span class="amt" style="font-size:23px">自定义</span></button>';$('tiles').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{pick=+b.dataset.preset;side='';render()});$('customButton').onclick=()=>switchBalanceMode('custom');let html='';if(mode==='custom'){if(q.m){html='<div class="match-heading">当前金额无法精准匹配，为你推荐相近方案。</div><div class="grid options quote-options" role="group" aria-label="相近兑换方案">'+[['down','接近目标',q.d],['up','达到目标',q.u]].map(([id,t,n])=>`<button class="tile opt quote-option ${side===id?'selected':''}" data-side="${id}" aria-pressed="${side===id}"><span class="quote-title">${t}<span class="quote-check" aria-hidden="true">${side===id?'✓':''}</span></span><span class="quote-amount-line"><span class="quote-arrival"><span class="quote-currency">¥</span>${calc(n).y}</span></span><span class="quote-payment"><span>售价</span><strong>¥${calc(n).x}</strong></span></button>`).join('')+'</div>';}else if(q.valid){html=`<div class="match-heading">已为你匹配优惠兑换方案</div><div class="matched-quote" aria-label="已匹配兑换方案"><div class="matched-arrival"><span class="matched-label">预计到账</span><strong><small>¥</small>${calc(q.n).y}</strong></div><div class="matched-payment"><span class="matched-label">需支付</span><strong>¥${calc(q.n).x}</strong></div></div>`}else if($('amount').value)html='<div class="caption">请输入 10～1000 元，最多两位小数。</div>'}$('matches').innerHTML=html;$('matches').querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;render()});$('pay').disabled=!q.ready;}
-$('amount').oninput=()=>{resetAmountNotice();side='';render();if(amountError())amountDelay=setTimeout(showAmountNotice,750)};$('clear').onclick=()=>{resetAmountNotice();$('amount').value='';side='';render();$('amount').focus()};$('returnPreset').onclick=()=>switchBalanceMode('preset');$('preset-toggle').onclick=()=>switchBalanceMode('preset');$('pay').onclick=()=>{const q=quote();if(!q.ready)return;order=calc(q.n);order.qty=q.n;order.target=q.c/100;order.id='ORDER-'+Date.now();order.createdAt=Date.now();if(listingVersion==='auto')order.demoPurchaseStartedAt=order.createdAt;order.receivingSteam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};listingState='idle';procuredQuantity=0;shippingReceived=0;automationFailure='';stage=0;page=1;help=false;$('homepage').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';$('helpBtn').textContent='说明';renderProgress();window.scrollTo(0,0)};function goHome(){page=0;help=false;mode='preset';side='';$('homepage').classList.remove('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');$('title').textContent='';render();window.scrollTo(0,0)}let automaticProgressTimer=null,automationFailure='',procuredQuantity=0,shippingReceived=0;
+
+function quote(){const v=mode==='preset'?pick:Number($('amount').value);const valid=Number.isFinite(v)&&v>=10&&v<=1000&&!amountError();const c=valid?Math.round(v*100):0,u=Math.ceil(c/1187),d=Math.floor(c/1187),m=mode==='custom'&&valid&&u*1091>c&&d>0&&d!==u,n=m&&side==='down'?d:u;return {valid,c,u,d,m,n,ready:valid&&(!m||!!side)}}function render(){const q=quote();$('balance-switch').classList.toggle('custom-mode',mode==='custom');$('preset-drawer').inert=mode==='custom';$('preset-drawer').setAttribute('aria-hidden',String(mode==='custom'));$('custom-drawer').inert=mode!=='custom';$('custom-drawer').setAttribute('aria-hidden',String(mode!=='custom'));$('preset-toggle').setAttribute('aria-expanded',String(mode==='preset'));$('tiles').innerHTML=presets.map(t=>{const n=Math.ceil(t*100/1187);return `<button class="tile ${pick===t?'selected':''}" data-preset="${t}" aria-pressed="${pick===t}"><span class="amt">${t}</span></button>`}).join('')+'<button class="tile" id="customButton"><span class="amt" style="font-size:23px">自定义</span></button>';$('tiles').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{pick=+b.dataset.preset;side='';render()});$('customButton').onclick=()=>switchBalanceMode('custom');let html='';if(mode==='custom'){if(q.m){html='<div class="match-heading">当前金额无法精准匹配，为你推荐相近方案。</div><div class="grid options quote-options" role="group" aria-label="相近兑换方案">'+[['down','接近目标',q.d],['up','达到目标',q.u]].map(([id,t,n])=>`<button class="tile opt quote-option ${side===id?'selected':''}" data-side="${id}" aria-pressed="${side===id}"><span class="quote-title">${t}<span class="quote-check" aria-hidden="true">${side===id?'✓':''}</span></span><span class="quote-amount-line"><span class="quote-arrival"><span class="quote-currency">¥</span>${calc(n).y}</span></span><span class="quote-payment"><span>售价</span><strong>¥${calc(n).x}</strong></span></button>`).join('')+'</div>';}else if(q.valid){html=`<div class="match-heading">已为你匹配优惠兑换方案</div><div class="matched-quote" aria-label="已匹配兑换方案"><div class="matched-arrival"><span class="matched-label">预计到账</span><strong><small>¥</small>${calc(q.n).y}</strong></div><div class="matched-payment"><span class="matched-label">需支付</span><strong>¥${calc(q.n).x}</strong></div></div>`}else if($('amount').value)html=''}$('matches').innerHTML=html;$('matches').querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;render()});$('pay').disabled=!q.ready;}
+$('amount').oninput=({target:field})=>{
+ resetAmountNotice();
+ const raw=field.value;
+ if(/^\d*\.\d{3,}$/.test(raw)){
+  const pos=field.selectionStart;
+  field.value=raw.slice(0,raw.indexOf('.')+3);
+  field.setSelectionRange(pos,pos);
+ }
+ side='';render();
+};$('clear').onclick=()=>{resetAmountNotice();$('amount').value='';side='';render();$('amount').focus()};$('returnPreset').onclick=()=>switchBalanceMode('preset');$('preset-toggle').onclick=()=>switchBalanceMode('preset');$('pay').onclick=()=>{const q=quote();if(!q.ready)return;order=calc(q.n);order.qty=q.n;order.target=q.c/100;order.id='ORDER-'+Date.now();order.createdAt=Date.now();if(listingVersion==='auto')order.demoPurchaseStartedAt=order.createdAt;order.receivingSteam={name:$('steam-account-name').textContent.trim(),id:$('steam-account-id').dataset.demoSteamId};listingState='idle';procuredQuantity=0;shippingReceived=0;automationFailure='';stage=0;page=1;help=false;$('homepage').classList.add('hidden');$('progress').classList.remove('hidden');$('demo').classList.remove('hidden');$('title').textContent='充值详情';$('helpBtn').textContent='说明';renderProgress();window.scrollTo(0,0)};function goHome(){page=0;help=false;mode='preset';side='';$('homepage').classList.remove('hidden');$('progress').classList.add('hidden');$('demo').classList.add('hidden');$('title').textContent='';render();window.scrollTo(0,0)}let automaticProgressTimer=null,automationFailure='',procuredQuantity=0,shippingReceived=0;
 const AUTO_PURCHASE_TICKS=3,AUTO_BALANCE_TICKS=5;
 function demoTicks(start,now=Date.now()){
  return Math.max(0,Math.floor((now-start)/1000));
